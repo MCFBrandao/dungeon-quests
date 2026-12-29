@@ -6,13 +6,15 @@ faction Alliance
 levels 17-26
 zone Westfall
 coords live
-keywords Deadmines, The Deadmines, DM, VC, Westfall, Moonbrook, The Defias Brotherhood, Edwin VanCleef, Red Silk Bandanas, Collecting Memories, Oh Brother, Underground Assault, The Unsent Letter, Destruction in Deadmines, Testing the Wells, Toxic Soil, Alba Fairmoon, A Dynamite Plan, Rough Dynamite, The Test of Righteousness, Whitestone Oak Lumber
+keywords Deadmines, The Deadmines, DM, VC, Westfall, Moonbrook, The Defias Brotherhood, Edwin VanCleef, Red Silk Bandanas, Collecting Memories, Oh Brother, Underground Assault, The Unsent Letter, Destruction in Deadmines, Testing the Wells, Toxic Soil, Alba Fairmoon, A Dynamite Plan, Rough Dynamite, The Test of Righteousness, Whitestone Oak Lumber, Verigan's Fist, The Tome of Valor, Bastion of Stormwind, Bailor's Ore Shipment, Jordan's Smithing Hammer, Seeking the Kor Gem, Paladin
 reward item 2041 2042 6087
 reward item 2074 2089 6094 270005
 reward item 2036 2037 270007
 reward item 1893 270012 270013
 reward item 7606 7607 270015 270016
-why All seven Alliance quests of the Deadmines, with the Defias Brotherhood and WoW Forever's new Toxic Soil chain.
+reward item 9607
+reward item 6953
+why All seven Alliance quests of the Deadmines, with the Defias Brotherhood and WoW Forever's new Toxic Soil chain. Paladins also get all of Verigan's Fist.
 
 # The level 17-26 dungeon under Moonbrook in Westfall. Alliance only, but for one quest of Undead Paladins.
 # To buy first: 10 Rough Dynamite at the Auction House, for A Dynamite Plan (92749). Nothing from vendors.
@@ -24,8 +26,9 @@ why All seven Alliance quests of the Deadmines, with the Defias Brotherhood and 
 # In the mine before the portal: 167 and 168. In the dungeon: 166, 214, 2040, 92753 and The Unsent Letter (373),
 # which starts from VanCleef's drop. After the run, 92819 finishes the Toxic Soil chain at the back exit.
 # Left out: Speak with Shoni (2041, a lead-in from Ironforge) and Bazil Thredd (389), which opens the Stockade's quests.
-# Paladins (optional, Human and Dwarf, from 20): The Tome of Valor (1649-1652) and The Test of Righteousness
-# (1653, 1654), whose Whitestone Oak Lumber is in the dungeon. Its other three parts are elsewhere.
+# Paladins (optional, Human and Dwarf, from 20): the whole Verigan's Fist chain. The Tome of Valor (1649-1652) and
+# The Test of Righteousness (1653, 1654, 1806), whose four parts are the lumber from this dungeon, Bailor's ore
+# (1655) before the run, and Jordan's hammer from Shadowfang Keep and the Kor Gem (1442) after it.
 # Sources: https://www.wowhead.com/forever/quest=92749 (the dynamite) and quest=92753 (the forge, the back exit)
 #          https://db.icy-veins.com/wow-forever/quests/92749
 #          https://www.icy-veins.com/wow-forever/deadmines-quests and deadmines-guide (bosses)
@@ -210,16 +213,40 @@ step Paladins: Duthorian Rall
   when onquest 1652
   zone Stormwind City
   tip In the Cathedral of Light again. This gives you a shield, the Bastion of Stormwind.
-  turnin 1652
+  turnin 1652 reward 9607             -- Bastion of Stormwind
   accept 1653
 
 step Paladins: Jordan Stilwell
   only Human,Dwarf,Paladin
   when onquest 1653
   zone Dun Morogh
-  tip He works just outside the gates of Ironforge. Then go back to Westfall for the dungeon.
+  tip He works just outside the gates of Ironforge. He needs four parts, in any order. Keep the notes he gives you.
   turnin 1653
   accept 1654 optional
+
+step Paladins: Bailor Stonehand
+  only Human,Dwarf,Paladin
+  when onquest 1654
+  when !onquest 1655
+  when !turnedin 1655
+  when !has 6993
+  zone Loch Modan
+  tip He is downstairs in the house in Thelsamar with a tailoring merchant outside. This is the nearest part, so get it now.
+  accept 1655
+
+step Paladins: Bailor's ore
+  only Human,Dwarf,Paladin
+  when onquest 1655
+  zone Loch Modan
+  tip The crate is in the middle of the Mo'grosh ogre camp in the north-east, beside a big tree and a broken wagon. The ogres are elite, level 18-19, so bring about three players. Every Paladin in the group can loot the crate.
+  collect 6992 quest 1655.1           -- Jordan's Ore Shipment
+
+step Paladins: Back to Bailor
+  only Human,Dwarf,Paladin
+  when complete 1655
+  zone Loch Modan
+  tip Then go back to Westfall for the dungeon.
+  turnin 1655 reward 6993             -- Jordan's Refined Ore Shipment
 
 # ---------------------------------------------------------------- The dungeon
 
@@ -305,9 +332,58 @@ step Baros Alexston
   tip He is in Cathedral Square, by the city hall. His next quest leads to the Stockade, so take it only when you plan to run that dungeon.
   turnin 373                          -- The Unsent Letter
 
-step Paladins: the other three parts
+# ---------------------------------------------------------------- Paladins: Verigan's Fist, the last parts
+
+step Paladins: Thundris Windweaver
   only Human,Dwarf,Paladin
   when onquest 1654
+  when !onquest 1442
+  when !turnedin 1442
+  when !has 7083
+  zone Darkshore
+  tip He is in Auberdine: take the boat from Stormwind Harbor. Take his quest before you hunt the naga, because the gem never drops without it.
+  accept 1442
+
+step Paladins: The north end of the Zoram Strand
+  only Human,Dwarf,Paladin
+  when onquest 1442
+  when !complete 1442
+  zone Ashenvale
+  tip Follow the coast south from Darkshore. The arrow leads you to the water's edge first; from there, swim north into the ruins.
+  goto 14.6,13.7 "The north end of the Zoram Strand"
+
+step Paladins: The Corrupted Kor Gem
+  only Human,Dwarf,Paladin
+  when onquest 1442
+  zone Ashenvale
+  tip The naga around the entrance of Blackfathom Deeps drop it, about one in two. You don't have to go inside. They are elite, level 20-24, so bring a group, but not a raid group: some players report no drop in one.
+  collect 6995 quest 1442.1           -- Corrupted Kor Gem
+
+step Paladins: Back to Thundris
+  only Human,Dwarf,Paladin
+  when complete 1442
+  zone Darkshore
+  turnin 1442 reward 7083             -- Purified Kor Gem
+
+step Paladins: Jordan's Smithing Hammer
+  only Human,Dwarf,Paladin
+  when onquest 1654
+  zone Silverpine Forest
+  tip It is in Shadowfang Keep, a dungeon for a group of five in Horde land. Go through the Wetlands, Arathi and Hillsbrad. The hammer is on a crate across from the horses in the stables, early in the dungeon.
+  collect 6895 quest 1654.3 @44.8,67.8 -- Jordan's Smithing Hammer
+
+step Paladins: Jordan Stilwell
+  only Human,Dwarf,Paladin
+  when complete 1654
   zone Dun Morogh
-  tip Jordan still needs the ore from Bailor Stonehand in Thelsamar, his hammer from Shadowfang Keep and the Kor Gem from Thundris Windweaver in Auberdine. Polestar's own guide "Verigan's Fist" has the rest of this chain.
-  task "I will finish the weapon with that guide"
+  tip Bring him all four parts, outside the gates of Ironforge.
+  turnin 1654
+
+step Paladins: Verigan's Fist
+  only Human,Dwarf,Paladin
+  when turnedin 1654
+  when !turnedin 1806
+  zone Dun Morogh
+  tip Take his last quest and wait beside him while he forges the weapon.
+  accept 1806
+  turnin 1806 reward 6953             -- Verigan's Fist

@@ -1,0 +1,109 @@
+guide dungeon-quests/horde/the-deadmines
+title The Deadmines
+category Dungeons
+folder Horde · 20-30
+faction Horde
+race Undead
+class Paladin
+levels 18-26
+zone Tirisfal Glades
+coords live
+keywords Deadmines, The Deadmines, DM, VC, Westfall, Moonbrook, A Moon-Kissed Blade, Whitestone Oak Lumber, Moonsilver Blade, Wolfsbane, Lumina Windsinger, Trevan Rol, Diplomatic Incident, The Debt, Fenris Isle, Undead Paladin
+why The one Horde reason to run the Deadmines: the lumber for the Undead Paladin's A Moon-Kissed Blade.
+
+# The level 17-26 dungeon in Westfall, played by an Undead Paladin. No other Horde character has a quest there.
+# Nothing is bought, so there is no purchase step.
+# The lumber is a quest item: A Moon-Kissed Blade (95036) has to be in the log for it. That quest opens only after
+# 91858, 91859, 91860, 91861, 91862, 96204 and The Debt (95034), all in Tirisfal and Silverpine. No Shadowfang Keep
+# quest or run is needed first; that dungeon only holds another part of the same blade.
+# The guide ends with the lumber. The silver ingot, the Kor Gem and the rest of the blade are not here.
+# Sources: https://db.icy-veins.com/wow-forever/quests/95036 (parts, level, the quest before it)
+#          https://www.wowhead.com/forever/item=6994 (the lumber; its comments disagree on Trevan's notes)
+#          Polestar's forever-db (order of the chain, objectives) and its own Moonsilver Blade guide (places)
+
+step Danitha Morr
+  zone Tirisfal Glades
+  tip For Undead Paladins, from level 18. She is inside Bandarion Keep, on the bluffs north-west of the Solliden Farmstead.
+  accept 91858
+
+step The Sepulcher
+  zone Silverpine Forest
+  tip Trevan Rol is in the lower part of the Sepulcher, below ground. Deathguard Baldren is near the entrance of the town.
+  getfp "The Sepulcher" optional
+  turnin 91858                        -- Trevan Rol
+  accept 91859
+  turnin 91859                        -- Deathguard Baldren
+  accept 91860
+
+step The pyre on Fenris Isle
+  zone Silverpine Forest
+  tip The isle is in the lake north-east of the Sepulcher. Click the Charred Remains on the shore to hand in, then again for the next quest.
+  turnin 91860 object 566037          -- Charred Remains
+  accept 91861
+
+step Fenris Keep
+  zone Silverpine Forest
+  tip Lumina is caged in the basement of the keep, at the north end of the isle. The gnolls come in big groups and return fast, so bring help if you can. Any of them can drop the key. If the cage is empty, someone else is escorting her: wait.
+  turnin 91861                        -- Lumina Windsinger
+  accept 91862
+  collect 267412 quest 91862.1        -- Fenris Isle Key, from the Rot Hide gnolls
+
+step Free Lumina
+  zone Silverpine Forest
+  tip Hand in the key before you start the escort. Stay with her through the keep and the courtyard until she runs for the dock.
+  turnin 91862                        -- Lumina Windsinger
+  accept 96204
+  talk 248755 quest 96204.1
+  complete 96204 @65.7,29.7           -- Escort her to safety
+
+step Lumina at the Sepulcher
+  zone Silverpine Forest
+  tip She now stands beside Trevan Rol. For The Debt, click through every line of her story.
+  turnin 96204
+  accept 95034
+  talk 259620 quest 95034.1
+  turnin 95034
+
+step A Moon-Kissed Blade
+  zone Silverpine Forest
+  tip This opens at level 20. Take it before you go to the Deadmines, because the lumber doesn't drop without it. Then talk to Trevan for his Weapon Notes and keep them: he wants them back.
+  level 20
+  accept 95036                        -- Lumina Windsinger
+  collect 267454 npc 248840 quest 95036.1 -- Trevan's Weapon Notes, from Trevan Rol
+
+# ---------------------------------------------------------------- The way to Westfall
+
+step Zeppelin to Grom'gol
+  when !zone "Stranglethorn Vale"
+  when !zone "Duskwood"
+  when !zone "Westfall"
+  zone Tirisfal Glades
+  tip The Deadmines is in Alliance land, so travel with your group. The zeppelin tower is outside the Undercity.
+  enter "Stranglethorn Vale" @61.8,59.2
+
+step Stranglethorn Vale
+  when !zone "Duskwood"
+  when !zone "Westfall"
+  zone Stranglethorn Vale
+  tip Follow the road north. The beasts here are far above your level near the camp, so stay on the road.
+  getfp "Grom'gol" optional
+  enter "Duskwood" @40.8,4.2
+
+step Duskwood
+  when !zone "Westfall"
+  zone Duskwood
+  tip Go west along the road to the bridge into Westfall. Keep away from Darkshire and Raven Hill.
+  enter "Westfall" @10.6,63.8
+
+# ---------------------------------------------------------------- The dungeon
+
+step The Deadmines
+  zone Westfall
+  tip A dungeon for a group of five. The way in is through a house in Moonbrook, then down the mine to the portal. Pass south of Sentinel Hill, because its guards attack you.
+  enter "The Deadmines" @42.5,71.7
+
+step Whitestone Oak Lumber
+  when onquest 95036
+  zone Westfall
+  tip The Goblin Woodcarvers in the room of Sneed, the second boss, drop it. Keep it for Trevan with the other two parts: the Enchanted Silver Ingot on Arugal's table in Shadowfang Keep, and the Purified Kor Gem from Ulric Frostveil at Zoram'gar Outpost in Ashenvale.
+  collect 6994 quest 95036.2 @42.5,71.7 -- Whitestone Oak Lumber
