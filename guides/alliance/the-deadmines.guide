@@ -69,6 +69,7 @@ step Paladins: The Tome of Valor
   when !turnedin 1649
   zone Stormwind City
   tip Optional: this chain opens The Test of Righteousness, which needs lumber from the Deadmines. Skip this step if you don't want it. Duthorian Rall is in the Cathedral of Light and gives Humans the Tome of Valor. Right-click the book to start its quest.
+  level 20
   turnin 1793 direct only Human       -- Duthorian Rall
   accept 1649 item 6776               -- The Tome of Valor
   turnin 1649                         -- Duthorian Rall
@@ -184,6 +185,7 @@ step Paladins: Daphne Stilwell
   when onquest 1650,1651
   zone Westfall
   tip Her farmhouse is on the south-west coast, south of Moonbrook. Three waves of Defias Raiders attack as you take the second quest: three, four, then five. Bring your group, stay close to her and heal her. If either of you dies, take the quest again.
+  level 20
   turnin 1650
   accept 1651
   complete 1651 @41.2,89.1            -- Protect Daphne Stilwell
@@ -213,6 +215,7 @@ step Paladins: Duthorian Rall
   when onquest 1652
   zone Stormwind City
   tip In the Cathedral of Light again. This gives you a shield, the Bastion of Stormwind.
+  level 20
   turnin 1652 reward 9607             -- Bastion of Stormwind
   accept 1653
 
@@ -221,6 +224,7 @@ step Paladins: Jordan Stilwell
   when onquest 1653
   zone Dun Morogh
   tip He works just outside the gates of Ironforge. He needs four parts, in any order. Keep the notes he gives you.
+  level 20
   turnin 1653
   accept 1654 optional
 
@@ -254,8 +258,8 @@ step The mine before the portal
   zone Westfall
   tip A dungeon for a group of five. The way in is through a house in Moonbrook, and these two quests are in the undead part of the mine, before the portal. The undead are elite. Foreman Thistlenettle is at the end of that part.
   tip The Union Cards drop rarely, and you leave the dungeon by another door, so get all four now if you want them.
-  collect 1875 quest 167.1 @42.5,71.7 -- Thistlenettle's Badge, from the Foreman
-  collect 1894 quest 168.1 @42.5,71.7 optional -- 4 Miners' Union Cards, from the other undead
+  collect 1875 quest 167.1            -- Thistlenettle's Badge, from the Foreman
+  collect 1894 quest 168.1 optional -- 4 Miners' Union Cards, from the other undead
 
 step The Deadmines
   zone Westfall
@@ -299,6 +303,7 @@ step Alba Fairmoon
   turnin 92753 npc 253279 @38.7,83.7  -- Alba Fairmoon, at the back exit
   accept 92819 npc 253279 @38.7,83.7
   interact 581792 quest 92819.1 @38.7,83.6 -- The Detonator
+  complete 92819 @38.7,83.6           -- Watch the forge go up
   turnin 92819 npc 253279 @38.7,83.7
 
 step Gryan Stoutmantle
