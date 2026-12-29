@@ -24,7 +24,7 @@ jobs:
       - name: Look for guides
         id: guides
         run: |
-          if compgen -G 'guides/*.guide' > /dev/null; then
+          if find guides -name '*.guide' | grep -q .; then
             echo "found=true" >> "$GITHUB_OUTPUT"
           else
             echo "::notice::No .guide files yet, so there is nothing to check."

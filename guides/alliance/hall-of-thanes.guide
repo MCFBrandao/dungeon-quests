@@ -1,0 +1,115 @@
+guide dungeon-quests/alliance/hall-of-thanes
+title The Hall of Thanes
+category Dungeons
+folder Alliance · 10-20
+faction Alliance
+levels 13-18
+zone Dun Morogh
+coords live
+keywords Hall of Thanes, Old Ironforge, Ironforge, Durgen Dirgehammer, Important Heirlooms, The Restless Dead, Old Ironforge Incursion, An Ancient Grudge, The Treaty of Understanding, Underground Map
+reward item 279894 279895 279896
+reward item 279898 280096
+reward item 279897 280095
+reward item 279899 279900
+why All five quests of the new Ironforge dungeon, with the chain that opens Old Ironforge Incursion.
+
+# WoW Forever's new level 13-18 dungeon under Ironforge.
+# Before the run: A Visitor to Dun Morogh (96408, a lead-in), Farsen's Watch (96392), Nip 'Em in the Bud
+# (96390) and Underground Map (96391). Only 96391 is needed for Old Ironforge Incursion (96393); the others
+# are at the same place and ask for the same Dark Iron Spies.
+# In the dungeon: 96393, 96394, 96395, 96403 and 98423. An Ancient Grudge starts and ends inside; the
+# Treaty of Understanding starts from a tablet in the last room. No class quest uses this dungeon.
+# Sources: https://www.wowhead.com/forever/guide/hall-of-thanes-dungeon-overview-location-rewards
+#          https://www.icy-veins.com/wow-forever/hall-of-thanes-quests
+#          https://www.wowhead.com/forever/quest=96391 (the map's drop and the lead-in quests)
+#          Polestar's forever-db (quest, giver and item ids; the entrance, from players' recordings)
+# Things inside have no map position, so the arrow leads to the entrance for them.
+
+step Steelgrill's Depot
+  when available 96408
+  tip On the road east from Ironforge. This quest only leads you to Earthseer Farsen.
+  accept 96408                        -- Beldin Steelgrill
+
+step Earthseer Farsen
+  when onquest 96408
+  tip Farsen is at Gol'Bolar Quarry, in the south-east of Dun Morogh.
+  turnin 96408
+
+step Farsen's Watch
+  tip Farsen is at Gol'Bolar Quarry, in the south-east of Dun Morogh.
+  accept 96392
+  talk 264936 quest 96392.1           -- Ask him to show you the lake
+  turnin 96392
+  accept 96390
+
+step Helm's Bed Lake
+  tip The Dark Iron Spies sneak around the shore east of the quarry. One of them drops the Dark Iron Map you need next, so loot them all.
+  kill 6123 quest 96390.1             -- Dark Iron Spy
+
+step The Dark Iron Map
+  when available 96391
+  tip The map starts the quest that leads to the dungeon. If you have ten kills and no map, keep killing spies.
+  collect 274268 @77.6,61.5           -- Dark Iron Map, from the spies
+  accept 96391 item 274268 @77.6,61.5 -- Right-click the Dark Iron Map
+
+step Earthseer Farsen
+  turnin 96390
+
+step Underground Map
+  when onquest 96391
+  turnin 96391                        -- Earthseer Farsen
+
+step Old Ironforge Incursion
+  accept 96393                        -- Earthseer Farsen
+
+step Old Ironforge
+  zone Ironforge
+  tip In the High Seat, King Magni's throne room, the open door on the left leads down to Old Ironforge. Both quest givers stand on the way to the dungeon.
+  accept 96403                        -- Thom Filch
+  accept 96394                        -- Afadra Dunwall
+
+step The Hall of Thanes
+  zone Ironforge
+  tip A dungeon for a group of five. The entrance is at the bottom of Old Ironforge, just past Afadra Dunwall.
+  enter "The Hall of Thanes" @28.2,47.7
+
+step An Ancient Grudge
+  zone Ironforge
+  tip The Ghostly Attendant is inside, in Anvilmar's Rest, the room of the first boss, Faldrim Anvilmar. Take the quest before the fight and hand it in on the spot.
+  accept 96395 npc 265002 @28.2,47.7  -- Ghostly Attendant, inside
+  complete 96395 @28.2,47.7           -- Faldrim Anvilmar, the first boss
+  turnin 96395 npc 265002 @28.2,47.7  -- Ghostly Attendant, inside
+
+step In the halls
+  zone Ironforge
+  tip The apparitions and souls haunt the first three rooms, so clear those before you go on. Heirlooms start to appear after the first boss, and many are in the vaults of the last room.
+  tip Bosses: Faldrim Anvilmar, Magmatus, Plunder, then Durgen Dirgehammer. Clear the looters in Durgen's room before you pull him: he fears.
+  complete 96394 @28.2,47.7           -- 15 Enraged Apparitions and 10 Tormented Souls
+  complete 96393 @28.2,47.7           -- Durgen Dirgehammer's Head, from the last boss
+  complete 96403 @28.2,47.7           -- 8 Dwarven Heirlooms
+
+step The Treaty of Understanding
+  zone Ironforge
+  tip Do not leave yet. The Treaty is a stone tablet in one of the vaults of Durgen's room; a player on Wowhead found it behind the fourth door on the right. It cannot be shared, so everyone has to take it.
+  accept 98423 item 281030 @28.2,47.7 -- Treaty of Understanding, in a vault of the last room
+
+step Afadra Dunwall
+  when complete 96394
+  zone Ironforge
+  turnin 96394
+
+step Thom Filch
+  when complete 96403
+  zone Ironforge
+  turnin 96403
+
+step King Magni Bronzebeard
+  when complete 96393
+  zone Ironforge
+  tip He sits in the High Seat, back up the stairs.
+  turnin 96393
+
+step King Magni Bronzebeard
+  when onquest 98423
+  zone Ironforge
+  turnin 98423                        -- The Treaty of Understanding
