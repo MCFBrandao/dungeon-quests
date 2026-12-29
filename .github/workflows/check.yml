@@ -1,0 +1,61 @@
+# Checks the guides with Polestar's own tools: lint against the game data, then a playtest.
+# Based on the workflow Polestar's `polestar new` writes for a community guide.
+name: Check the guides
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  POLESTAR_COMMIT: faf271e1798a8e984bcf1983a5a5deb93d971d59
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Look for guides
+        id: guides
+        run: |
+          if compgen -G 'guides/*.guide' > /dev/null; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::No .guide files yet, so there is nothing to check."
+          fi
+      - uses: actions/setup-node@v5
+        if: steps.guides.outputs.found == 'true'
+        with:
+          node-version: 24
+      - name: Install Lua 5.1
+        if: steps.guides.outputs.found == 'true'
+        run: sudo apt-get update && sudo apt-get install -y lua5.1
+      - name: QuestieDB (Forever's quests, NPCs and items)
+        if: steps.guides.outputs.found == 'true'
+        run: |
+          curl -sSfL --retry 3 -o "$RUNNER_TEMP/questiedb.zip" https://github.com/Questie/QuestieDB/releases/download/v1.1.12/QuestieDB-1.1.12-Forever.zip
+          echo "1655d0cd8eb0354f3b0cbcc4b709cc51b14dfde514208b3c4f851b503f45e070  $RUNNER_TEMP/questiedb.zip" | sha256sum -c -
+          unzip -q -o "$RUNNER_TEMP/questiedb.zip" -d "$RUNNER_TEMP/questiedb"
+      - name: Install Polestar
+        if: steps.guides.outputs.found == 'true'
+        run: |
+          git init -q "$RUNNER_TEMP/polestar"
+          cd "$RUNNER_TEMP/polestar"
+          git fetch -q --depth 1 https://github.com/Polestar-Guides/polestar "$POLESTAR_COMMIT"
+          git checkout -q FETCH_HEAD
+          npm link
+          cargo build --release --locked --manifest-path rust/Cargo.toml -p forge
+          rust/target/release/forge data build --no-web-xp --no-web-zones --questie "$RUNNER_TEMP/questiedb/QuestieDB"
+          echo "$RUNNER_TEMP/polestar/rust/target/release" >> "$GITHUB_PATH"
+      - name: Lint
+        if: steps.guides.outputs.found == 'true'
+        run: forge guide lint
+      - name: Playtest
+        if: steps.guides.outputs.found == 'true'
+        run: polestar playtest
