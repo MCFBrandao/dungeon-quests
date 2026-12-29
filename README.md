@@ -16,6 +16,7 @@ group of their own.
 | Ruins of Lordaeron | Horde | 15-20 |
 | Wailing Caverns | Alliance | 15-24 |
 | Wailing Caverns | Horde | 15-24 |
+| The Deadmines | Alliance | 17-26 |
 
 More dungeons follow, one per release. The main sources are the WoW Forever pages of
 [Wowhead](https://www.wowhead.com/forever) and [Icy Veins](https://www.icy-veins.com/wow-forever/).
