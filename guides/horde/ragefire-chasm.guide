@@ -1,0 +1,127 @@
+guide dungeon-quests/horde/ragefire-chasm
+title Ragefire Chasm
+category Dungeons
+folder Horde · 10-20
+faction Horde
+levels 13-18
+zone Orgrimmar
+coords live
+keywords Ragefire Chasm, RFC, Orgrimmar, Cleft of Shadow, Hidden Enemies, Lieutenant's Insignia, Slaying the Beast, The Power to Destroy, Testing an Enemy's Strength, Searching for the Lost Satchel, Returning the Lost Satchel, Taragaman the Hungerer, Jergosh the Invoker, Bazzalan
+reward item 15424 15443 15444 15445
+reward item 15449 15450 15451
+reward item 15452 15453 270003
+why All the Ragefire Chasm quests, with Thrall's whole Hidden Enemies chain and its choice of weapons.
+
+# The level 13-18 dungeon in Orgrimmar's Cleft of Shadow. Horde only.
+# Nothing has to be bought for these quests, at the Auction House or from vendors, so there is no purchase step.
+# Before the run: Hidden Enemies (5726, 5727) opens Thrall's dungeon part (5728).
+# In the dungeon: 5722 (handed in at Maur Grimtotem's corpse, which gives 5724), 5723, 5725, 5728 and 5761.
+# After the run: 5729 and 5730 finish Hidden Enemies; the weapon choice comes with 5730.
+# WoW Forever added no quest here that the sources know of, but it did add a third bracer choice to 5724
+# (Garrison Cuffs). No class quest uses this dungeon.
+# The far givers come first (Undercity, Thunder Bluff), then Orgrimmar, whose last stop is beside the portal.
+# Sources: https://www.icy-veins.com/wow-forever/ragefire-chasm-quests
+#          https://www.wowhead.com/forever/guide/dungeons/every-dungeon-quest-location
+#          https://www.warcrafttavern.com/forever/guides/ragefire-chasm-quests/ (the satchel's place, the chain)
+#          Polestar's forever-db (quest, giver and item ids) and data/codex/entrances.json (the entrance)
+# Things inside have no map position, so the arrow leads to the entrance for them.
+
+step Varimathras
+  zone Undercity
+  tip He is the big demon beside Sylvanas in the Royal Quarter. From Orgrimmar, take the zeppelin outside the city's main gate to Tirisfal Glades.
+  accept 5725                         -- Varimathras
+
+step Rahauro
+  zone Thunder Bluff
+  tip Rahauro is on Elder Rise. Take the flight path while you are here: you come back to hand in.
+  getfp "Thunder Bluff" optional
+  accept 5722                         -- Rahauro
+  accept 5723
+
+step Thrall
+  zone Orgrimmar
+  tip He sits in Grommash Hold, in the Valley of Wisdom. His chain opens the dungeon part of Hidden Enemies.
+  accept 5726                         -- Thrall
+
+step Skull Rock
+  when onquest 5726
+  zone Durotar
+  tip Skull Rock is the cave just east of Orgrimmar's main gate. The Burning Blade Fanatics and Apprentices inside drop the insignia. They rarely fight alone, so go with a friend or pull them one at a time.
+  collect 14544 quest 5726.1          -- Lieutenant's Insignia
+
+step Thrall
+  zone Orgrimmar
+  turnin 5726                         -- Thrall
+  accept 5727
+
+step Neeru Fireblade
+  zone Orgrimmar
+  tip He is at the far end of the Cleft of Shadow, beside the dungeon's portal. Hear his whole story: the quest counts once you have.
+  talk 3216 quest 5727.1              -- Neeru Fireblade
+  accept 5761
+
+step Thrall
+  zone Orgrimmar
+  turnin 5727                         -- Thrall
+  accept 5728
+
+step Ragefire Chasm
+  zone Orgrimmar
+  tip A dungeon for a group of five. The portal is on the lowest level of the Cleft of Shadow, beside Neeru.
+  enter "Ragefire Chasm" @52.6,49.0
+
+step Maur Grimtotem
+  zone Orgrimmar
+  tip His corpse lies in the first boss's room, Oggleflint's, on a path that branches right early on. It cannot be shared, so everyone has to take the second part from the corpse.
+  turnin 5722 npc 11834 @52.6,49.0    -- Maur Grimtotem's corpse, inside
+  accept 5724 npc 11834 @52.6,49.0
+
+step In the chasm
+  zone Orgrimmar
+  tip The troggs and shamans are in the first part. The two books drop at random from the Searing Blade Cultists and Warlocks further in.
+  tip Bosses: Oggleflint, Taragaman the Hungerer in the lava cave, then Jergosh the Invoker, with Bazzalan up the ramp from him. Everyone has to loot Taragaman's heart.
+  complete 5723 @52.6,49.0            -- 8 Ragefire Troggs and 8 Ragefire Shamans
+  complete 5761 @52.6,49.0            -- Taragaman the Hungerer's Heart
+  complete 5725 @52.6,49.0            -- Spells of Shadow and Incantations from the Nether
+  complete 5728 @52.6,49.0            -- Bazzalan and Jergosh the Invoker
+
+step Neeru Fireblade
+  when complete 5761
+  zone Orgrimmar
+  tip He stands just outside the portal.
+  turnin 5761
+
+step Thrall
+  when complete 5728
+  zone Orgrimmar
+  turnin 5728                         -- Thrall
+  accept 5729
+
+step Neeru Fireblade
+  when onquest 5729
+  zone Orgrimmar
+  turnin 5729                         -- Neeru Fireblade
+  accept 5730
+
+step Thrall
+  when onquest 5730
+  zone Orgrimmar
+  tip This last part gives the choice of weapons: an axe, a dagger, a staff or a mace.
+  turnin 5730                         -- Thrall
+
+step Rahauro
+  when complete 5723
+  zone Thunder Bluff
+  turnin 5723
+
+step Rahauro
+  when onquest 5724
+  zone Thunder Bluff
+  tip This one gives the choice of bracers.
+  turnin 5724                         -- The Lost Satchel
+
+step Varimathras
+  when complete 5725
+  zone Undercity
+  tip In the Royal Quarter again. The reward is a choice of leggings.
+  turnin 5725
