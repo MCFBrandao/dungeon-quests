@@ -31,23 +31,36 @@ step Steelgrill's Depot
   accept 96408                        -- Beldin Steelgrill
 
 step Earthseer Farsen
+  when onquest 96408
   tip Farsen is at Gol'Bolar Quarry, in the south-east of Dun Morogh.
-  turnin 96408 optional
+  turnin 96408
+
+step Farsen's Watch
+  tip Farsen is at Gol'Bolar Quarry, in the south-east of Dun Morogh.
   accept 96392
   talk 264936 quest 96392.1           -- Ask him to show you the lake
   turnin 96392
   accept 96390
 
 step Helm's Bed Lake
-  tip The Dark Iron Spies sneak around the shore east of the quarry. One of them drops the Dark Iron Map, which starts the quest you need for the dungeon: if you have ten kills and no map, keep going.
+  tip The Dark Iron Spies sneak around the shore east of the quarry. One of them drops the Dark Iron Map you need next, so loot them all.
   kill 6123 quest 96390.1             -- Dark Iron Spy
-  collect 274268 @77.6,61.5 optional  -- Dark Iron Map, from the spies
+
+step The Dark Iron Map
+  when available 96391
+  tip The map starts the quest that leads to the dungeon. If you have ten kills and no map, keep killing spies.
+  collect 274268 @77.6,61.5           -- Dark Iron Map, from the spies
   accept 96391 item 274268 @77.6,61.5 -- Right-click the Dark Iron Map
 
 step Earthseer Farsen
   turnin 96390
-  turnin 96391
-  accept 96393
+
+step Underground Map
+  when onquest 96391
+  turnin 96391                        -- Earthseer Farsen
+
+step Old Ironforge Incursion
+  accept 96393                        -- Earthseer Farsen
 
 step Old Ironforge
   zone Ironforge
