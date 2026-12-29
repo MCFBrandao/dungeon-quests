@@ -14,6 +14,8 @@ group of their own.
 | Ragefire Chasm | Horde | 13-18 |
 | Ruins of Lordaeron | Alliance | 15-20 |
 | Ruins of Lordaeron | Horde | 15-20 |
+| Wailing Caverns | Alliance | 15-24 |
+| Wailing Caverns | Horde | 15-24 |
 
 More dungeons follow, one per release. The main sources are the WoW Forever pages of
 [Wowhead](https://www.wowhead.com/forever) and [Icy Veins](https://www.icy-veins.com/wow-forever/).

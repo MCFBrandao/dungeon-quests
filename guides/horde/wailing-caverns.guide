@@ -1,0 +1,186 @@
+guide dungeon-quests/horde/wailing-caverns
+title Wailing Caverns
+category Dungeons
+folder Horde · 20-30
+faction Horde
+levels 15-24
+zone The Barrens
+coords live
+keywords Wailing Caverns, WC, The Barrens, Ratchet, Deviate Hides, Deviate Eradication, Smart Drinks, Raptor Horns, Trouble at the Docks, The Glowing Shard, In Nightmares, Mad Magglish, Mutanus the Devourer, Leaders of the Fang, Serpentbloom, The Forgotten Pools, Altered Beings, Nara Wildmane
+reward item 6504 6505 270018
+reward item 918 6480
+reward item 6476 6481 8071
+reward item 10919 270008 270009
+reward item 10657 10658
+why All seven Horde quests of Wailing Caverns, with the chains that open Leaders of the Fang and Smart Drinks.
+
+# The level 15-24 dungeon in the Barrens.
+# Nothing is bought: everything the quests ask for is a quest item you loot, so there is no purchase step.
+# The sources list no new Forever quest and no class quest here; Forever only added rewards.
+# Before the run:
+#   The Forgotten Pools (870), The Stagnant Oasis (877), Altered Beings (880), Hamuul Runetotem (1489) and Nara
+#   Wildmane (1490) open Leaders of the Fang (914). The Barrens Oases (886) is only a lead-in, so it is left out.
+#   Raptor Horns (865) opens Smart Drinks (1491).
+# In the dungeon: 914, 959, 962, 1486, 1487, 1491 and The Glowing Shard (6981), which starts from Mutanus's drop.
+# After the run: 6981 goes to Sputtervalve and Falla Sagewind, then In Nightmares (3369) to Thunder Bluff.
+# Sources: https://www.icy-veins.com/wow-forever/wailing-caverns-quests and wailing-caverns-guide (bosses, Mutanus)
+#          https://www.wowhead.com/forever/guide/dungeons/every-dungeon-quest-location
+#          https://www.warcrafttavern.com/forever/guides/wailing-caverns-quests/ (Magglish, the hand-ins)
+#          Polestar's forever-db (quest, giver and item ids) and data/codex/entrances.json (the entrance)
+# Things inside have no map position, so the arrow leads to the entrance for them.
+
+step The Crossroads
+  zone The Barrens
+  tip Tonga stands by the south gate. This chain opens Leaders of the Fang.
+  getfp "Crossroads" optional
+  accept 870                          -- Tonga Runetotem
+
+step The Forgotten Pools
+  zone The Barrens
+  tip The pools are north-west of the Crossroads. Go into the water and swim to the arrow. Kolkar centaurs camp to the west, so come in from the east.
+  complete 870 @45.3,22.8
+
+step Tonga Runetotem
+  zone The Barrens
+  turnin 870
+  accept 877
+
+step The Stagnant Oasis
+  zone The Barrens
+  tip The oasis is south-east of the Crossroads. Dive to the bubbling fissure and use the Dried Seeds there.
+  use 5068 quest 877.1 @55.6,42.8     -- Dried Seeds, at the fissure
+
+step Ratchet
+  zone The Barrens
+  tip Ratchet is on the east coast, a short way from the oasis.
+  getfp "Ratchet" optional
+  accept 959                          -- Crane Operator Bigglefuzz, on the dock
+  accept 865                          -- Mebok Mizzyrix, beside the WANTED poster
+
+step Raptor Horns
+  zone The Barrens
+  tip Sunscale Scytheclaws, level 16-18, hunt the plains around the Raptor Grounds, south-west of Ratchet. This opens Smart Drinks.
+  collect 5055 quest 865.1            -- 5 Intact Raptor Horns
+
+step Mebok Mizzyrix
+  zone The Barrens
+  turnin 865
+  accept 1491
+
+step Tonga Runetotem
+  zone The Barrens
+  turnin 877
+  accept 880
+
+step Altered Beings
+  zone The Barrens
+  tip The Oasis Snapjaws swim in the oases. Those at Lushwater Oasis are beside the dungeon.
+  collect 5098 quest 880.1            -- 8 Altered Snapjaw Shells
+
+step Tonga Runetotem
+  zone The Barrens
+  turnin 880
+  accept 1489
+
+step Elder Rise
+  zone Thunder Bluff
+  tip Fly from the Crossroads if you know the way. Hamuul and Nara are both on Elder Rise.
+  getfp "Thunder Bluff" optional
+  turnin 1489                         -- Arch Druid Hamuul Runetotem
+  accept 1490
+  turnin 1490                         -- Nara Wildmane
+  accept 914
+
+step Apothecary Zamah
+  zone Thunder Bluff
+  tip Zamah is in the Pools of Vision, the cave under Spirit Rise.
+  accept 962
+
+step Nalpak and Ebru
+  zone The Barrens
+  tip They stand in a hidden cave in the rocks above the dungeon's entrance, at the north end of Lushwater Oasis. Climb up from the west side.
+  accept 1486                         -- Nalpak
+  accept 1487                         -- Ebru
+
+step The caves before the portal
+  zone The Barrens
+  tip A dungeon for a group of five. Mad Magglish hides in these caves, stealthed, in one of a few narrow spots near the way in; keep to the right as you enter. If someone just killed him, look again on your way out.
+  tip The Ectoplasms and the other beasts here already count for Smart Drinks and Deviate Hides, and Serpentbloom grows along the walls.
+  complete 959 @46.6,35.7 optional        -- 99-Year-Old Port, from Mad Magglish
+  enter "Wailing Caverns" @46.6,35.7
+
+step In the caverns
+  zone The Barrens
+  tip Bosses: Lady Anacondra, Kresh in the water, Lord Cobrahn, Lord Pythas, Skum, Lord Serpentis and Verdan the Everliving. The four Fang leaders are Anacondra, Cobrahn, Pythas and Serpentis. Dreadfangs are the hardest to find, so kill every one you see.
+  tip Hides and Serpentbloom are shared by the whole group, so one run may not be enough.
+  complete 914 @46.6,35.7                 -- The four gems, from the Fang leaders
+  complete 1487 @46.6,35.7                -- 7 each of Ravagers, Vipers, Shamblers and Dreadfangs
+  complete 1491 @46.6,35.7                -- 6 Wailing Essence, from the Ectoplasms
+  complete 1486 @46.6,35.7 optional       -- 20 Deviate Hides
+  complete 962 @46.6,35.7 optional        -- 10 Serpentbloom, from the ground and the walls
+
+step Mutanus the Devourer
+  zone The Barrens
+  tip With the four Fang leaders dead, go back to the entrance and talk to the Disciple of Naralex. Follow and protect him to Naralex, then hold off the waves: Mutanus comes last. Everyone who needs the quest has to loot the shard.
+  accept 6981 item 10441 @46.6,35.7 optional -- Glowing Shard, from Mutanus
+
+step Before you leave
+  zone The Barrens
+  tip Check your log for The Glowing Shard, Deviate Hides, Serpentbloom and Trouble at the Docks. The beasts and flowers outside the portal count too.
+  task "I have what I need, or I am leaving without it"
+
+step Nalpak
+  when complete 1486
+  zone The Barrens
+  turnin 1486
+
+step Ebru
+  when complete 1487
+  zone The Barrens
+  turnin 1487
+
+step Mebok Mizzyrix
+  when complete 1491
+  zone The Barrens
+  tip In Ratchet again.
+  turnin 1491
+
+step Crane Operator Bigglefuzz
+  when complete 959
+  zone The Barrens
+  turnin 959
+
+step Sputtervalve
+  when onquest 6981
+  zone The Barrens
+  tip He is in Ratchet too. Ask him about the shard.
+  talk 3442 quest 6981.1              -- Sputtervalve
+
+step Falla Sagewind
+  when onquest 6981
+  zone The Barrens
+  tip Falla lives in a hut on the mountain above Wailing Caverns.
+  turnin 6981
+
+step In Nightmares
+  when available 3369
+  zone The Barrens
+  accept 3369                         -- Falla Sagewind
+
+step Nara Wildmane
+  when complete 914
+  zone Thunder Bluff
+  tip On Elder Rise. This gives the choice of a sword, a staff or a mace.
+  turnin 914
+
+step Arch Druid Hamuul Runetotem
+  when onquest 3369
+  zone Thunder Bluff
+  tip He is on Elder Rise, close to Nara.
+  turnin 3369
+
+step Apothecary Zamah
+  when complete 962
+  zone Thunder Bluff
+  tip In the Pools of Vision, under Spirit Rise.
+  turnin 962
