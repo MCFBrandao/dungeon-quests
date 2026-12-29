@@ -15,6 +15,8 @@ reward item 251485 251486
 why All six Horde quests of the new Undercity dungeon, with the chains that open them and the ones that follow.
 
 # WoW Forever's new level 15-20 dungeon above the Undercity.
+# To buy first: two of the three reagents of Unending Torment (97291), both from vendors in the Undercity.
+# Nothing is needed from the Auction House. The third, Blisterweed, is picked up during the quest.
 # Before the run:
 #   Rear Guard Patrol (356, then Forever's new 99156) opens The Wrath of Rath'mael (92422).
 #   A Recipe For Death (447, 450, 451) opens The New Plague (95216).
@@ -28,6 +30,14 @@ why All six Horde quests of the new Undercity dungeon, with the chains that open
 #          https://warcraft.wiki.gg/wiki/Rear_Guard_Patrol_(Forever) (Riptear's place)
 #          Polestar's forever-db (quest, giver and item ids; the entrance, from players' recordings)
 # Things inside have no map position, so the arrow leads to the entrance for them.
+
+step Purchases: Undercity vendors
+  when !turnedin 97291
+  zone Undercity
+  tip Buy these first: Unending Torment needs both after the dungeon. You need nothing from the Auction House. Tawny Grisette sells mushrooms in the Trade Quarter, and Ezekiel Graves sells poisons in the Rogues' Quarter.
+  tip If Tawny Grisette will not sell you the Toxic Skullcap yet, go on: the guide brings you back for it later.
+  buy 281246 x1 npc 4554 @65.2,49.8 optional -- Toxic Skullcap, from Tawny Grisette
+  buy 8923 x1 npc 4585 @75.2,51.2     -- Essence of Agony, from Ezekiel Graves
 
 step Brill
   tip The guide's dungeon quests need level 15. This chain opens The Wrath of Rath'mael. Coming from Kalimdor, take the zeppelin from Orgrimmar.
@@ -151,7 +161,7 @@ step Master Apothecary Faranell
 step Faranell's reagents
   when onquest 97291
   zone Undercity
-  tip Tawny Grisette sells mushrooms in the Trade Quarter. The Blisterweed is by the herbalism trainers. The Essence of Agony comes from the poison vendor in the Rogues' Quarter.
+  tip The Blisterweed is by the herbalism trainers. You bought the other two at the start. If one is missing, Tawny Grisette sells the Toxic Skullcap in the Trade Quarter and Ezekiel Graves the Essence of Agony in the Rogues' Quarter.
   collect 281300 quest 97291.2 @54.0,49.4 -- Blisterweed, by the Alliestars
   collect 281246 quest 97291.1 @65.2,49.8 -- Toxic Skullcap, from Tawny Grisette
   collect 8923 quest 97291.3 @75.2,51.2 -- Essence of Agony, from Ezekiel Graves
