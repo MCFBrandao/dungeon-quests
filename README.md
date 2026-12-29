@@ -11,6 +11,7 @@ group of their own.
 |---|---|---|
 | The Hall of Thanes | Alliance | 13-18 |
 | The Hall of Thanes | Horde | 13-18 |
+| Ragefire Chasm | Horde | 13-18 |
 | Ruins of Lordaeron | Alliance | 15-20 |
 | Ruins of Lordaeron | Horde | 15-20 |
 
