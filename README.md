@@ -2,11 +2,20 @@
 
 A Polestar community guide for dungeon quests and attunements in WoW: Forever.
 
-The guide is being written. Its main sources are the WoW Forever pages of
+One guide per dungeon, grouped by faction and level bracket. Each has the quests that open the
+dungeon's quests, the entrance, the run and the hand-ins. Raid quests and attunements will get a
+group of their own.
+
+| Guide | Faction | Levels |
+|---|---|---|
+| The Hall of Thanes | Alliance | 13-18 |
+| Ruins of Lordaeron | Horde | 15-20 |
+
+More dungeons follow once these two are tested in game. The main sources are the WoW Forever pages of
 [Wowhead](https://www.wowhead.com/forever) and [Icy Veins](https://www.icy-veins.com/wow-forever/).
 
 ## Changing the guide
 
-Guide files go in `guides/`, as `.guide` files. Every pull request checks them with Polestar's own
+Guide files go in `guides/alliance/` and `guides/horde/`, as `.guide` files. Every pull request checks them with Polestar's own
 tools (`.github/workflows/check.yml`). To publish, raise `version` in `pack.json` and push a matching
 tag, such as `v1.0.0`.

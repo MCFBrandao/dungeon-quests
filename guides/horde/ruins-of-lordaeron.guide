@@ -1,0 +1,181 @@
+guide dungeon-quests/horde/ruins-of-lordaeron
+title Ruins of Lordaeron
+category Dungeons
+folder Horde · 10-20
+faction Horde
+levels 15-20
+zone Tirisfal Glades
+coords live
+keywords Ruins of Lordaeron, Undercity, Rath'mael, Witherfang, The Baron, The Wrath of Rath'mael, A Frightened Request, Light's Justice, The New Plague, Unending Torment, Crest of Lordaeron, Rear Guard Patrol, A Recipe For Death
+reward item 251533 251534
+reward item 279876 279877
+reward item 279874 279875
+reward item 279864 279865 279867
+reward item 251485 251486
+why All six Horde quests of the new Undercity dungeon, with the chains that open them and the ones that follow.
+
+# WoW Forever's new level 15-20 dungeon above the Undercity.
+# Before the run:
+#   Rear Guard Patrol (356, then Forever's new 99156) opens The Wrath of Rath'mael (92422).
+#   A Recipe For Death (447, 450, 451) opens The New Plague (95216).
+# In the dungeon: 92401, 92421, 92422, 95216, and two that start inside: Unending Torment (97288, from
+# the Abominable Head) and Crest of Lordaeron (95204).
+# After the run: Unending Torment goes on in the Undercity (97289, 97290, 97291, 97292); its item choice
+# comes with 97290. No class quest uses this dungeon.
+# Sources: https://www.icy-veins.com/wow-forever/ruins-of-lordaeron-quests (both opening chains)
+#          https://www.wowhead.com/forever/guide/ruins-of-lordaeron-dungeon-overview-location-rewards
+#          https://db.icy-veins.com/wow-forever/quests/97291 (the three reagents)
+#          https://warcraft.wiki.gg/wiki/Rear_Guard_Patrol_(Forever) (Riptear's place)
+#          Polestar's forever-db (quest, giver and item ids; the entrance, from players' recordings)
+# Things inside have no map position, so the arrow leads to the entrance for them.
+
+step Brill
+  tip The guide's dungeon quests need level 15. This chain opens The Wrath of Rath'mael. Coming from Kalimdor, take the zeppelin from Orgrimmar.
+  accept 356                          -- Deathguard Linnea
+
+step Balnir Farmstead
+  tip Both kinds of undead are at the farmstead, east of Brill.
+  kill 1529 quest 356.1               -- Bleeding Horror
+  kill 1532 quest 356.2               -- Wandering Spirit
+
+step Deathguard Linnea
+  turnin 356
+  accept 99156
+
+step Riptear
+  tip Riptear is a level 13 elite abomination that wanders in the east of Tirisfal, near the Venomweb Vale. He enrages at low health, so keep a stun or a big heal for the end.
+  collect 286326 quest 99156.1 @84.0,47.5 -- Riptear's Heart
+
+step Deathguards Linnea and Kristof
+  turnin 99156                        -- Deathguard Linnea
+  accept 92422                        -- Deathguard Kristof, beside her
+
+step The Sepulcher
+  zone Silverpine Forest
+  tip Follow the road south into Silverpine Forest. Renferrel's chain opens The New Plague.
+  getfp "The Sepulcher" optional
+  accept 92401                        -- Tabitha Heartweaver
+  accept 447                          -- Apothecary Renferrel
+
+step A Recipe For Death: hearts and blood
+  zone Silverpine Forest
+  tip Grizzled bears roam most of the forest. The spiders are in the north-west hills.
+  collect 3253 quest 447.1            -- Grizzled Bear Heart
+  collect 3254 quest 447.2            -- Skittering Blood, from Moss Stalkers and Mist Creepers
+
+step The Undercity
+  zone Undercity
+  tip Faranell is in the Apothecarium, Morbin Lightbane in the Royal Quarter.
+  turnin 447                          -- Master Apothecary Faranell
+  accept 450
+  accept 92421                        -- Morbin Lightbane
+
+step Berard's Journal
+  zone Silverpine Forest
+  tip The bookshelf is in Pyrewood Village, in the south of Silverpine. The villagers turn into worgen at night, and the village is much easier with a group.
+  collect 3255 quest 450.1            -- Berard's Journal, from Berard's Bookshelf
+
+step Apothecary Renferrel
+  zone Silverpine Forest
+  turnin 450
+  accept 451
+
+step Lordamere Lake
+  zone Silverpine Forest
+  tip The skulkers and creepers live on Fenris Isle and the lake shore around it. The tumor drops from the Vile Fin murlocs along the lake.
+  collect 3256 quest 451.1            -- Lake Skulker Moss
+  collect 3257 quest 451.2            -- Lake Creeper Moss
+  collect 3258 quest 451.3            -- Hardened Tumor
+
+step The Apothecarium
+  zone Undercity
+  turnin 451                          -- Master Apothecary Faranell
+  accept 95216                        -- Theodore Griffs
+
+step Ruins of Lordaeron
+  zone Tirisfal Glades
+  tip A dungeon for a group of five. The portal is in the ruined city above the Undercity.
+  enter "Ruins of Lordaeron" @63.2,67.5
+
+step In the ruins
+  zone Tirisfal Glades
+  tip Witherfang is in King's Alley. Edward Heartweaver lies by the graveyard, next to where Rath'mael appears. Most skeletons and zombies can drop limbs, so clear as you go.
+  tip Bosses: Witherfang, The Baron, Viktor the Vile (light the chimney fire in the south-west building), The Abandoned (use the statue on Market Street), Bjork and Rath'mael.
+  complete 95216 @63.2,67.5           -- Highly Toxic Strain, from Witherfang
+  complete 92401 @63.2,67.5           -- Find Edward Heartweaver
+  complete 92422 @63.2,67.5           -- Rath'mael
+  complete 92421 @63.2,67.5           -- 25 Intact Limbs
+  accept 97288 item 280438 @63.2,67.5 optional -- Abominable Head, from The Baron: everyone can loot it
+  accept 95204 item 275521 @63.2,67.5 optional -- Crest of Lordaeron, lying in one of several places
+
+step Before you leave
+  zone Tirisfal Glades
+  tip Check your log for Unending Torment and Crest of Lordaeron. The crest can lie behind a door near The Baron, in a building on Bjork's path or along the walls by the gargoyles.
+  task "I have both quests, or I am leaving without them"
+
+step Oran Snakewrithe
+  when onquest 95204
+  zone Undercity
+  turnin 95204                        -- Crest of Lordaeron
+
+step Morbin Lightbane
+  when complete 92421
+  zone Undercity
+  turnin 92421
+
+step Theodore Griffs
+  when complete 95216
+  zone Undercity
+  turnin 95216
+
+step Master Apothecary Faranell
+  when onquest 97288
+  zone Undercity
+  turnin 97288                        -- The Baron's head
+  accept 97289
+
+step The Unfinished Abomination
+  when onquest 97289
+  zone Undercity
+  tip It is in the Apothecarium too, close to Faranell.
+  turnin 97289
+  accept 97290
+
+step Master Apothecary Faranell
+  when onquest 97290
+  zone Undercity
+  tip This part gives the choice of items: an axe, a cloak or a ring.
+  turnin 97290
+  accept 97291
+
+step Faranell's reagents
+  when onquest 97291
+  zone Undercity
+  tip Tawny Grisette sells mushrooms in the Trade Quarter. The Blisterweed is by the herbalism trainers. The Essence of Agony comes from the poison vendor in the Rogues' Quarter.
+  collect 281300 quest 97291.2 @54.0,49.4 -- Blisterweed, by the Alliestars
+  collect 281246 quest 97291.1 @65.2,49.8 -- Toxic Skullcap, from Tawny Grisette
+  collect 8923 quest 97291.3 @75.2,51.2 -- Essence of Agony, from Ezekiel Graves
+
+step Master Apothecary Faranell
+  when onquest 97291
+  zone Undercity
+  turnin 97291
+  accept 97292
+
+step The Hissing Serum
+  when onquest 97292
+  zone Undercity
+  use 281327 quest 97292.1 @44.9,62.9 -- On the apparatus above the abomination
+  turnin 97292                        -- Master Apothecary Faranell
+
+step Deathguard Kristof
+  when complete 92422
+  zone Tirisfal Glades
+  tip Back in Brill, north of the ruins.
+  turnin 92422
+
+step Tabitha Heartweaver
+  when complete 92401
+  zone Silverpine Forest
+  tip At the Sepulcher. The bat handler in the Undercity flies there if you know the flight path.
+  turnin 92401
