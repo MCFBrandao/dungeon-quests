@@ -9,9 +9,11 @@ group of their own.
 | Guide | Faction | Levels |
 |---|---|---|
 | The Hall of Thanes | Alliance | 13-18 |
+| The Hall of Thanes | Horde | 13-18 |
+| Ruins of Lordaeron | Alliance | 15-20 |
 | Ruins of Lordaeron | Horde | 15-20 |
 
-More dungeons follow once these two are tested in game. The main sources are the WoW Forever pages of
+More dungeons follow, one per release. The main sources are the WoW Forever pages of
 [Wowhead](https://www.wowhead.com/forever) and [Icy Veins](https://www.icy-veins.com/wow-forever/).
 
 ## Changing the guide

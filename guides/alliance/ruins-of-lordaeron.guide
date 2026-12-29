@@ -1,0 +1,112 @@
+guide dungeon-quests/alliance/ruins-of-lordaeron
+title Ruins of Lordaeron
+category Dungeons
+folder Alliance · 10-20
+faction Alliance
+levels 15-20
+zone Tirisfal Glades
+coords live
+keywords Ruins of Lordaeron, Undercity, Abominable Creatures, Bloodied Insignia, Crest of Lordaeron, Remember That I Love You, Captain Truman, The Baron, Rath'mael, Avette Fellwood
+reward item 279864 279865 279867
+reward item 279868 279869
+reward item 279870
+reward item 280567
+why All four Alliance quests of the new Undercity dungeon, with the way there and the last stop in Duskwood.
+
+# WoW Forever's new level 15-20 dungeon above the Undercity, played as Alliance.
+# All four quests start inside, so there is nothing to pick up before the trip:
+#   Abominable Creatures (95250) starts and ends with Captain Truman, by the entrance.
+#   Bloodied Insignia (95195) starts from a drop, Crest of Lordaeron (95189) from a crest on the ground or a
+#   wall, and Remember That I Love You (92415) from the letter near Rath'mael.
+# After the run: three hand-ins in Stormwind, then the second part of Remember That I Love You (95161) to
+# Darkshire. No class quest uses this dungeon.
+# Sources: https://www.wowhead.com/forever/guide/ruins-of-lordaeron-dungeon-overview-location-rewards (the way in)
+#          https://www.icy-veins.com/wow-forever/ruins-of-lordaeron-quests
+#          https://www.wowhead.com/forever/quest=95189 and quest=92415 (where the crest and the letter are)
+#          https://endgametools.com/en/wow-forever/news/wow-forever-ruins-of-lordaeron-entrance (the PvP flag)
+#          Polestar's forever-db (quest, giver and item ids; the entrance, from players' recordings)
+# Things inside have no map position, so the arrow leads to the entrance for them.
+
+step Stormwind Harbor
+  when !zone "Darkshore"
+  when !zone "Wetlands"
+  when !zone "Hillsbrad Foothills"
+  when !zone "Alterac Mountains"
+  when !zone "Silverpine Forest"
+  when !zone "Tirisfal Glades"
+  when !zone "Undercity"
+  zone Stormwind City
+  tip Every quest starts inside, so set off as soon as your group is ready. It is a long trip: a boat to Auberdine, another to Southshore, then on foot. Know the Southshore flight path already? Fly there instead.
+  enter "Darkshore" @22.7,56.7
+
+step Auberdine
+  when !zone "Wetlands"
+  when !zone "Hillsbrad Foothills"
+  when !zone "Alterac Mountains"
+  when !zone "Silverpine Forest"
+  when !zone "Tirisfal Glades"
+  when !zone "Undercity"
+  zone Darkshore
+  tip Take the boat to Menethil Harbor and stay on it: it goes on to Southshore.
+  enter "Hillsbrad Foothills" @32.4,43.8
+
+step To Tirisfal Glades
+  when !zone "Tirisfal Glades"
+  when !zone "Undercity"
+  zone Tirisfal Glades
+  tip From Southshore, follow the road to Hillsbrad Fields, then go north around Dalaran to Lordamere Lake. Swim north across the lake into Tirisfal Glades. The mobs on the way are above your level, so keep your distance.
+  enter "Tirisfal Glades" @63.2,67.5
+
+step Ruins of Lordaeron
+  tip A dungeon for a group of five. The portal is in the ruined city above the Undercity. The ruins count as part of the Undercity, so walking through the gate flags you for PvP.
+  enter "Ruins of Lordaeron" @63.2,67.5
+
+step Captain Truman
+  tip He stands just inside the dungeon, by the entrance.
+  accept 95250 npc 265701 @63.2,67.5  -- Captain Truman, inside
+
+step In the ruins
+  tip Skeletons drop a Bloodied Insignia: right-click it to start the quest, then collect ten more from the undead. The letter lies by Edward Heartweaver's body in the graveyard, next to where Rath'mael appears.
+  tip Bosses: Witherfang, The Baron, Viktor the Vile (light the chimney fire in the south-west building), The Abandoned (use the statue on Market Street), Bjork and Rath'mael.
+  accept 95195 item 268535 @63.2,67.5 optional -- Bloodied Insignia, from the skeletons
+  complete 95250 @63.2,67.5           -- Head of the Baron
+  accept 95189 item 268579 @63.2,67.5 optional -- Crest of Lordaeron, lying in one of several places
+  accept 92415 @63.2,67.5             -- The letter beside Edward Heartweaver
+
+step Bloodied Insignia
+  when onquest 95195
+  complete 95195 @63.2,67.5           -- 10 Bloodied Insignias, from the undead
+
+step Before you leave
+  tip Check your log for Bloodied Insignia and Crest of Lordaeron. The crest can lie behind a door near The Baron, in a building on Bjork's path, at the top of a tower or along the walls by the gargoyles.
+  task "I have both quests, or I am leaving without them"
+
+step Captain Truman
+  when complete 95250
+  tip Hand this in before you use your Hearthstone: he is inside, by the entrance.
+  turnin 95250 npc 265701 @63.2,67.5  -- Captain Truman, inside
+
+step General Marcus Jonathan
+  when complete 95195
+  zone Stormwind City
+  tip He is in the Valley of Heroes, by the city's main gate.
+  turnin 95195
+
+step Orphan Matron Nightingale
+  when onquest 92415
+  zone Stormwind City
+  tip She is in Cathedral Square, in front of the cathedral.
+  turnin 92415
+  accept 95161
+
+step Lady Dena Kennedy
+  when onquest 95189
+  zone Stormwind City
+  tip She stands by the Deeprun Tram's building.
+  turnin 95189
+
+step Avette Fellwood
+  when onquest 95161
+  zone Duskwood
+  tip She is in Darkshire. This only finishes the story, for very little experience, so do it when you are next in Duskwood.
+  turnin 95161

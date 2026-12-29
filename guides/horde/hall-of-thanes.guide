@@ -1,0 +1,101 @@
+guide dungeon-quests/horde/hall-of-thanes
+title The Hall of Thanes
+category Dungeons
+folder Horde · 10-20
+faction Horde
+levels 13-18
+zone Ironforge
+coords live
+keywords Hall of Thanes, Old Ironforge, Ironforge, An Ancient Grudge, Important Heirlooms, Ghostly Attendant, Thom Filch, Faldrim Anvilmar, Durgen Dirgehammer
+reward item 279899 279900
+reward item 279898 280096
+why What the Horde can do in the new Ironforge dungeon, with the way in through Alliance land.
+
+# WoW Forever's new level 13-18 dungeon under Ironforge, played as Horde.
+# An Ancient Grudge (96395) starts and ends inside with the Ghostly Attendant: every source has it for both factions.
+# Important Heirlooms (96403, Thom Filch in Old Ironforge): Wowhead's guide and Icy Veins have it for both
+# factions; a player's comment on Wowhead, wow-pro and Polestar's forever-db say Alliance only. So nothing here
+# waits for it: its accept is optional, and its other steps show only with the quest in the log.
+# The other three dungeon quests (96393, 96394, 98423) are Alliance only. No class quest uses this dungeon.
+# Sources: https://www.wowhead.com/forever/guide/hall-of-thanes-dungeon-overview-location-rewards (the way in)
+#          https://www.wowhead.com/forever/quest=96395 (the comment)
+#          https://www.icy-veins.com/wow-forever/hall-of-thanes-quests
+#          Polestar's forever-db (ids, the entrance) and data/crossings.json (the points between zones)
+# Things inside have no map position, so the arrow leads to the entrance for them.
+
+step Tarren Mill
+  when !zone "Arathi Highlands"
+  when !zone "Wetlands"
+  when !zone "Loch Modan"
+  when !zone "Dun Morogh"
+  when !zone "Ironforge"
+  zone Hillsbrad Foothills
+  tip There is no quick way in for the Horde: it is a long walk from Tarren Mill through Arathi, the Wetlands and Loch Modan. The mobs in the first zones are far above your level, so stay on the road and go with your group.
+  getfp "Tarren Mill" optional
+  enter "Arathi Highlands" @82.0,56.9
+
+step Arathi Highlands
+  when !zone "Wetlands"
+  when !zone "Loch Modan"
+  when !zone "Dun Morogh"
+  when !zone "Ironforge"
+  zone Arathi Highlands
+  tip Hammerfall, in the east of the zone, has a flight master if you want a shorter walk next time. The way south is over the Thandol Span.
+  enter "Wetlands" @45.5,89.1
+
+step Wetlands
+  when !zone "Loch Modan"
+  when !zone "Dun Morogh"
+  when !zone "Ironforge"
+  zone Wetlands
+  tip Follow the road south to the Dun Algaz tunnels. Alliance guards stand along the roads from here on.
+  enter "Loch Modan" @55.8,87.1
+
+step Loch Modan
+  when !zone "Dun Morogh"
+  when !zone "Ironforge"
+  zone Loch Modan
+  tip Stay in the north of the zone: the North Gate pass into Dun Morogh is a short way south-west of the Dun Algaz tunnels.
+  enter "Dun Morogh" @19.2,17.2
+
+step Into Ironforge
+  when !zone "Ironforge"
+  zone Ironforge
+  tip The guards will probably kill you a few times. Take your gear off before you reach the city, so that it loses no durability, and put it back on inside the dungeon.
+  enter "Ironforge" @21.6,77.8
+
+step Thom Filch
+  zone Ironforge
+  tip From the Great Forge, go into the High Seat, King Magni's throne room. The open door on the left leads down to Old Ironforge, where Thom Filch stands on the way to the dungeon.
+  tip Sources disagree on whether he gives Important Heirlooms to the Horde. If he has no quest for you, just go on: nothing later needs it.
+  goto 32.2,44.5 "Thom Filch"
+  accept 96403 optional               -- Thom Filch, if he offers it
+
+step The Hall of Thanes
+  zone Ironforge
+  tip A dungeon for a group of five. The entrance is at the bottom of Old Ironforge.
+  enter "The Hall of Thanes" @28.2,47.7
+
+step An Ancient Grudge
+  zone Ironforge
+  tip Put your gear back on. The Ghostly Attendant is in Anvilmar's Rest, the room of the first boss, Faldrim Anvilmar. Take the quest before the fight and hand it in on the spot.
+  accept 96395 npc 265002 @28.2,47.7  -- Ghostly Attendant, inside
+  complete 96395 @28.2,47.7           -- Faldrim Anvilmar, the first boss
+  turnin 96395 npc 265002 @28.2,47.7  -- Ghostly Attendant, inside
+
+step Dwarven Heirlooms
+  when onquest 96403
+  zone Ironforge
+  tip Heirlooms start to appear after the first boss, and many are in the vaults of the last room.
+  complete 96403 @28.2,47.7           -- 8 Dwarven Heirlooms
+
+step The rest of the dungeon
+  zone Ironforge
+  tip No other quest here is for the Horde, so stay only if you want the loot. Bosses: Faldrim Anvilmar, Magmatus, Plunder, then Durgen Dirgehammer. Clear the looters in Durgen's room before you pull him: he fears.
+  task "I am done in the dungeon"
+
+step Thom Filch
+  when complete 96403
+  zone Ironforge
+  tip Hand this in on your way out, before you use your Hearthstone.
+  turnin 96403
