@@ -251,6 +251,7 @@ step Paladins: Back to Bailor
   zone Loch Modan
   tip Then go back to Westfall for the dungeon.
   turnin 1655 reward 6993             -- Jordan's Refined Ore Shipment
+  collect 6993 quest 1654.2
 
 # ---------------------------------------------------------------- The dungeon
 
@@ -369,6 +370,7 @@ step Paladins: Back to Thundris
   when complete 1442
   zone Darkshore
   turnin 1442 reward 7083             -- Purified Kor Gem
+  collect 7083 quest 1654.4
 
 step Paladins: Jordan's Smithing Hammer
   only Human,Dwarf,Paladin
