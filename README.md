@@ -38,6 +38,8 @@ group of their own.
 | Razorfen Downs | Horde | 37-46 |
 | Krol'dok Stronghold | Alliance | 40-45 |
 | Krol'dok Stronghold | Horde | 40-45 |
+| Scarlet Monastery | Alliance | 30-46 |
+| Scarlet Monastery | Horde | 30-46 |
 | Onyxia's Lair Attunement (raid) | Alliance | 50-60 |
 | Onyxia's Lair Attunement (raid) | Horde | 55-60 |
 
