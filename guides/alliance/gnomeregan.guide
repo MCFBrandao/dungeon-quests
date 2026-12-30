@@ -1,0 +1,223 @@
+guide dungeon-quests/alliance/gnomeregan
+title Gnomeregan
+category Dungeons
+folder Alliance · 30-40
+faction Alliance
+levels 29-38
+zone Stormwind City
+coords live
+keywords Gnomeregan, Gnomer, Dun Morogh, Tinker Town, Save Techbot's Brain!, Tinkmaster Overspark, Techbot, Essential Artificials, Klockmort Spannerspan, Data Rescue, Master Mechanic Castpipe, Punch Card, Matrix Punchograph, The Grand Betrayal, High Tinker Mekkatorque, Mekgineer Thermaplugg, Gnogaine, The Day After, The Only Cure is More Green Glow, Ozzie Togglevolt, Gyrodrillmatic Excavationators, Shoni the Shilent, Robo-mechanical Guts, A Fine Mess, Kernobee, Scooty, Grime-Encrusted Ring, Return of the Ring, Gnome Improvement, Talvash del Kissel, The Sparklematic 5200, Workshop Key, Silver Bar, Moss Agate
+reward item 9623 9624 9625
+reward item 9604
+reward item 9605
+reward item 9608 9609 270045
+reward item 9535 9536 270042
+reward item 9538
+why All Alliance quests of Gnomeregan, from Stormwind, Tinker Town and Kharanos, with the ring chain and the escort inside.
+
+# The level 29-38 dungeon in Dun Morogh.
+# To buy first: 1 Silver Bar and 1 Moss Agate at the Auction House, only for Gnome Improvement (2948) at the end of the
+#   ring chain. That quest also costs 30 silver. Nothing from vendors.
+# Before the run: The Day After (2927) opens Gnogaine (2926), and Gnogaine opens The Only Cure is More Green Glow (2962).
+#   Techbot and the first punch card are outside the portal, so the guide does them before the run.
+# In the dungeon: 2922, 2924, 2928, 2929, 2930, 2962; found inside: The Sparklematic 5200! (2951, 2952), Grime-Encrusted
+#   Ring (2945, 2947, 2948) and A Fine Mess (2904), which ends in Booty Bay.
+# Left out: Klockmort's Essentials (2925, Darnassus) and Castpipe's Task (2931, Stonetalon), only lead-ins far away, and
+#   the repeatable More Sparklematic Action. The three cleaning machines give the same quest under other numbers.
+# The sources list no class quest and no new Forever quest here, only extra reward choices.
+# Optional: the Workshop Key (6893) opens the back door.
+# Sources: https://www.icy-veins.com/wow-forever/gnomeregan-quests and gnomeregan-guide (quests, bosses, the key)
+#          https://www.wowhead.com/forever/guide/dungeons/every-dungeon-quest-location
+#          https://www.warcrafttavern.com/forever/guides/gnomeregan-quests/ (the machines, the cards, the escort)
+#          Polestar's forever-db (quest, giver and item ids), data/codex/entrances.json (the entrance)
+# Things inside have no map position, so the arrow leads to the entrance for them.
+
+# ---------------------------------------------------------------- Minimum level
+# 25: the highest level a main quest here asks for (The Grand Betrayal and Data Rescue). The quests found inside are optional.
+
+step Minimum level
+  zone Stormwind City
+  tip You need level 25 to take the main quests, and the guide goes on by itself once you reach it. The dungeon itself is for levels 29 to 38. The ring quest inside opens at level 28.
+  level 25
+
+# ---------------------------------------------------------------- Purchases
+
+step Purchases: Auction House
+  when !turnedin 2948
+  zone Stormwind City
+  tip Only for the ring chain, which gives Talvash's Gold Ring. It starts from a ring that doesn't drop in every run, and it also costs 30 silver at the end. Skip this step if you'd rather buy these once you have the ring.
+  auction 2842 x1                     -- Silver Bar
+  auction 1206 x1                     -- Moss Agate
+
+# ---------------------------------------------------------------- Pick-ups
+
+step Shoni the Shilent
+  zone Stormwind City
+  tip You find Shoni in the Dwarven District.
+  accept 2928
+
+step Brother Sarno
+  when !onquest 2922
+  when !turnedin 2922
+  zone Stormwind City
+  tip Optional: a lead-in for a little extra experience. He is in the Cathedral of Light. Skip this step if you don't want it.
+  accept 2923
+
+step Tinkmaster Overspark: the lead-in
+  when onquest 2923
+  zone Ironforge
+  turnin 2923
+
+step Tinker Town
+  zone Ironforge
+  tip All five stand close together in Tinker Town.
+  accept 2922                         -- Tinkmaster Overspark
+  accept 2924                         -- Klockmort Spannerspan
+  accept 2930                         -- Master Mechanic Castpipe
+  accept 2929                         -- High Tinker Mekkatorque
+  accept 2927                         -- Gnoarn
+
+step Ozzie Togglevolt
+  zone Dun Morogh
+  tip You find Ozzie in Kharanos.
+  turnin 2927
+  accept 2926
+
+# ---------------------------------------------------------------- Outside the portal
+
+step Into Gnomeregan
+  zone Dun Morogh
+  tip The tunnel is in the west of Dun Morogh, past Brewnall Village. Go in and ride the lift down. Bring your group, because the mobs down there are elite.
+  goto 24.3,39.8 "The tunnel to Gnomeregan"
+
+step Gnogaine and the first card
+  zone Dun Morogh
+  tip This is still outside the portal. Use the empty phial on a living, green-glowing Irradiated Invader. The mobs here also drop a White Punch Card. Put it into the Matrix Punchograph 3005-A, close by, and it becomes a Yellow Punch Card.
+  use 9283 quest 2926.1 @22.1,34.1    -- Empty Leaden Collection Phial
+  collect 9284 quest 2926.1 @22.1,34.1 -- Full Leaden Collection Phial
+  task "I have the Yellow Punch Card"
+
+step Techbot
+  zone Dun Morogh
+  tip Techbot is in the northern room, also outside the portal.
+  collect 9277 quest 2922.1           -- Techbot's Memory Core
+
+step Ozzie Togglevolt: Gnogaine
+  zone Dun Morogh
+  tip Back in Kharanos. This opens the last quest for the dungeon.
+  turnin 2926
+  accept 2962
+
+# ---------------------------------------------------------------- The dungeon
+
+step Gnomeregan
+  zone Dun Morogh
+  tip A dungeon for a group of five. The portal is at the bottom of the lift.
+  enter "Gnomeregan" @22,38.7
+
+step The Only Cure is More Green Glow
+  zone Dun Morogh
+  tip Use the Heavy Leaden Collection Phial on a living irradiated mob or slime inside. The fallout only lasts two hours, so do it when your group is ready to finish the run.
+  collect 9365 quest 2962.1 @22,38.7  -- High Potency Radioactive Fallout
+
+step The punch cards
+  zone Dun Morogh
+  tip Take your card to three more machines: 3005-B in the Dormitory, 3005-C in the Launch Bay and 3005-D in the lower Engineering Labs. Electrocutioner 6000, in the Launch Bay, drops the Workshop Key, which opens the back door for later runs.
+  collect 9316 quest 2930.1 @22,38.7  -- Prismatic Punch Card
+  collect 6893 @22,38.7 optional      -- Workshop Key
+
+step Mekgineer Thermaplugg
+  zone Dun Morogh
+  tip He is the last boss, in Tinker's Court. One player should turn off the bomb dispensers during the fight.
+  complete 2929 @22,38.7
+
+step Grime-Encrusted Ring
+  zone Dun Morogh
+  tip The Dark Iron Agents near the end can drop a dirty ring, but not in every run. If you get one, right-click it to start its quest.
+  accept 2945 item 9326 @22,38.7 optional
+  task "I have the ring's quest, or no ring dropped"
+
+step The Sparklematic 5200
+  zone Dun Morogh
+  tip The cleaning machines are in the Clean Room. Use one with a Grime-Encrusted Object, which most mobs drop, and 3 silver. It gives you a box with a random item.
+  accept 2951 object 142487 @22,38.7 optional
+  collect 9308 quest 2951.1 optional -- Grime-Encrusted Object
+  turnin 2951 object 142487 @22,38.7 optional
+  accept 2952 object 142487 @22,38.7 optional
+  turnin 2952 object 142487 @22,38.7 optional
+  task "I used the machine, or I am skipping it"
+
+step The Sparklematic 5200: the ring
+  when onquest 2945
+  zone Dun Morogh
+  tip Clean the ring in the machine for 3 silver, then take the next quest from it.
+  turnin 2945 object 142487 @22,38.7
+  accept 2947 object 142487 @22,38.7
+
+step Before you leave
+  zone Dun Morogh
+  tip The Artificial Extrapolators are boxes you can open, inside and outside the portal, and each works for one player. Most mobs drop the guts. You may need another run for both.
+  complete 2924 @22,38.7 optional     -- 12 Essential Artificials
+  complete 2928 @22,38.7 optional     -- 24 Robo-mechanical Guts
+  task "I have what I need, or I am leaving without it"
+
+step Kernobee
+  zone Dun Morogh
+  tip Optional, on your way out: he is in the Dormitory, near the Clean Room. Escort him to the entrance before his bot explodes, and clear the way first. If he dies, you need a new run. His quest ends in Booty Bay.
+  accept 2904 npc 7850 @22,38.7 optional
+  complete 2904 @22,38.7 optional
+  task "Kernobee is safe, or I am skipping him"
+
+# ---------------------------------------------------------------- Hand-ins
+
+step Ozzie Togglevolt: the fallout
+  when complete 2962
+  zone Dun Morogh
+  tip Go here first, before the fallout disappears.
+  turnin 2962
+
+step Tinkmaster Overspark
+  when complete 2922
+  zone Ironforge
+  turnin 2922
+
+step Klockmort Spannerspan
+  when complete 2924
+  zone Ironforge
+  turnin 2924
+
+step Master Mechanic Castpipe
+  when complete 2930
+  zone Ironforge
+  turnin 2930
+
+step High Tinker Mekkatorque
+  when complete 2929
+  zone Ironforge
+  turnin 2929
+
+step Talvash del Kissel
+  when onquest 2947
+  zone Ironforge
+  tip Keep the ring in your bags: he needs it for his next quest.
+  turnin 2947
+  accept 2948
+
+step Gnome Improvement
+  when onquest 2948
+  zone Ironforge
+  tip Give him the Silver Bar, the Moss Agate and 30 silver. If you didn't buy them at the start, the Auction House in the Commons has them.
+  turnin 2948
+
+step Shoni the Shilent: the guts
+  when complete 2928
+  zone Stormwind City
+  tip Back in the Dwarven District.
+  turnin 2928
+
+step Scooty
+  when complete 2904
+  zone Stranglethorn Vale
+  tip You find Scooty in Booty Bay. No hurry: hand this in the next time you are there.
+  getfp "Booty Bay" optional
+  turnin 2904
