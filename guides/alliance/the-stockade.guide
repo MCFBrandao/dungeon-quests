@@ -184,7 +184,7 @@ step Master Mathias Shaw
 step Elling Trias
   when onquest 350
   zone Stormwind City
-  tip He is in the cheese shop in the Trade District, on the upper floor.
+  tip He is the cheese merchant, in his own shop between the Trade District and Old Town.
   turnin 350
   accept 2745
 
