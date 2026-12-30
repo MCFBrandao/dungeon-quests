@@ -101,15 +101,21 @@ step Katerina the Cleaner
 
 step Blazeroar
   zone Dustwallow Marsh
-  tip Zarla Ober is the boss of the largest room and turns into the dragon Blazeroar. Then click the Perfumed Note on the floor beside the body: it ends one quest and gives the next.
+  tip Zarla Ober is the boss of the largest room and turns into the dragon Blazeroar.
+  kill 255702 quest 95262.1 @75.4,13.9
   collect 276890 quest 96772.1 @75.4,13.9      -- Zarla's Journal
-  turnin 95262 @75.4,13.9
-  accept 95263 @75.4,13.9
 
 step Mason Connery
   zone Dustwallow Marsh
   tip A prisoner in one of the cells in the room of the last boss.
+  kill 264770 quest 95262.2 "Find Mason Connery" @75.4,13.9 optional
   accept 96335 npc 264770 @75.4,13.9
+
+step The Perfumed Note
+  zone Dustwallow Marsh
+  tip It lies on the floor beside Blazeroar's body. Click it: it ends one quest and gives the next.
+  turnin 95262 @75.4,13.9
+  accept 95263 @75.4,13.9
 
 step The Questioner
   zone Dustwallow Marsh
@@ -165,6 +171,6 @@ step Renzik: State Secrets
   when !turnedin 96377
   when has 274041
   zone Stormwind City
-  tip Optional: Renzik "The Shiv", beside Mathias Shaw, takes the Document Box for experience and a Fractured Insignia, and six of those make a toy. A vendor pays 25 gold for the box instead, so choose what you prefer. If you sell it, this step goes away.
+  tip Optional: Renzik, beside Mathias Shaw, takes the Document Box for experience and a Fractured Insignia, and six of those make a toy. A vendor pays 25 gold for the box instead, so choose what you prefer. If you sell it, this step goes away.
   accept 96377
   turnin 96377

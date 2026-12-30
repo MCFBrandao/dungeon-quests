@@ -6,7 +6,7 @@ faction Horde
 levels 48-60
 zone Orgrimmar
 coords live
-keywords Sunken Temple, The Temple of Atal'Hakkar, ST, Swamp of Sorrows, Jammal'an the Prophet, Atal'ai Exile, Into the Depths, Secret of the Circle, Marvon Rivetseeker, The Stone Circle, The Essence of Eranikus, Shade of Eranikus, Itharius, The God Hakkar, Avatar of Hakkar, Yeh'kinya, Hakkari Urn, Atal'alarion, Morphaz, Voodoo Feather, Bloodpetal, Atal'ai Haze, The Hunter's Charm, The Azure Key, Destroy Morphaz, Blood of Morphaz, Trolls of a Feather, Voodoo Feathers, A Better Ingredient, The Temple of Atal'Hakkar, Fel'zerul, Fetish of Hakkar, Larion, Zapper Fuel, Liv Rizzlefix, Bloodpetal Zapper, Da Voodoo
+keywords Sunken Temple, The Temple of Atal'Hakkar, ST, Swamp of Sorrows, Jammal'an the Prophet, Atal'ai Exile, Into the Depths, Secret of the Circle, Marvon Rivetseeker, The Stone Circle, The Essence of Eranikus, Shade of Eranikus, Itharius, The God Hakkar, Avatar of Hakkar, Yeh'kinya, Hakkari Urn, Atal'alarion, Morphaz, Voodoo Feather, Bloodpetal, Atal'ai Haze, The Hunter's Charm, The Azure Key, Destroy Morphaz, Blood of Morphaz, Trolls of a Feather, Voodoo Feathers, A Better Ingredient, Fel'zerul, Fetish of Hakkar, Larion, Zapper Fuel, Liv Rizzlefix, Bloodpetal Zapper, Da Voodoo
 reward item 1490
 reward item 11123 11124 270115
 reward item 10773
@@ -696,7 +696,7 @@ step Before you leave
   zone Swamp of Sorrows
   tip The worms, oozes and Deep Lurkers drop the haze. The trolls drop the fetishes. The group shares them, so you may need a second run.
   collect 11318 x5 quest 4146.1 @69.9,53.5 optional -- Atal'ai Haze
-  collect 6181 x20 quest 1445.1 @69.9,53.5 optional -- Fetish of Hakkar
+  collect 6181 x20 quest 1445.1 @76.6,51.0 optional -- Fetish of Hakkar
   task "I have them, or I'll finish them on another run"
 
 # ---------------------------------------------------------------- After the run

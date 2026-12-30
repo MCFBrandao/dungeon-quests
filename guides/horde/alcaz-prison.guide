@@ -98,6 +98,7 @@ step Katerina the Cleaner
 step Blazeroar
   zone Dustwallow Marsh
   tip Zarla Ober is the boss of the largest room and turns into the dragon Blazeroar. Then click the Perfumed Note on the floor beside the body: it ends one quest and gives the next.
+  kill 255702 quest 95454.1 @75.4,13.9
   turnin 95454 @75.4,13.9
   accept 96369 @75.4,13.9
 

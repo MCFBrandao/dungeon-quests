@@ -318,7 +318,7 @@ step Vile Priestess Hexx
   when onquest 2994
   zone The Hinterlands
   tip She is an elite at the top of Jintha'Alor, so bring your group. She drops the key to the cage.
-  collect 9472 quest 2994.1             -- Hexx's Key
+  collect 9472             -- Hexx's Key
 
 step The Ancient Egg
   when onquest 4787

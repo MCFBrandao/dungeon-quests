@@ -192,13 +192,13 @@ step The Nameless Prophet
   when onquest 7067
   zone Desolace
   tip He is in the first cave and drops the Amulet of Spirits. Use it on the spirit of each centaur Khan, then kill the ghost that comes out. That gives you a gem each time.
-  collect 17757 quest 7067 @28.2,64.2    -- Amulet of Spirits
+  collect 17757 @28.2,64.2    -- Amulet of Spirits
 
 step The first Khan
   when onquest 7067
   zone Desolace
   tip Kolk is out here, near the prophet.
-  collect 17761 quest 7067 @29.8,60.3 optional -- Gem of the First Khan
+  collect 17761 @29.8,60.3 optional -- Gem of the First Khan
   task "I have the gem from Kolk"
 
 step Cavindra
@@ -210,8 +210,8 @@ step Khans on the way
   when onquest 7067
   zone Desolace
   tip Gelk is on the purple side, and Magra on the orange side by the stairs. Both are before the portals.
-  collect 17762 quest 7067 @29.0,57.1 optional -- Gem of the Second Kahn
-  collect 17763 quest 7067 @35.2,60.2 optional -- Gem of the Third Kahn
+  collect 17762 @29.0,57.1 optional -- Gem of the Second Kahn
+  collect 17763 @35.2,60.2 optional -- Gem of the Third Kahn
   task "I have the gems from Gelk and Magra"
 
 step Shadowshard Fragments
@@ -222,7 +222,7 @@ step Shadowshard Fragments
 step The Cerulean Vial
   zone Desolace
   tip Fill the vial at the pool with orange crystals, just outside the orange portal.
-  use 17693 quest 7029 @29.1,62.5        -- Coated Cerulean Vial
+  collect 17696 quest 7029.2 @29.1,62.5    -- Filled Cerulean Vial
 
 # ---------------------------------------------------------------- The dungeon
 
@@ -237,7 +237,7 @@ step Veng
   when onquest 7067
   zone Desolace
   tip He is inside the orange side, near the boss Razorlash.
-  collect 17764 quest 7067 @29.1,62.5 optional -- Gem of the Fourth Kahn
+  collect 17764 @29.1,62.5 optional -- Gem of the Fourth Kahn
   task "I have the gem from Veng"
 
 step Purple side
@@ -248,9 +248,15 @@ step Purple side
 step Maraudos
   when onquest 7067
   zone Desolace
-  tip He is inside the purple side. With all five gems, use one of them to make the Amulet of Union.
-  collect 17765 quest 7067 @29.1,62.5 optional -- Gem of the Fifth Kahn
-  collect 17758 quest 7067.1 @29.1,62.5        -- Amulet of Union
+  tip He is inside the purple side.
+  collect 17765 @29.1,62.5 optional -- Gem of the Fifth Kahn
+  task "I have the gem from Maraudos"
+
+step The Amulet of Union
+  when onquest 7067
+  zone Desolace
+  tip With all five gems in your bags, use one of them to join them. You can do it anywhere, so ignore the arrow.
+  collect 17758 quest 7067.1 @35.2,60.2 -- Amulet of Union
 
 step Celebras the Redeemed
   zone Desolace
