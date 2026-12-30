@@ -1,0 +1,396 @@
+guide dungeon-quests/alliance/the-deadmines
+title The Deadmines
+category Dungeons
+folder Alliance · 20-30
+faction Alliance
+levels 17-26
+zone Westfall
+coords live
+keywords Deadmines, The Deadmines, DM, VC, Westfall, Moonbrook, The Defias Brotherhood, Edwin VanCleef, Red Silk Bandanas, Collecting Memories, Oh Brother, Underground Assault, The Unsent Letter, Destruction in Deadmines, Testing the Wells, Toxic Soil, Alba Fairmoon, A Dynamite Plan, Rough Dynamite, The Test of Righteousness, Whitestone Oak Lumber, Verigan's Fist, The Tome of Valor, Bastion of Stormwind, Bailor's Ore Shipment, Jordan's Smithing Hammer, Seeking the Kor Gem, Paladin
+reward item 2041 2042 6087
+reward item 2074 2089 6094 270005
+reward item 2036 2037 270007
+reward item 1893 270012 270013
+reward item 7606 7607 270015 270016
+reward item 9607
+reward item 6953
+why All seven Alliance quests of the Deadmines, with the Defias Brotherhood and WoW Forever's new Toxic Soil chain. Paladins also get all of Verigan's Fist.
+
+# The level 17-26 dungeon under Moonbrook in Westfall. Alliance only, but for one quest of Undead Paladins.
+# To buy first: 10 Rough Dynamite at the Auction House, for A Dynamite Plan (92749). Nothing from vendors.
+#   Some sites still say Coarse Dynamite: the quest changed to Rough in the beta update of 1 October 2026.
+# Before the run:
+#   The Defias Brotherhood (65, 132, 135, 141, 142, 155) opens its dungeon part (166) and Red Silk Bandanas (214).
+#   Forever's new Toxic Soil chain, from Alba Fairmoon (92742, 92744, 92745, 92747, 92748, 92749, 92750, 92751,
+#   92752), opens Destruction in Deadmines (92753).
+# In the mine before the portal: 167 and 168. In the dungeon: 166, 214, 2040, 92753 and The Unsent Letter (373),
+# which starts from VanCleef's drop. After the run, 92819 finishes the Toxic Soil chain at the back exit.
+# Left out: Speak with Shoni (2041, a lead-in from Ironforge) and Bazil Thredd (389), which opens the Stockade's quests.
+# Paladins (optional, Human and Dwarf, from 20): the whole Verigan's Fist chain. The Tome of Valor (1649-1652) and
+# The Test of Righteousness (1653, 1654, 1806), whose four parts are the lumber from this dungeon, Bailor's ore
+# (1655) before the run, and Jordan's hammer from Shadowfang Keep and the Kor Gem (1442) after it.
+# Sources: https://www.wowhead.com/forever/quest=92749 (the dynamite) and quest=92753 (the forge, the back exit)
+#          https://db.icy-veins.com/wow-forever/quests/92749
+#          https://www.icy-veins.com/wow-forever/deadmines-quests and deadmines-guide (bosses)
+#          https://www.wowhead.com/forever/guide/dungeons/every-dungeon-quest-location
+#          https://www.warcrafttavern.com/forever/guides/the-deadmines-quests/ (both chains)
+#          Polestar's forever-db (quest, giver and item ids), data/codex/entrances.json (the entrance) and its own
+#          Westfall, Loch Modan and Verigan's Fist guides (the wells, the messenger, the Paladin chain)
+# Things inside have no map position, so the arrow leads to the entrance for them.
+
+# ---------------------------------------------------------------- Purchases
+
+step Purchases: Auction House
+  when !turnedin 92749
+  tip Buy these first: Sprite Jumpsprocket needs 10 Rough Dynamite, not Coarse. If the search finds none, turn off the Auction House's "usable only" filter, which hides them without Engineering. An Engineer can also make them from Rough Stone and Linen Cloth.
+  auction 4358 x10                    -- Rough Dynamite
+
+# ---------------------------------------------------------------- Pick-ups in Stormwind
+
+step Dwarven District
+  zone Stormwind City
+  tip Wilder and Shoni are both in Stormwind's Dwarven District.
+  accept 167                          -- Wilder Thistlenettle
+  accept 168
+  accept 2040                         -- Shoni the Shilent
+
+step Paladins: The Tome of Valor (Dwarves)
+  only Dwarf,Paladin
+  when level>=20
+  when !turnedin 1649
+  when !onquest 1649
+  zone Ironforge
+  tip Optional: this chain opens The Test of Righteousness, which needs lumber from the Deadmines. Skip this step and the next if you don't want it. Tiza Battleforge is upstairs in the Hall of Mysteries, by the Mystic Ward.
+  turnin 1794 direct                  -- Tiza Battleforge
+
+step Paladins: The Tome of Valor
+  only Human,Dwarf,Paladin
+  when level>=20
+  when !turnedin 1649
+  zone Stormwind City
+  tip Optional: this chain opens The Test of Righteousness, which needs lumber from the Deadmines. Skip this step if you don't want it. Duthorian Rall is in the Cathedral of Light and gives Humans the Tome of Valor. Right-click the book to start its quest.
+  level 20
+  turnin 1793 direct only Human       -- Duthorian Rall
+  accept 1649 item 6776               -- The Tome of Valor
+  turnin 1649                         -- Duthorian Rall
+  accept 1650
+
+# ---------------------------------------------------------------- Westfall: the first chain quests
+
+step Sentinel Hill
+  zone Westfall
+  tip Gryan stands at the top of the stone tower. Alba is by the inn, below it.
+  getfp "Sentinel Hill" optional
+  accept 65                           -- Gryan Stoutmantle
+  accept 92742                        -- Alba Fairmoon
+  accept 92744
+
+step Molsen Farm's well
+  zone Westfall
+  use 254545 quest 92742.2 @46.1,38.2 -- Fill the vial at the farm's well
+
+step The Longshore murlocs
+  zone Westfall
+  tip The murlocs live along the north coast, from above the Jangolode Mine east to the Jansen Stead. They run at low health, so pull one at a time.
+  collect 254548 quest 92744.1 @49.5,9.5 -- 7 Longshore Murloc Gills
+
+step The Jansen Stead's well
+  zone Westfall
+  use 254545 quest 92742.1 @56.6,18.6 -- Fill the vial at the well
+
+step Alba Fairmoon
+  zone Westfall
+  turnin 92742
+  turnin 92744
+  accept 92745
+
+step Jangolode Mine
+  zone Westfall
+  kill 1236 quest 92745.1             -- 4 Kobold Diggers
+
+step The Gold Coast Quarry
+  zone Westfall
+  kill 1426 quest 92745.2             -- 6 Riverpaw Miners
+
+step Alba Fairmoon
+  zone Westfall
+  turnin 92745
+  accept 92747
+
+step Moonbrook
+  zone Westfall
+  tip The supplies are in crates on the ground around Moonbrook. The Defias stand in groups here, so keep to the edges.
+  collect 254676 quest 92747.1        -- 8 Suspicious Industrial Supplies
+
+step Alba Fairmoon
+  zone Westfall
+  turnin 92747
+  accept 92748
+
+# ---------------------------------------------------------------- Stormwind: the explosives
+
+step Sprite Jumpsprocket
+  zone Stormwind City
+  tip Sprite is in the Dwarven District and takes the 10 Rough Dynamite you bought at the start.
+  turnin 92748
+  accept 92749
+  turnin 92749
+  accept 92750
+
+step Jasper Fel
+  zone Stormwind City
+  tip Jasper is in Old Town, by the SI:7 building. Keep the detonator kit you get here: it is what Sprite wants.
+  turnin 92750
+  accept 92751
+
+step Sprite Jumpsprocket
+  zone Stormwind City
+  turnin 92751
+  accept 92752
+
+# ---------------------------------------------------------------- The Defias Brotherhood
+
+step Wiley the Black
+  zone Redridge Mountains
+  tip He is upstairs in the inn at Lakeshire. No flight path yet? Follow the road east through Elwynn Forest.
+  getfp "Lakeshire" optional
+  turnin 65
+  accept 132
+
+step Sentinel Hill
+  zone Westfall
+  turnin 132                          -- Gryan Stoutmantle
+  accept 135
+  turnin 92752                        -- Alba Fairmoon
+  accept 92753
+
+step Master Mathias Shaw
+  zone Stormwind City
+  tip He is upstairs in the SI:7 building in Old Town.
+  turnin 135
+  accept 141
+
+step Gryan Stoutmantle
+  zone Westfall
+  turnin 141
+  accept 142
+
+step The Defias Messenger
+  zone Westfall
+  tip He walks between Moonbrook, the Gold Coast Quarry and the Jangolode Mine. If he isn't at the arrow, follow that road until you meet him.
+  collect 1381 quest 142.1            -- A Mysterious Message
+
+step Paladins: Daphne Stilwell
+  only Human,Dwarf,Paladin
+  when onquest 1650,1651
+  zone Westfall
+  tip Her farmhouse is on the south-west coast, south of Moonbrook. Three waves of Defias Raiders attack as you take the second quest: three, four, then five. Bring your group, stay close to her and heal her. If either of you dies, take the quest again.
+  level 20
+  turnin 1650
+  accept 1651
+  complete 1651 @41.2,89.1            -- Protect Daphne Stilwell
+  turnin 1651
+  accept 1652
+
+step Sentinel Hill
+  zone Westfall
+  tip The Defias Traitor waits at the foot of the tower. If he is missing, someone else is escorting him: wait a few minutes.
+  turnin 142                          -- Gryan Stoutmantle
+  accept 155                          -- The Defias Traitor
+
+step The Defias Traitor
+  zone Westfall
+  tip Stay with him as he walks to Moonbrook, and clear whatever attacks him. He shows you the way into the Deadmines.
+  complete 155 @55.7,47.5             -- Escort him to the hideout
+
+step Sentinel Hill
+  zone Westfall
+  tip Scout Riell is beside Gryan at the top of the tower.
+  turnin 155                          -- Gryan Stoutmantle
+  accept 166
+  accept 214                          -- Scout Riell
+
+step Paladins: Duthorian Rall
+  only Human,Dwarf,Paladin
+  when onquest 1652
+  zone Stormwind City
+  tip In the Cathedral of Light again. This gives you a shield, the Bastion of Stormwind.
+  level 20
+  turnin 1652 reward 9607             -- Bastion of Stormwind
+  accept 1653
+
+step Paladins: Jordan Stilwell
+  only Human,Dwarf,Paladin
+  when onquest 1653
+  zone Dun Morogh
+  tip He works just outside the gates of Ironforge. He needs four parts, in any order. Keep the notes he gives you.
+  level 20
+  turnin 1653
+  accept 1654 optional
+
+step Paladins: Bailor Stonehand
+  only Human,Dwarf,Paladin
+  when onquest 1654
+  when !onquest 1655
+  when !turnedin 1655
+  when !has 6993
+  zone Loch Modan
+  tip He is downstairs in the house in Thelsamar with a tailoring merchant outside. This is the nearest part, so get it now.
+  accept 1655
+
+step Paladins: Bailor's ore
+  only Human,Dwarf,Paladin
+  when onquest 1655
+  zone Loch Modan
+  tip The crate is in the middle of the Mo'grosh ogre camp in the north-east, beside a big tree and a broken wagon. The ogres are elite, level 18-19, so bring about three players. Every Paladin in the group can loot the crate.
+  collect 6992 quest 1655.1           -- Jordan's Ore Shipment
+
+step Paladins: Back to Bailor
+  only Human,Dwarf,Paladin
+  when complete 1655
+  zone Loch Modan
+  tip Then go back to Westfall for the dungeon.
+  turnin 1655 reward 6993             -- Jordan's Refined Ore Shipment
+  collect 6993 quest 1654.2
+
+# ---------------------------------------------------------------- The dungeon
+
+step The mine before the portal
+  zone Westfall
+  tip A dungeon for a group of five. The way in is through a house in Moonbrook, and these two quests are in the undead part of the mine, before the portal. The undead are elite. Foreman Thistlenettle is at the end of that part.
+  tip The Union Cards drop rarely, and you leave the dungeon by another door, so get all four now if you want them.
+  collect 1875 quest 167.1            -- Thistlenettle's Badge, from the Foreman
+  collect 1894 quest 168.1 optional -- 4 Miners' Union Cards, from the other undead
+
+step The Deadmines
+  zone Westfall
+  enter "The Deadmines" @42.5,71.7
+
+step Paladins: Whitestone Oak Lumber
+  only Human,Dwarf,Paladin
+  when onquest 1654
+  zone Westfall
+  tip The Goblin Woodcarvers in Sneed's room drop it.
+  collect 6994 quest 1654.1 @42.5,71.7 -- Whitestone Oak Lumber
+
+step Sneed's Shredder
+  zone Westfall
+  tip Rhahk'Zor is the first boss, Sneed the second. Clear the goblins in Sneed's room before you pull him: his Shredder fears.
+  collect 7365 quest 2040.1 @42.5,71.7 -- Gnoam Sprecklesprocket
+
+step Gilnid's foundry
+  zone Westfall
+  tip The hidden forge is in the room of Gilnid, the third boss. Kill him, then use the Extra-Destructive Explosives beside the forge, near the middle of the room.
+  use 254553 quest 92753.1 @42.5,71.7 -- Extra-Destructive Explosives, at the forge
+
+step The ship
+  zone Westfall
+  tip Mr. Smite, Captain Greenskin and Edwin VanCleef wait on the ship; Cookie is at its far side. Nearly every Defias drops a Red Silk Bandana. VanCleef drops the letter for everyone.
+  complete 166 @42.5,71.7             -- Head of VanCleef
+  complete 214 @42.5,71.7             -- 10 Red Silk Bandanas
+  accept 373 item 2874 @42.5,71.7 optional -- An Unsent Letter, from VanCleef
+
+step Before you leave
+  zone Westfall
+  tip Check your log for The Unsent Letter. Do not use your Hearthstone: jump off the far side of the ship and leave by the back door, where Alba is waiting.
+  task "I have the letter, or I am leaving without it"
+
+# ---------------------------------------------------------------- Hand-ins
+
+step Alba Fairmoon
+  when complete 92753
+  zone Westfall
+  tip She is just outside the back door, in the hills behind Moonbrook. If you don't see her, walk a short way down the hill. Wait for her to finish talking: the last part comes about 15 seconds later.
+  turnin 92753 npc 253279 @38.7,83.7  -- Alba Fairmoon, at the back exit
+  accept 92819 npc 253279 @38.7,83.7
+  interact 581792 quest 92819.1 @38.7,83.6 -- The Detonator
+  complete 92819 @38.7,83.6           -- Watch the forge go up
+  turnin 92819 npc 253279 @38.7,83.7
+
+step Gryan Stoutmantle
+  when complete 166
+  zone Westfall
+  turnin 166
+
+step Scout Riell
+  when complete 214
+  zone Westfall
+  turnin 214
+
+step Wilder Thistlenettle
+  when complete 167
+  zone Stormwind City
+  turnin 167
+
+step Wilder Thistlenettle
+  when complete 168
+  zone Stormwind City
+  turnin 168
+
+step Shoni the Shilent
+  when complete 2040
+  zone Stormwind City
+  turnin 2040
+
+step Baros Alexston
+  when onquest 373
+  zone Stormwind City
+  tip He is in Cathedral Square, by the city hall. His next quest leads to the Stockade, so take it only when you plan to run that dungeon.
+  turnin 373                          -- The Unsent Letter
+
+# ---------------------------------------------------------------- Paladins: Verigan's Fist, the last parts
+
+step Paladins: Thundris Windweaver
+  only Human,Dwarf,Paladin
+  when onquest 1654
+  when !onquest 1442
+  when !turnedin 1442
+  when !has 7083
+  zone Darkshore
+  tip He is in Auberdine: take the boat from Stormwind Harbor. Take his quest before you hunt the naga, because the gem never drops without it.
+  accept 1442
+
+step Paladins: The north end of the Zoram Strand
+  only Human,Dwarf,Paladin
+  when onquest 1442
+  when !complete 1442
+  zone Ashenvale
+  tip Follow the coast south from Darkshore. The arrow leads you to the water's edge first; from there, swim north into the ruins.
+  goto 14.6,13.7 "The north end of the Zoram Strand"
+
+step Paladins: The Corrupted Kor Gem
+  only Human,Dwarf,Paladin
+  when onquest 1442
+  zone Ashenvale
+  tip The naga around the entrance of Blackfathom Deeps drop it, about one in two. You don't have to go inside. They are elite, level 20-24, so bring a group, but not a raid group: some players report no drop in one.
+  collect 6995 quest 1442.1           -- Corrupted Kor Gem
+
+step Paladins: Back to Thundris
+  only Human,Dwarf,Paladin
+  when complete 1442
+  zone Darkshore
+  turnin 1442 reward 7083             -- Purified Kor Gem
+  collect 7083 quest 1654.4
+
+step Paladins: Jordan's Smithing Hammer
+  only Human,Dwarf,Paladin
+  when onquest 1654
+  zone Silverpine Forest
+  tip It is in Shadowfang Keep, a dungeon for a group of five in Horde land. Go through the Wetlands, Arathi and Hillsbrad. The hammer is on a crate across from the horses in the stables, early in the dungeon.
+  collect 6895 quest 1654.3 @44.8,67.8 -- Jordan's Smithing Hammer
+
+step Paladins: Jordan Stilwell
+  only Human,Dwarf,Paladin
+  when complete 1654
+  zone Dun Morogh
+  tip Bring him all four parts, outside the gates of Ironforge.
+  turnin 1654
+
+step Paladins: Verigan's Fist
+  only Human,Dwarf,Paladin
+  when turnedin 1654
+  when !turnedin 1806
+  zone Dun Morogh
+  tip Take his last quest and wait beside him while he forges the weapon.
+  accept 1806
+  turnin 1806 reward 6953             -- Verigan's Fist
