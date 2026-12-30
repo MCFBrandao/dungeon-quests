@@ -138,6 +138,7 @@ step Paladins: Battle at the Mannoroc Coven
   when !turnedin 96438
   zone Stormwind City
   tip Optional: Katherine the Pure, in the Cathedral of Light, has the next part from level 35.
+  level 35
   accept 96438
 
 step Brother Crowley
@@ -212,6 +213,7 @@ step Paladins: The Broken Warhammer
   when onquest 96438
   zone Desolace
   tip It lies on the ground at the Mannoroc Coven, in the south of Desolace.
+  level 35
   turnin 96438 object 423703 @52.7,84.8
   accept 79939 object 423703 @52.7,84.8
 
@@ -220,7 +222,7 @@ step Paladins: The Torn Letter
   when onquest 79939
   zone Desolace
   tip The Burning Blade Summoners around the coven drop it. It can take a while.
-  collect 216956 npc 4668 @52.7,84.8  -- Torn Letter
+  collect 216956 npc 4668 @51.5,81.9  -- Torn Letter
 
 step Undead Ravagers
   when !turnedin 261
@@ -240,6 +242,7 @@ step Paladins: Katherine and the hammer
   when onquest 79939,79940
   zone Stormwind City
   tip Hear her whole story: A Lost Brother starts and ends with her.
+  level 35
   turnin 79939
   accept 79940
   turnin 79940
@@ -250,29 +253,45 @@ step Paladins: Harold Riggs
   when !turnedin 96449
   zone Wetlands
   tip The fishing trainer in Menethil Harbor. He may not have a quest mark above him, so talk to him anyway.
+  level 35
   accept 96449
+
+step Paladins: Harold's Old Dinghy
+  only Paladin
+  when onquest 96449
+  zone Wetlands
+  tip Click the dinghy by the docks. It takes you to Newman's Landing.
+  goto 9.6,62.3 "Harold's Old Dinghy"
 
 step Paladins: Newman's Landing
   only Paladin
   when onquest 96449
-  zone Wetlands
-  tip Click Harold's Old Dinghy by the docks. It takes you to Newman's Landing, where a dead crusader lies on the dock. An elite assassin of level 40 attacks you there, so heal up first. The assassin drops the orders: right-click them.
-  turnin 96449 npc 217957 @9.6,62.3
-  accept 79945 item 216610 @9.6,62.3
+  zone Dun Morogh
+  tip Harold's Old Dinghy brings you here from the docks of Menethil Harbor. A dead crusader lies on the dock. An elite assassin of level 40 attacks you there, so heal up first. The assassin drops the orders: right-click them.
+  level 35
+  turnin 96449 npc 217957
+  accept 79945 item 216610 @11.5,75.7
 
 step Paladins: A Brother In Need
   only Paladin
   when onquest 79945
   zone Stormwind City
   tip Another boat under the dock takes you back to Menethil Harbor. This quest is in the Cathedral.
+  level 35
   turnin 79945
   accept 79946
 
-step Raleigh the Devout
+step Raleigh the Devout: Brother Anton's letter
+  when onquest 1052
   zone Hillsbrad Foothills
   tip He is upstairs in the inn in Southshore. His targets are in the Library, the Armory and the Cathedral.
   getfp "Southshore" optional
   turnin 1052
+
+step Raleigh the Devout: In the Name of the Light
+  when !turnedin 1053
+  zone Hillsbrad Foothills
+  tip He is upstairs in the inn in Southshore.
   accept 1053
 
 step Magus Olvek
@@ -338,6 +357,7 @@ step Cathedral: Aeonas
   when onquest 79946,79963
   zone Tirisfal Glades
   tip Wing: Cathedral. He is in the room behind Whitemane. Take his quest, heal him to full health with your own spells, then talk to him again.
+  level 35
   turnin 79946 npc 217996 @85.3,30.7
   accept 79963 npc 217996 @85.3,30.7
   turnin 79963 npc 217996 @85.3,30.7

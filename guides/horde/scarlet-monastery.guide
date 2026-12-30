@@ -122,7 +122,7 @@ step Mages: the Bolt Charged Bramble
   use 7273 quest 1948.2 @52.04,50.74
 
 step Sage Truthseeker
-  only !Undead
+  only Orc,Troll,Tauren,Skyborne
   zone Thunder Bluff
   tip He is not for Undead players. His book is in the Library.
   accept 1049
@@ -194,10 +194,16 @@ step Braug Dimspirit: his question
   turnin 6627
   accept 1159
 
-step Parqual Fintallas
+step Parqual Fintallas: your answer
+  when onquest 1159
   zone Undercity
   tip He is in the Apothecarium. His book is in the Library.
   turnin 1159
+
+step Parqual Fintallas: Test of Lore
+  when !turnedin 1160
+  zone Undercity
+  tip He is in the Apothecarium. His book is in the Library.
   accept 1160
 
 step Master Apothecary Faranell: Hearts of Zeal
@@ -235,7 +241,7 @@ step Library: Test of Lore
   collect 5861 quest 1160.1 @85.3,32.1
 
 step Library: Compendium of the Fallen
-  only !Undead
+  only Orc,Troll,Tauren,Skyborne
   zone Tirisfal Glades
   tip Wing: Library. The book is on a shelf in the corner room between the last two hallways.
   collect 5535 quest 1049.1 @85.3,32.1
@@ -308,7 +314,7 @@ step Monika Sengutz
   turnin 1051
 
 step Sage Truthseeker: the compendium
-  only !Undead
+  only Orc,Troll,Tauren,Skyborne
   when complete 1049
   zone Thunder Bluff
   tip You choose one of three rewards.
