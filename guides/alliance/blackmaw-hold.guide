@@ -216,15 +216,9 @@ step Gatekeeper Rageroar: Blackmaw Reclamation
 
 # ---------------------------------------------------------------- The dungeon
 
-step The Blackmaw cave
-  when !zone "Blackmaw Hold"
-  zone Azshara
-  tip The dungeon is at the end of this cave, in the hills west of Ursolan.
-  goto 39.0,33.7 "The mouth of the cave"
-
 step Blackmaw Hold
   zone Azshara
-  tip A dungeon for a group of five. Pick up the Nordrassil Root Caps everywhere on the way. They grow back during the run.
+  tip A dungeon for a group of five, at the end of a cave in the hills. The mouth of the cave is at 39.0,33.7. Pick up the Nordrassil Root Caps everywhere on the way. They grow back during the run.
   enter "Blackmaw Hold" @35.0,23.5
 
 step Withermaw
