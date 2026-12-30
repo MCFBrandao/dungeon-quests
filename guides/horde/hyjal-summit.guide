@@ -146,7 +146,7 @@ step Bandalar
 step Jereman: The Gods of the Summit
   zone Mount Hyjal
   tip The raven talks to you after Bandalar dies. He moves around the raid.
-  accept 93314 "The Gods of the Summit" npc 259944 @89.8,32.7
+  accept 93314 "The Gods of the Summit" npc 278025 @89.8,32.7
 
 step Old Gloomlurker
   zone Mount Hyjal
@@ -196,8 +196,8 @@ step Tracker Stillwind
 step Jereman: before the Council of Thorns
   zone Mount Hyjal
   tip He waits at the bottom of the winding stairs that lead to the Council of Thorns.
-  turnin 93314 "The Gods of the Summit" npc 259944 @89.8,32.7
-  accept 99600 "The Darkness Below" npc 259944 @89.8,32.7
+  turnin 93314 "The Gods of the Summit" npc 278025 @89.8,32.7
+  accept 99600 "The Darkness Below" npc 278025 @89.8,32.7
 
 step Council of Thorns
   zone Mount Hyjal
@@ -212,8 +212,8 @@ step Nythus the Dreambound
 step Jereman: at Nythus
   zone Mount Hyjal
   tip Place: Rootspire. He flies down where Nythus died.
-  turnin 99600 "The Darkness Below" npc 259944 @89.8,32.7
-  accept 99602 "The Wild King Must Die" npc 259944 @89.8,32.7
+  turnin 99600 "The Darkness Below" npc 278025 @89.8,32.7
+  accept 99602 "The Wild King Must Die" npc 278025 @89.8,32.7
 
 step The Wild King
   zone Mount Hyjal
@@ -223,7 +223,7 @@ step The Wild King
 step Jereman: The Wild King Must Die
   zone Mount Hyjal
   tip Place: Rootspire. Go back through the portal to Jereman, where Nythus died. The reward is the Big Bauble Bag.
-  turnin 99602 "The Wild King Must Die" npc 259944 @89.8,32.7
+  turnin 99602 "The Wild King Must Die" npc 278025 @89.8,32.7
 
 # ---------------------------------------------------------------- Tier 1: shoulders, boots and chest
 
