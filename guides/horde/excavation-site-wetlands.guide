@@ -1,0 +1,108 @@
+guide dungeon-quests/horde/excavation-site-wetlands
+title Excavation Site: Wetlands
+category Dungeons
+folder Horde · 30-40
+faction Horde
+levels 26-33
+zone Orgrimmar
+coords live
+keywords Excavation Site, Excavation Site: Wetlands, Wetlands, Thelgen Rock, Changing Tastes, Borstan, Thicket Raptor Meat, Dragonmaw Rumors, Zaruk, Hammerfall, Open the Maw, Deathstalker Agent, Dragonmaw Dispatch, Elder Knowledge, Titan Relic, Bashana Runetotem, Earthen Echo, Muln Earthfury, Skywatcher Plateau, Relic Guardian, Saltspine, Shadetooth
+reward item 280805 280766
+reward item 271740 271732
+reward item 271719 271766 271767
+why All five Horde quests of this new Forever dungeon, from Orgrimmar and Hammerfall to the last hand-in in Mulgore.
+
+# The new Forever dungeon in the Wetlands, level 26-33. Its quests open at 24.
+# Nothing is bought: everything the quests ask for is looted, so there is no purchase step.
+# Quests: Changing Tastes (95697), Dragonmaw Rumors (95663), which opens Open the Maw (95682), and Elder Knowledge
+# (95664) from the Titan Relic, which leads to Earthen Echo (98823). The sources list no class quest here.
+# Sources: https://www.icy-veins.com/wow-forever/excavation-site-wetlands-quests and excavation-site-wetlands-guide
+#          https://www.wowhead.com/forever/guide/dungeons/every-dungeon-quest-location
+#          https://www.warcrafttavern.com/forever/guides/excavation-site-wetlands-quests/ (places inside, the way to Muln)
+#          https://bytetavern.com/wow-forever-excavation-site-wetlands-guide/ (the way there)
+#          Polestar's forever-db (quest, giver and item ids), data/codex/entrances.json (the entrance)
+# Things inside have no map position, so the arrow leads to the entrance for them.
+
+# ---------------------------------------------------------------- Pick-ups
+
+step Borstan
+  zone Orgrimmar
+  tip He is in the Drag, on the second floor.
+  level 24
+  accept 95697
+
+step Zaruk
+  zone Arathi Highlands
+  tip He is in Hammerfall, in the east of the zone. Take the zeppelin to the Undercity and fly there. No flight path yet? Fly to Tarren Mill and follow the road east through Arathi.
+  level 24
+  getfp "Hammerfall" optional
+  accept 95663
+
+step Over the Thandol Span
+  when !zone "Wetlands"
+  zone Arathi Highlands
+  tip The Horde has no flight path in the Wetlands, so travel with your group. Follow the road south over the bridge.
+  enter "Wetlands" @45.5,89.1
+
+step Deathstalker Agent
+  zone Wetlands
+  tip Follow the road south past Dun Modr. He hides outside the dungeon, close to the entrance.
+  turnin 95663
+  accept 95682
+
+# ---------------------------------------------------------------- The dungeon
+
+step Excavation Site: Wetlands
+  zone Wetlands
+  tip A dungeon for a group of five. The path to the entrance starts just south of the Thelgen Rock cave.
+  enter "Excavation Site: Wetlands" @50.7,61.1
+
+step The Dragonmaw camp
+  zone Wetlands
+  tip Saltspine is at the lake, then Shadetooth at his den. Clear the stealthed raptors in the bushes before you pull Shadetooth. The Dragonmaw orcs come after him. An elite Dragonmaw Thaumaturgist carries the Dispatch.
+  complete 95682 @50.7,61.1           -- 2 Saboteurs, 4 Warders and the Dragonmaw Dispatch
+
+step Relic Guardian
+  zone Wetlands
+  tip He is asleep until you use the Archival Panel to his right. He drops the Titan Relic: right-click it to start the quest.
+  accept 95664 item 270866 @50.7,61.1 optional -- Titan Relic
+  task "The Relic Guardian is dead, and I looked for the Titan Relic"
+
+step Before you leave
+  zone Wetlands
+  tip The Thicket Hunters, Lurkers and Stalkers drop the raptor meat, after the first boss. If you are short, you may need another run.
+  complete 95697 @50.7,61.1 optional  -- 4 Thicket Raptor Meat
+  task "I have the meat, or I am leaving without it"
+
+# ---------------------------------------------------------------- Hand-ins
+
+step Deathstalker Agent: Open the Maw
+  when complete 95682
+  zone Wetlands
+  tip Hand this in outside the dungeon, before you use your Hearthstone.
+  turnin 95682
+
+step Borstan: the meat
+  when complete 95697
+  zone Orgrimmar
+  tip Back in the Drag, on the second floor.
+  turnin 95697
+
+step Bashana Runetotem
+  when onquest 95664
+  zone Thunder Bluff
+  tip Bashana is on Elder Rise.
+  turnin 95664
+  accept 98823
+
+step The path to Skywatcher Plateau
+  when onquest 98823
+  zone Mulgore
+  tip Take a lift down from Thunder Bluff. The mountain path up to the plateau starts north of the city.
+  goto 40.3,17.6 "The path to Skywatcher Plateau"
+
+step Muln Earthfury
+  when onquest 98823
+  zone Mulgore
+  tip He is in the largest tent of the Earthen Ring camp.
+  turnin 98823

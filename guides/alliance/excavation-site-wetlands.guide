@@ -1,0 +1,188 @@
+guide dungeon-quests/alliance/excavation-site-wetlands
+title Excavation Site: Wetlands
+category Dungeons
+folder Alliance · 30-40
+faction Alliance
+levels 26-33
+zone Redridge Mountains
+coords live
+keywords Excavation Site, Excavation Site: Wetlands, Wetlands, Whelgar's Excavation Site, Thelgen Rock, Songblade Search, Fallen in the Fen, Dorin Songblade, Daewyn Songblade, Seeking Caitlin, Lost in the Thicket Things, Heartwoven, Caitlin Grassman, Ardin Grassman, Highland Hides, Young Crocolisk Skins, James Halloran, Horrors in the Highland, Highland Horror, Rethiel the Greenwarden, Tramping Paws, Fire Taboo, Blisters on the Land, Lost Relic Carry, Prehistoric Prism, Titan Relic, Relic Guardian, Saltspine, Shadetooth
+reward item 271667 271670 271664
+reward item 271769 271768
+reward item 271766 271716 271767
+why All nine Alliance quests of this new Forever dungeon, with Rethiel's chain before it and every hand-in after it.
+
+# The new Forever dungeon in the Wetlands, level 26-33. Its quests open at 24.
+# Nothing is bought: everything the quests ask for is looted or handed over, so there is no purchase step.
+# Before the run:
+#   Rethiel's chain (463, 276, 277, 275) opens Horrors in the Highland (95646).
+#   Young Crocolisk Skins (484) opens Highland Hides (98815).
+#   Seeking Caitlin (95737) is only a lead-in to Lost in the Thicket Things (95647).
+# Handed in or taken inside: 95647 and Heartwoven (95809) at Ardin, Songblade Search (95772) and Fallen in the Fen
+#   (95795) at Daewyn, Lost Relic Carry (95810) from the Titan Relic. That one leads to Prehistoric Prism (98824).
+# Left out: Daily Delivery (469), only a lead-in, and Halloran's and Rethiel's later quests, which have no part in the
+# dungeon. The sources list no class quest here.
+# Sources: https://www.icy-veins.com/wow-forever/excavation-site-wetlands-quests and excavation-site-wetlands-guide
+#          https://www.wowhead.com/forever/guide/dungeons/every-dungeon-quest-location
+#          https://www.warcrafttavern.com/forever/guides/excavation-site-wetlands-quests/ (places inside, counts)
+#          https://wowforeverguides.com/dungeons/excavation-site-wetlands/quests (cross-check)
+#          Polestar's forever-db (quest, giver and item ids), data/codex/entrances.json (the entrance)
+# Things inside have no map position, so the arrow leads to the entrance for them.
+
+# ---------------------------------------------------------------- Pick-ups
+
+step Dorin Songblade
+  zone Redridge Mountains
+  tip He is in Lakeshire.
+  level 24
+  getfp "Lakeshire" optional
+  accept 95772
+
+step Llana
+  when !onquest 95647
+  when !turnedin 95647
+  zone Ashenvale
+  tip Optional: a lead-in for a little extra experience. She sells reagents in Astranaar. If you aren't going to Kalimdor anyway, skip this step. From Auberdine, the boat takes you to Menethil Harbor.
+  accept 95737
+
+step Caitlin Grassman: Seeking Caitlin
+  when onquest 95737
+  zone Wetlands
+  turnin 95737
+
+step Menethil Harbor
+  zone Wetlands
+  tip Caitlin is by the inn, and James Halloran is on the west side, by the docks.
+  getfp "Menethil Harbor" optional
+  accept 95647                        -- Caitlin Grassman
+  accept 484                          -- James Halloran
+
+step First Mate Fitzsimmons
+  when !onquest 276
+  when !turnedin 276
+  zone Wetlands
+  tip He is in the inn. His quest leads you to Rethiel. It is only a lead-in, so skip it if he doesn't offer it.
+  accept 463
+
+step Young crocolisks
+  zone Wetlands
+  tip They lurk in the pools along the road east. You need six skins.
+  collect 3397 x6 quest 484.1         -- Young Crocolisk Skins
+
+step Rethiel the Greenwarden: The Greenwarden
+  when onquest 463
+  zone Wetlands
+  turnin 463
+
+step Rethiel the Greenwarden
+  zone Wetlands
+  tip He stands by the river in the Green Belt. His three quests open the one for the dungeon.
+  accept 276
+
+step Mosshide gnolls
+  zone Wetlands
+  tip They hold the hills south-east of the Green Belt.
+  kill 1007 x15 quest 276.1           -- Mosshide Gnoll
+  kill 1008 x10 quest 276.2           -- Mosshide Mongrel
+
+step Rethiel the Greenwarden: Fire Taboo
+  zone Wetlands
+  turnin 276
+  accept 277
+
+step Crude Flint
+  zone Wetlands
+  tip The Mosshide Fenrunners and Trappers along the river north-west of Rethiel drop it. The drop rate can be low.
+  collect 2611 x9 quest 277.1         -- Crude Flint
+
+step Rethiel the Greenwarden: Blisters on the Land
+  zone Wetlands
+  turnin 277
+  accept 275
+
+step Fen Creepers
+  zone Wetlands
+  tip They stay near the rivers and pools, and sneak when out of combat, so look closely.
+  kill 1040 x12 quest 275.1           -- Fen Creeper
+
+step Rethiel the Greenwarden: Horrors in the Highland
+  zone Wetlands
+  level 24
+  turnin 275
+  accept 95646
+
+step James Halloran
+  zone Wetlands
+  tip Back in Menethil Harbor. Hand in the skins and he asks for hides from the dungeon.
+  level 24
+  turnin 484
+  accept 98815
+
+# ---------------------------------------------------------------- The dungeon
+
+step Excavation Site: Wetlands
+  zone Wetlands
+  tip A dungeon for a group of five. The path to the entrance starts just south of the Thelgen Rock cave.
+  enter "Excavation Site: Wetlands" @50.7,61.1
+
+step Past Shadetooth
+  zone Wetlands
+  tip Saltspine is at the lake, then Shadetooth at his den. Clear the stealthed raptors in the bushes before you pull Shadetooth. After him comes the Dragonmaw orc camp: Daewyn's body lies in a hut there, and the Highland Horror stands by a hut too.
+  turnin 95772 npc 262465 @50.7,61.1  -- Daewyn Songblade, inside
+  accept 95795 npc 262465 @50.7,61.1
+  complete 95646 @50.7,61.1           -- Horrible Rootcore, from the Highland Horror
+
+step Ardin Grassman
+  zone Wetlands
+  tip He is by the wooden platform next to the last boss, the Relic Guardian.
+  talk 262681 quest 95647.1 @50.7,61.1
+  turnin 95647 npc 262681 @50.7,61.1  -- Ardin Grassman, inside
+  accept 95809 npc 262681 @50.7,61.1
+
+step Relic Guardian
+  zone Wetlands
+  tip He is asleep until you use the Archival Panel to his right. He drops the Titan Relic: right-click it to start the quest.
+  accept 95810 item 270865 @50.7,61.1 optional -- Titan Relic
+  task "The Relic Guardian is dead, and I looked for the Titan Relic"
+
+step Before you leave
+  zone Wetlands
+  tip The Thicket Hunters, Lurkers and Matriarchs around Shadetooth drop the hides. Some beta players got none, so don't wait for them too long.
+  complete 98815 @50.7,61.1 optional  -- 4 Thicket Raptor Hides
+  task "I have the hides, or I am leaving without them"
+
+# ---------------------------------------------------------------- Hand-ins
+
+step Prospector Whelgar
+  when onquest 95810
+  zone Wetlands
+  tip He is below ground in Whelgar's Excavation Site, west of the dungeon. He gives the relic back to you for Ironforge.
+  turnin 95810
+  accept 98824
+
+step Rethiel the Greenwarden: the root core
+  when complete 95646
+  zone Wetlands
+  turnin 95646
+
+step Caitlin Grassman
+  when onquest 95809
+  zone Wetlands
+  turnin 95809
+
+step James Halloran: the hides
+  when complete 98815
+  zone Wetlands
+  turnin 98815
+
+step High Explorer Magellas
+  when onquest 98824
+  zone Ironforge
+  tip He is in the Hall of Explorers.
+  turnin 98824
+
+step Dorin Songblade: Fallen in the Fen
+  when onquest 95795
+  zone Redridge Mountains
+  tip Back in Lakeshire.
+  turnin 95795
