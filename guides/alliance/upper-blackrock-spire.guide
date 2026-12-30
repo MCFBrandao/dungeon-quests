@@ -132,11 +132,15 @@ step Count Remington Ridgewell
   accept 4766 optional
   task "I took it, or I am going straight to Mayara"
 
+step Morgan's Vigil: Mayara Brightwing: Ridgewell's message
+  when onquest 4766
+  zone Burning Steppes
+  turnin 4766
+
 step Morgan's Vigil: Mayara Brightwing
   zone Burning Steppes
   tip In the south-east of the zone. Her quest is done in the Rookery.
   getfp "Morgan's Vigil" optional
-  turnin 4766 optional
   accept 4764
 
 step Morgan's Vigil: Marshal Maxwell
@@ -229,6 +233,7 @@ step End of the Dark Horde
   when !turnedin 84377
   zone Burning Steppes
   tip Use the head to start the quest.
+  level 60
   accept 84377 item 227911
 
 step Awbee
@@ -290,6 +295,7 @@ step Master Mathias Shaw: the second quest
   when turnedin 84377
   when !turnedin 97883
   zone Stormwind City
+  level 60
   accept 97883
 
 step Major Mattingly

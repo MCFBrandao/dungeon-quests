@@ -163,10 +163,14 @@ step Apothecary Zinge
   accept 4769 optional
   task "I took it, or I am going straight to Kargath"
 
+step Kargath: Shadowmage Vivian Lagrave: Zinge's message
+  when onquest 4769
+  zone Badlands
+  turnin 4769
+
 step Kargath: Shadowmage Vivian Lagrave
   zone Badlands
   tip Her quest is done in the Rookery.
-  turnin 4769 optional
   accept 4768
 
 # ---------------------------------------------------------------- The dungeon
