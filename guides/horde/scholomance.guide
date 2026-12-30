@@ -314,8 +314,8 @@ step Shamans: Sagorne Creststrider: the diamonds
   only Shaman
   when onquest 7667
   zone Orgrimmar
-  collect 12800 quest 7667.1 @38.7,35.9     -- Azerothian Diamond
-  collect 18335 quest 7667.2 @38.7,35.9     -- Pristine Black Diamond
+  collect 12800 quest 7667.1     -- Azerothian Diamond
+  collect 18335 quest 7667.2     -- Pristine Black Diamond
   turnin 7667
 
 step Shamans: Sagorne Creststrider: The Darkreaver Menace

@@ -308,8 +308,8 @@ step Shamans: Eldrun Stormbreaker: the diamonds
   only Shaman
   when onquest 97168
   zone Ironforge
-  collect 12800 quest 97168.1 @47.1,13.8     -- Azerothian Diamond
-  collect 18335 quest 97168.2 @47.1,13.8     -- Pristine Black Diamond
+  collect 12800 quest 97168.1     -- Azerothian Diamond
+  collect 18335 quest 97168.2     -- Pristine Black Diamond
   turnin 97168
 
 step Shamans: Eldrun Stormbreaker: The Darkreaver Menace
