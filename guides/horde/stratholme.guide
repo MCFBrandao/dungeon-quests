@@ -1,0 +1,692 @@
+guide dungeon-quests/horde/stratholme
+title Stratholme
+category Dungeons
+folder Horde · 50-60
+faction Horde
+levels 56-60
+zone Eastern Plaguelands
+coords live
+keywords Stratholme, Strat, Strat Live, Strat Undead, Key to the City, Argent Dawn, Light's Hope Chapel, The Flesh Does Not Lie, The Active Agent, Scourge Data, Houses of the Holy, Stratholme Holy Water, The Great Ezra Grimm, Smokey LaRue, The Archivist, Archivist Galford, The Truth Comes Crashing Down, Balnazzar, Above and Beyond, Baron Rivendare, Lord Maxwell Tyrosus, The Argent Hold, The Restless Souls, Egan's Blaster, The Medallion of Faith, Aurius' Reckoning, Malor the Zealous, Tirion Fordring, Demon Dogs, Blood Tinged Skies, Carrion Grubbage, Redemption, Of Forgotten Memories, Of Lost Honor, Of Love and Family, Find Myranda, Scarlet Subterfuge, In Dreams, Taelan Fordring, Mark of Fordring, Menethil's Gift, Ras Frostwhisper, Paladin Charger, Collection of Goods, Nathanos Blightcaller, To Kill With Purpose, Un-Life's Little Annoyances, The Ranger Lord's Behest, Duskwing, The Corpulent One, Borelgore, Ramstein
+reward item 15411 15413 15418 15421 16058
+reward item 13209 19812
+reward item 13216 13217
+reward item 13315
+reward item 13171
+reward item 17001 18022
+reward item 16994 16995
+reward item 17002 17003 17004
+why All Horde quests of Stratholme, with the side of each quest, Living or Undead, the Tirion Fordring and Nathanos chains, and the Ras Frostwhisper and Paladin chains as options.
+
+# The level 58-60 dungeon in the north of the Eastern Plaguelands. Its quests start at level 52 to 56.
+# Nothing to buy, apart from the materials of the Paladin charger chain.
+# Two sides: the main gate (Scarlet side, "live") at 26.6,10.6 and the service entrance (Scourge side, "undead") at 41.6,16.
+# Key to the City (12382): optional, drops inside, opens the gate to the undead side.
+# Side of each quest:
+#   Living: The Archivist (5251), The Truth Comes Crashing Down (5262), The Great Ezra Grimm (5214), The Restless Souls (5282),
+#     Of Love and Family (5848), and the medallion for The Medallion of Faith (5122), which Aurius takes on the Undead side.
+#   Undead: The Active Agent (5213), Aurius' Reckoning (5125), Above and Beyond (5263), Menethil's Gift (5463), Ramstein (6163).
+#   Both: The Flesh Does Not Lie (5212), Houses of the Holy (5243), the Paladins' holy water (97179).
+# Order inside: The Archivist must be handed in before Balnazzar's head can start its quest, and that quest before Above and Beyond.
+#   So the guide goes to Light's Hope Chapel twice while the group stays inside.
+# Main quests: 5212, 5213, 5214, 5243, 5251, 5262, 5263 to 5265, 5281, 5282, 5122, 5125, 5542 to 5944 (Tirion Fordring), 6022 to 6163 (Nathanos).
+# Optional: 5382 to 5466 (Ras Frostwhisper), which needs a Scholomance run before and one after.
+# Class chains, optional: Paladin 97174 to 97185 (the charger).
+# Sources: https://www.warcrafttavern.com/forever/guides/stratholme-living-quests/ and
+#          https://www.warcrafttavern.com/forever/guides/stratholme-undead-quests/ (places inside, based on Classic, as they say)
+#          https://conquestcapped.com/guides/wow-forever/wow-forever-stratholme-quests/ (quest list, what is new)
+#          https://www.izoate.com/blog/how-to-get-mark-of-fordring-in-wow-forever-in-dreams-quest-walkthrough/ (In Dreams)
+#          https://db.icy-veins.com/wow-forever/quests/84330 and
+#          https://wow-boost.com/guides/wow-forever-orthas-quest-chain (Orthas)
+#          Polestar's forever-db and data/codex (entrances, key), its Plaguelands guides (GPL-3.0)
+# Polestar's data says the rewards of The Argent Hold and Aurius' Reckoning are gone in Forever.
+# Left out: the Blacksmith specialization quests 5305 and 5307 (recipes), and the dungeon set quests.
+# The Orthas Paladin chain (84318) is listed for Alliance only, so it is not in this guide.
+# Things inside have no map position, so the arrow leads to the entrance.
+
+# ---------------------------------------------------------------- Minimum level
+# 56: the highest level a main quest here asks for.
+
+step Minimum level
+  zone Orgrimmar
+  tip You need level 56 to take the main quests, and the guide goes on by itself once you reach it. The dungeon itself is for levels 58 to 60.
+  level 56
+
+# ---------------------------------------------------------------- Purchases: Auction House
+
+step Paladins: Auction House: the barding
+  only Paladin
+  when level>=60
+  when !turnedin 97179
+  zone Orgrimmar
+  tip Only for the optional charger chain, which also costs 350 gold in donations. Skip this step if you don't want to do it.
+  auction 14047 x40                    -- Runecloth
+  auction 8836 x10                     -- Arthas' Tears
+  auction 12360 x6                     -- Arcanite Bar
+
+step Paladins: Auction House: the diamonds
+  only Paladin
+  when level>=60
+  when !turnedin 97184
+  zone Orgrimmar
+  tip Also only for the charger chain. Skip this step if you don't want to do it.
+  auction 12800 x1                     -- Azerothian Diamond
+  auction 18335 x1                     -- Pristine Black Diamond
+
+# ---------------------------------------------------------------- Purchases: vendors
+
+step Paladins: Enriched Manna Biscuits
+  only Paladin
+  when level>=60
+  when !turnedin 97186
+  zone Tirisfal Glades
+  tip Only for the optional charger chain. The quartermaster at The Bulwark sells five for 60 silver once the Argent Dawn is Friendly with you.
+  buy 13724 x20 npc 10856 optional  -- Enriched Manna Biscuit
+  task "I have 20, or I am skipping the charger"
+
+# ---------------------------------------------------------------- Optional class chain: the Paladin charger, before the run
+
+step Paladins: Garen Largo
+  only Paladin
+  when level>=60
+  when !turnedin 97185
+  when !onquest 97174
+  when !turnedin 97174
+  zone Undercity
+  tip Optional: the long chain for your epic mount, new in Forever, with runs in Stratholme, Dire Maul and the Scholomance.
+  level 60
+  accept 97174 npc 260093 optional
+  task "I took it, or I am skipping this chain"
+
+step Paladins: Danitha Morr
+  only Paladin
+  when onquest 97174
+  zone Tirisfal Glades
+  tip She is upstairs in Bandarion Keep, in the west of the zone.
+  turnin 97174
+  accept 97175
+
+step Paladins: Zayus
+  only Paladin
+  when onquest 97175
+  zone Orgrimmar
+  tip He is in the Valley of Spirits and takes 150 gold at the hand-in.
+  money 150g
+  turnin 97175
+  accept 97177
+
+step Paladins: Danitha Morr: the censer
+  only Paladin
+  when onquest 97177
+  zone Tirisfal Glades
+  turnin 97177
+  accept 97176
+
+step Paladins: Exorcising Terrordale
+  only Paladin
+  when onquest 97176
+  zone Eastern Plaguelands
+  tip Stand in a green glowing patch in Terrordale, in the far north-west, and use the censer there. Up to three spirits come at once.
+  use 18752 quest 97176.1 @14.5,25.5
+  kill 14564 x25 quest 97176.1          -- Terrordale Spirit
+
+step Paladins: Danitha Morr: Ott
+  only Paladin
+  when onquest 97176
+  zone Tirisfal Glades
+  turnin 97176
+  accept 97178
+
+step Paladins: Ott
+  only Paladin
+  when onquest 97178
+  zone Hillsbrad Foothills
+  tip He is the smith of Tarren Mill.
+  turnin 97178
+  accept 97179
+
+# ---------------------------------------------------------------- Pick-ups in the west
+
+step Tirion Fordring
+  zone Eastern Plaguelands
+  tip He is at his hut by the Thondroril River, where you enter the zone. This long chain leads to the Living side of Stratholme and ends with one of the best quest rewards at this level.
+  accept 5542 npc 1855 @5.2,35.6
+  accept 5543 npc 1855 @5.2,35.6
+  accept 5544 npc 1855 @5.2,35.6
+
+step Nathanos Blightcaller
+  zone Eastern Plaguelands
+  tip He is at the Marris Stead, south-east of Tirion. His chain leads to Ramstein, on the Undead side of Stratholme.
+  level 56
+  accept 6022 npc 11878 @22.2,63.5
+  accept 6042 npc 11878 @22.2,63.5
+  accept 6133 npc 11878 @22.2,63.5
+
+step Runts and plaguebats
+  zone Eastern Plaguelands
+  tip Both are in the south-west and along the southern road. Kill the worms you meet too.
+  kill 8596 x20 quest 5542.1           -- Plaguehound Runt
+  kill 8600 x30 quest 5543.1           -- Plaguebat
+
+# ---------------------------------------------------------------- Pick-ups at Light's Hope Chapel
+
+step Light's Hope Chapel
+  zone Eastern Plaguelands
+  tip In the east of the zone. All of them stand in and around the chapel. The Archivist and The Great Ezra Grimm are for the Living side. The Flesh Does Not Lie and Houses of the Holy can be done on both sides.
+  getfp "Light's Hope Chapel" optional
+  accept 5212                          -- Betina Bigglezink
+  accept 5214                          -- Smokey LaRue
+  accept 5243                          -- Leonid Barthalomew
+  accept 5251                          -- Duke Nicholas Zverenhoff
+
+step Caretaker Alen
+  zone Eastern Plaguelands
+  tip He is a little south of the chapel. His quest leads to Egan, and then to the Living side.
+  accept 5281
+
+step Plaguehounds and carrion worms
+  zone Eastern Plaguelands
+  tip The Plaguehounds are in the middle and east, the Frenzied Plaguehounds in the north. The Noxious Plaguebats fly in the middle and east, the Monstrous Plaguebats in the north.
+  kill 8597 x5 quest 5542.2            -- Plaguehound
+  kill 8598 x5 quest 5542.3            -- Frenzied Plaguehound
+  collect 13853 x15 quest 5544.1       -- Slab of Carrion Worm Meat
+  kill 8601 x20 quest 6042.1           -- Noxious Plaguebat
+  kill 8602 x10 quest 6042.2           -- Monstrous Plaguebat
+
+step Quel'Lithien Lodge
+  when onquest 6133
+  zone Eastern Plaguelands
+  tip In the north. The registry is on a bench inside the building.
+  kill 8565 x8 quest 6133.1            -- Pathstrider
+  kill 8564 x8 quest 6133.2            -- Ranger
+  kill 8563 x8 quest 6133.3            -- Woodsman
+  collect 15847 quest 6133.4           -- Quel'Thalas Registry
+
+step Corin's Crossing: Living Rot
+  when onquest 6022
+  zone Eastern Plaguelands
+  tip Keep 7 bag slots free. The undead of the town drop Living Rot, which spoils after 10 minutes. As soon as you have 7, use the Mortar and Pestle.
+  collect 15447 x7 @52.3,58.2 optional -- Living Rot
+  use 15454 quest 6022.1 @52.3,58.2 optional -- Mortar and Pestle
+  collect 15448 quest 6022.1 @52.3,58.2 -- Coagulated Rot
+
+step Egan
+  zone Eastern Plaguelands
+  tip He is in the westernmost house of Terrordale, in the far north-west. His quest is for the Living side.
+  turnin 5281
+  accept 5282
+
+# ---------------------------------------------------------------- Tirion Fordring's chain
+
+step Tirion Fordring: Redemption
+  zone Eastern Plaguelands
+  tip Talk to him and hear his whole story.
+  turnin 5542 npc 1855 @5.2,35.6
+  turnin 5543 npc 1855 @5.2,35.6
+  turnin 5544 npc 1855 @5.2,35.6
+  accept 5742 npc 1855 @5.2,35.6
+  talk 1855 quest 5742.1 @5.2,35.6
+  turnin 5742 npc 1855 @5.2,35.6
+  accept 5781 npc 1855 @5.2,35.6
+
+step Nathanos Blightcaller: three hand-ins
+  zone Eastern Plaguelands
+  turnin 6022 npc 11878 @22.2,63.5
+  turnin 6042 npc 11878 @22.2,63.5
+  turnin 6133 npc 11878 @22.2,63.5
+  accept 6135 npc 11878 @22.2,63.5
+  accept 6136 npc 11878 @22.2,63.5
+
+step The Undercroft
+  zone Eastern Plaguelands
+  tip The crypt in the south-west of the zone. Click the Loose Dirt Mound at the grave outside. Mercutio Filthgorger comes with a few helpers, so clear the ghouls around first.
+  interact 177240 quest 5781.1 optional -- Loose Dirt Mound
+  collect 14613 quest 5781.1           -- Taelan's Hammer
+
+step Tirion Fordring: Taelan's Hammer
+  zone Eastern Plaguelands
+  turnin 5781 npc 1855 @5.2,35.6
+  accept 5845 npc 1855 @5.2,35.6
+
+step Duskwing and Borelgore
+  zone Eastern Plaguelands
+  tip Bring your group for both. Duskwing is an elite bat that flies around the Marris Stead. Borelgore is an elite worm in the valley south of Northpass Tower, in the north.
+  collect 15850 quest 6135.1           -- Patch of Duskwing's Fur
+  kill 11896 quest 6136.1              -- Borelgore
+
+step The Symbol of Lost Honor
+  zone Eastern Plaguelands
+  tip On the bottom of the lake at Northdale, in the north-east.
+  collect 14625 quest 5845.1 @62.5,26.8 -- Symbol of Lost Honor
+
+step Nathanos Blightcaller: Ramstein
+  zone Eastern Plaguelands
+  tip You choose a reward for each of the two. Ramstein is on the Undead side.
+  turnin 6135 npc 11878 @22.2,63.5
+  turnin 6136 npc 11878 @22.2,63.5
+  accept 6163 npc 11878 @22.2,63.5
+
+step Tirion Fordring: the symbol
+  zone Eastern Plaguelands
+  turnin 5845 npc 1855 @5.2,35.6
+  accept 5846 npc 1855 @5.2,35.6
+
+step Artist Renfray
+  zone Western Plaguelands
+  tip A ghost in a small house on the way to Caer Darrow. The painting is on the Living side.
+  turnin 5846 npc 11936 @65.8,75.4
+  accept 5848 npc 11936 @65.8,75.4
+
+# ---------------------------------------------------------------- Optional: Ras Frostwhisper, before the run
+
+step Eva Sarkhoff: do you want this chain?
+  when !turnedin 5382
+  when !onquest 5382
+  zone Western Plaguelands
+  tip Optional and long: it needs a run in the Scholomance, then a spot on the Undead side of Stratholme, then the Scholomance again. You choose one of three weapons and helms, and also get a shield. She is a ghost in Caer Darrow, close to the gate of Scholomance.
+  accept 5382 optional
+  task "I took it, or I am skipping this chain"
+
+step Doctor Theolen Krastinov
+  when onquest 5382
+  zone Western Plaguelands
+  tip A boss in the Scholomance. Tell your group to leave Jandice Barov and Kirtonos the Herald alive at first. Kill him, then click the two remains in his room.
+  kill 11261 quest 5382.1 @69.7,73.2
+  interact 176544 quest 5382.2 @69.7,73.2       -- Remains of Eva Sarkhoff
+  interact 176545 quest 5382.3 @69.7,73.2       -- Remains of Lucien Sarkhoff
+
+step Eva Sarkhoff: Krastinov
+  when onquest 5382
+  zone Western Plaguelands
+  tip Go out to her while your group waits inside.
+  turnin 5382
+  accept 5515
+
+step Jandice Barov
+  when onquest 5515
+  zone Western Plaguelands
+  tip She makes copies of herself in the fight. She drops the bag.
+  collect 13725 quest 5515.1 @69.7,73.2         -- Krastinov's Bag of Horrors
+
+step Eva Sarkhoff: the bag
+  when onquest 5515
+  zone Western Plaguelands
+  tip She gives you the Blood of Innocents.
+  turnin 5515
+  accept 5384
+
+step Kirtonos the Herald
+  when onquest 5384
+  zone Western Plaguelands
+  tip Use the blood at the brazier on the balcony of the Chamber of Summoning. He flies in and attacks.
+  use 13523 quest 5384.1 @69.7,73.2 optional    -- Blood of Innocents
+  kill 10506 quest 5384.1 @69.7,73.2
+
+step Eva Sarkhoff: Kirtonos
+  when complete 5384
+  zone Western Plaguelands
+  tip You choose one of two rewards and also get the Spectral Essence, a trinket that shows you the other ghosts of the town.
+  turnin 5384
+
+step Magistrate Marduke
+  when turnedin 5384
+  when !turnedin 5461
+  when !onquest 5461
+  zone Western Plaguelands
+  tip He is a ghost near Eva. Wear the Spectral Essence to see him.
+  level 57
+  accept 5461 optional
+  task "I took it, or I am skipping this chain"
+
+step The Keepsake of Remembrance
+  when onquest 5461
+  zone Arathi Highlands
+  tip A book in one of the ruined houses of Stromgarde Keep, in the west. It is not always in the same house. Elites live there.
+  collect 13585 quest 5461.1           -- Keepsake of Remembrance
+
+step Magistrate Marduke: the keepsake
+  when onquest 5461
+  zone Western Plaguelands
+  tip Wear the Spectral Essence.
+  turnin 5461
+  accept 5462
+
+step Leonid Barthalomew
+  when onquest 5462
+  zone Eastern Plaguelands
+  tip He is at Light's Hope Chapel.
+  turnin 5462
+  accept 5463
+
+# ---------------------------------------------------------------- The dungeon: the Living side
+
+step Stratholme: the Living side
+  zone Eastern Plaguelands
+  tip Side: Living. The main gate. A dungeon for a group of five. Take your time: the guide goes out twice for hand-ins while your group waits inside, so that the bosses stay dead.
+  enter "Stratholme" @26.6,10.6
+
+step Living: Along the streets
+  zone Eastern Plaguelands
+  tip Sides: both. Shoot Ghostly and Spectral Citizens with Egan's Blaster, don't kill them. A Restless Soul comes out: shoot it too. The supply crates hold the holy water, and some are traps. Finish the souls here. The samples and the holy water can also come from the other side.
+  use 13289 quest 5282.1 @26.6,10.6 optional    -- Egan's Blaster
+  kill 11122 quest 5282.1 @26.6,10.6 optional   -- Restless Soul
+  collect 13180 x5 quest 5243.1 @26.6,10.6 optional -- Stratholme Holy Water
+  collect 13174 x10 quest 5212.1 @26.6,10.6 optional -- Plagued Flesh Sample
+  task "The streets are clear"
+
+step Paladins: Stratholme Holy Water
+  only Paladin
+  when onquest 97179
+  zone Eastern Plaguelands
+  tip Side: Living. Five more for the charger, from the same crates.
+  collect 13180 x5 quest 97179.1 @26.6,10.6 -- Stratholme Holy Water
+
+step Living: Ezra Grimm
+  zone Eastern Plaguelands
+  tip Side: Living. From the main gate, follow the road left to its dead end. Click the tobacco box in the shop if he isn't there.
+  interact 176248 quest 5214.1 @26.6,10.6 optional -- Premium Grimm Tobacco
+  collect 13172 quest 5214.1 @26.6,10.6         -- Grimm's Premium Tobacco
+
+step Living: The Medallion of Faith
+  when !turnedin 5122
+  zone Eastern Plaguelands
+  tip Side: Living. In the Scarlet Bastion, in the room of Malor the Zealous. It is in the strongbox beside him.
+  collect 12845 @26.6,10.6                      -- Medallion of Faith, from Malor's Strongbox
+
+step Living: Archivist Galford
+  zone Eastern Plaguelands
+  tip Side: Living. Near the end of the Scarlet Bastion. Kill him, then burn the archive on the table behind him.
+  kill 10811 quest 5251.1 @26.6,10.6
+  interact 176245 quest 5251.2 @26.6,10.6       -- Scarlet Archive
+
+step Living: The Unfinished Painting
+  zone Eastern Plaguelands
+  tip Side: Living. On the wall in the same room.
+  collect 14679 quest 5848.1 @26.6,10.6         -- Of Love and Family
+
+step Light's Hope Chapel: The Archivist
+  zone Eastern Plaguelands
+  tip Stop before the Grand Crusader across the hall, the last boss of this side. His quest only starts after this hand-in. Go to the chapel while your group waits inside.
+  turnin 5251
+
+step Betina Bigglezink: the samples
+  when complete 5212
+  zone Eastern Plaguelands
+  turnin 5212
+
+step Betina Bigglezink: The Active Agent
+  when turnedin 5212
+  when !turnedin 5213
+  zone Eastern Plaguelands
+  tip This one is for the Undead side.
+  accept 5213
+
+step Smokey LaRue: the tobacco
+  when complete 5214
+  zone Eastern Plaguelands
+  turnin 5214
+
+step Leonid Barthalomew: the holy water
+  when complete 5243
+  zone Eastern Plaguelands
+  tip You choose one of two rewards and also get potions.
+  turnin 5243
+
+step Living: Balnazzar
+  zone Eastern Plaguelands
+  tip Side: Living. Back in the Scarlet Bastion, fight Grand Crusader Dathrohan. He turns into the demon Balnazzar. Loot the head.
+  kill 10813 @26.6,10.6
+  collect 13250 @26.6,10.6 optional              -- Head of Balnazzar
+
+step The Truth Comes Crashing Down
+  when has 13250
+  when turnedin 5251
+  when !turnedin 5262
+  zone Eastern Plaguelands
+  tip Use the head to start the quest.
+  accept 5262 item 13250
+
+step Duke Nicholas Zverenhoff: the head
+  when onquest 5262
+  zone Eastern Plaguelands
+  tip To the chapel a second time, while your group waits. The next quest, Above and Beyond, is for the Undead side.
+  turnin 5262
+  accept 5263
+
+# ---------------------------------------------------------------- The dungeon: the Undead side
+
+step Stratholme: the Undead side
+  zone Eastern Plaguelands
+  tip Side: Undead. The service entrance. The gate to this side opens with the Key to the City, which drops inside. If nobody in your group has it, a rogue can pick the lock.
+  goto 41.6,16.0 "Stratholme, service entrance"
+
+step Undead: Aurius
+  zone Eastern Plaguelands
+  tip Side: Undead. In the chapel just inside this side. Give him the medallion, and he helps you against Baron Rivendare.
+  accept 5122 npc 10917 @41.6,16.0
+  turnin 5122 npc 10917 @41.6,16.0
+  accept 5125 npc 10917 @41.6,16.0
+
+step Undead: The Scourge Data
+  when onquest 5213
+  zone Eastern Plaguelands
+  tip Side: Undead. A small box in one of the three ziggurats, behind Baroness Anastari, Nerub'enkan or Maleki the Pallid. You need to clear all three anyway.
+  collect 13176 quest 5213.1 @41.6,16.0         -- Scourge Data
+
+step Undead: Finish the streets
+  zone Eastern Plaguelands
+  tip Sides: both. Last chance for the holy water and the samples. Tick the box to go on.
+  collect 13180 x5 quest 5243.1 @41.6,16.0 optional -- Stratholme Holy Water
+  collect 13174 x10 quest 5212.1 @41.6,16.0 optional -- Plagued Flesh Sample
+  task "Done, or I will finish them another time"
+
+step Undead: Ramstein the Gorger
+  when onquest 6163
+  zone Eastern Plaguelands
+  tip Side: Undead. In Slaughter Square, kill all the abominations. Ramstein comes out after them.
+  collect 15880 quest 6163.1 @41.6,16.0         -- Head of Ramstein the Gorger
+
+step Undead: Baron Rivendare
+  zone Eastern Plaguelands
+  tip Side: Undead. The Baron is the last boss.
+  kill 10440 @41.6,16.0
+
+step Undead: The Baron's head
+  when onquest 5263
+  zone Eastern Plaguelands
+  tip Side: Undead.
+  collect 13251 quest 5263.1 @41.6,16.0         -- Head of Baron Rivendare
+
+step Undead: Aurius' Reckoning
+  when onquest 5125
+  zone Eastern Plaguelands
+  tip Side: Undead. Talk to Aurius after the fight.
+  turnin 5125 npc 10917 @41.6,16.0
+
+step Undead: Menethil's Gift
+  when onquest 5463
+  zone Eastern Plaguelands
+  tip Side: Undead. The glowing sign on the floor where the Baron stood.
+  turnin 5463 object 176631 @41.6,16.0
+  accept 5464 object 176631 @41.6,16.0
+
+# ---------------------------------------------------------------- Hand-ins: Light's Hope Chapel
+
+step Duke Nicholas Zverenhoff: the Baron's head
+  when complete 5263
+  zone Eastern Plaguelands
+  turnin 5263
+  accept 5264
+
+step Lord Maxwell Tyrosus
+  when onquest 5264
+  zone Eastern Plaguelands
+  turnin 5264
+  accept 5265
+
+step The Argent Hold
+  when onquest 5265
+  zone Eastern Plaguelands
+  tip The chest beside him. The old weapon and shield rewards are gone in Forever, so it gives only experience and reputation.
+  turnin 5265 object 176317 @72.0,48.4
+
+step Betina Bigglezink: the Scourge Data
+  when complete 5213
+  zone Eastern Plaguelands
+  turnin 5213
+
+step Betina Bigglezink: the samples, if you still have them
+  when complete 5212
+  zone Eastern Plaguelands
+  turnin 5212
+
+step Leonid Barthalomew: the holy water, if you still have it
+  when complete 5243
+  zone Eastern Plaguelands
+  turnin 5243
+
+step Smokey LaRue: the tobacco, if you still have it
+  when complete 5214
+  zone Eastern Plaguelands
+  turnin 5214
+
+step Leonid Barthalomew: the gift
+  when onquest 5464
+  zone Eastern Plaguelands
+  turnin 5464
+  accept 5465
+
+# ---------------------------------------------------------------- Hand-ins in the west
+
+step Egan: the souls
+  when complete 5282
+  zone Eastern Plaguelands
+  turnin 5282
+
+step Nathanos Blightcaller: the head
+  when complete 6163
+  zone Eastern Plaguelands
+  tip You choose one of two rewards.
+  turnin 6163 npc 11878 @22.2,63.5
+
+step Tirion Fordring: the painting
+  when complete 5848
+  zone Eastern Plaguelands
+  turnin 5848 npc 1855 @5.2,35.6
+  accept 5861 npc 1855 @5.2,35.6
+
+step Myranda the Hag
+  when onquest 5861
+  zone Western Plaguelands
+  tip She is by Uther's Tomb, near Sorrow Hill.
+  turnin 5861 npc 11872 @50.8,77.8
+  accept 5862 npc 11872 @50.8,77.8
+
+step Taelan Fordring
+  when onquest 5862
+  zone Western Plaguelands
+  tip Ask Myranda for a disguise first, so the Scarlet Crusade leaves you alone. It lasts an hour, but fighting, gathering or opening chests can break it. Taelan is in the keep of Hearthglen, in the north. Bring your group for what comes next.
+  turnin 5862 npc 1842 @42.0,14.8
+
+step In Dreams
+  when turnedin 5862
+  when !turnedin 5944
+  zone Western Plaguelands
+  tip Follow Taelan out of Hearthglen and help him in every fight. At the tower outside the town a strong enemy, Isillien, attacks him. Taelan dies there, and that is part of the story. Stay close until Tirion arrives.
+  accept 5944 npc 1842 @42.0,14.8
+  complete 5944 @53.9,24.4
+
+step Lord Tirion Fordring
+  when onquest 5944
+  zone Western Plaguelands
+  tip You choose one of five rewards.
+  turnin 5944 npc 12126 @53.9,24.4
+
+# ---------------------------------------------------------------- Optional: Ras Frostwhisper, the end
+
+step Magistrate Marduke: the Soulbound Keepsake
+  when onquest 5465
+  zone Western Plaguelands
+  turnin 5465
+  accept 5466
+
+step The Lich, Ras Frostwhisper
+  when onquest 5466
+  zone Western Plaguelands
+  tip Back in the Scholomance with a group, use the Soulbound Keepsake on him while he is a lich. It takes 10 seconds, so protect the player who uses it. Kill him only after he turns into a human, or he won't drop the head.
+  use 13752 quest 5466.1 @69.7,73.2 optional    -- Soulbound Keepsake
+  collect 13626 quest 5466.1 @69.7,73.2         -- Human Head of Ras Frostwhisper
+
+step Magistrate Marduke: the head
+  when complete 5466
+  zone Western Plaguelands
+  turnin 5466
+
+# ---------------------------------------------------------------- Optional class chain: the Paladin charger, after the run
+
+step Paladins: Ott: the barding
+  only Paladin
+  when onquest 97179
+  zone Hillsbrad Foothills
+  tip Bring what you bought and 150 gold.
+  collect 8836 x10 quest 97179.2        -- Arthas' Tears
+  collect 14047 x40 quest 97179.3        -- Runecloth
+  collect 12360 x6 quest 97179.4 @60.4,26.2  -- Arcanite Bar
+  money 150g
+  turnin 97179
+  accept 97180
+
+step Paladins: Danitha Morr: the barding
+  only Paladin
+  when onquest 97180
+  zone Tirisfal Glades
+  turnin 97180
+  accept 97182
+
+step Paladins: Nathanos Blightcaller
+  only Paladin
+  when onquest 97182
+  zone Eastern Plaguelands
+  tip He is at the Marris Stead, in the west of the zone. Bring the 20 biscuits and 50 gold, and you get the horse feed.
+  money 50g
+  accept 97186
+  collect 13724 x20 quest 97186.1 @22.2,63.5  -- Enriched Manna Biscuit
+  turnin 97186
+  collect 18775 quest 97182.1 @22.2,63.5    -- Manna-Enriched Horse Feed
+
+step Paladins: Dire Maul: Tendris Warpwood
+  only Paladin
+  when onquest 97182
+  zone Feralas
+  tip You need a group and the Crescent Key for the western wing of Dire Maul. Our Dire Maul guide tells you where the key is. He is at the far end of the first courtyard. Kill the Ironbark Protectors around him first, because he calls them all. The spirit appears when he dies.
+  kill 11489 @60.3,30.1                       -- Tendris Warpwood
+  turnin 97182 npc 14566 @60.3,30.1
+  accept 97183 npc 14566 @60.3,30.1
+
+step Paladins: Danitha Morr: the diamonds
+  only Paladin
+  when onquest 97183
+  zone Tirisfal Glades
+  turnin 97183
+  accept 97184
+  collect 12800 quest 97184.1           -- Azerothian Diamond
+  collect 18335 quest 97184.2           -- Pristine Black Diamond
+  turnin 97184
+  accept 97185
+
+step Paladins: Danitha Morr: the satchel
+  only Paladin
+  when onquest 97185
+  zone Tirisfal Glades
+  tip Open the satchel and keep the scryer and the barding.
+  use 276785 quest 97185.2 @22.1,44.7
+  collect 18792 quest 97185.2 @22.1,44.7      -- Blessed Arcanite Barding
+
+step Paladins: The Great Ossuary
+  only Paladin
+  when onquest 97185
+  zone Western Plaguelands
+  tip In the Scholomance, clear Rattlegore's room and use the scryer in its centre. Judge the four waves of spirits with Wisdom, Justice, Righteousness and Light, then kill Death Knight Darkreaver. Use the soul inside this room, and talk to his fallen charger.
+  collect 276784 @69.7,73.2               -- Charger's Lost Soul
+  use 276784 quest 97185.1 @69.7,73.2
+  collect 276783 quest 97185.1 @69.7,73.2      -- Spirit of Retribution
+  turnin 97185 npc 14568 @69.7,73.2

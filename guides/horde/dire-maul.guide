@@ -12,11 +12,19 @@ reward item 18410 18411
 reward item 18258
 reward item 18366 18367 18368 18369
 reward item 18602
-why All Horde quests of the three wings of Dire Maul in one trip, with the Crescent Key and the full class chains as options.
+why All Horde quests of the three wings of Dire Maul in one trip, with the wing on each quest, the Crescent Key and the full class chains as options.
 
 # The level 54-60 dungeon in Feralas, with three wings: East (Warpwood Quarter), North (Gordok Commons), West (Capital Gardens).
 # To buy: the materials of The Gordok Ogre Suit (5518) and of A Broken Trap (1193, optional), and those of the class chains.
 # Pick up first: 7441, 7489, 7481, and 5526 (after 5527, by way of Moonglade and Silithus). The others start inside.
+# Wing of each quest:
+#   East: Pusillin and the Elder Azj'Tordin (7441), Lethtendris's Web (7489), Shards of the Felvine (5526), Satyr Blood (7581, Warlocks),
+#     and the essence for Arcane Refreshment (7463, Mages).
+#   North: The Gordok Ogre Suit (5518), A Broken Trap (1193), The Gordok Taste Test (5528), Free Knot! (5525),
+#     Unfinished Gordok Business (7703; its gauntlet is in the Library).
+#   West: The Madness Within (7461), Dreadsteed of Xoroth (7631, Warlocks), the Paladin charger (97182).
+#   Library, in the West wing: Elven Legends (7481), the Shen'dralar treasure, the class books (7498 to 7506),
+#     Foror's Compendium (7507) and Quel'Serrar (7508, 7509).
 # East first, because the Crescent Key from Pusillin opens the other two wings. Then North for a tribute run (5518, 1193, 5528,
 #   7703), then West (7481, 7461 and the treasure, the gauntlet for 7703), and back to the North for 7703.
 # Class chains, all optional: Mage 7463; Warlock 7563 to 7631 (Dreadsteed) and 7581 to 7583; Warrior and Paladin 7507 to 7509;
@@ -119,7 +127,7 @@ step A Reliquary of Purity
 
 step Rabine Saturna: Shards of the Felvine
   zone Moonglade
-  tip He gives you a reliquary to keep for the dungeon.
+  tip He gives you a reliquary to keep for the dungeon. The quest is done in the East wing.
   turnin 5527
   accept 5526
 
@@ -132,7 +140,7 @@ step Warlocks: Daio the Decrepit
   when !onquest 7581
   when !turnedin 7581
   zone Blasted Lands
-  tip Optional chain for the Tome of Sacrifice, an off-hand. He is in the Tainted Scar, among hard elites: keep to the right-hand wall.
+  tip Optional chain for the Tome of Sacrifice, an off-hand. He is in the Tainted Scar, among hard elites: keep to the right-hand wall. The Satyr Blood drops in the East wing.
   level 60
   accept 7581 optional
   accept 7582 optional
@@ -238,7 +246,7 @@ step Warlocks: Mor'zul Bloodbringer: the ritual
   only Warlock
   when onquest 7629
   zone Burning Steppes
-  tip Buy J'eevee's Jar for 150 gold, the Black Lodestone for 50 and the Xorothian Glyphs for 50, unless a warlock in your group brings theirs. Take 15 Soul Shards.
+  tip Buy J'eevee's Jar for 150 gold, the Black Lodestone for 50 and the Xorothian Glyphs for 50, unless a warlock in your group brings theirs. Take 15 Soul Shards. The ritual is in the West wing.
   turnin 7629
   accept 7631
   buy 18663 npc 14437 optional         -- J'eevee's Jar
@@ -335,7 +343,7 @@ step Paladins: Nathanos Blightcaller
   only Paladin
   when onquest 97182
   zone Eastern Plaguelands
-  tip He is at the Marris Stead, in the west of the zone. Bring the 20 biscuits and 50 gold, and you get the horse feed.
+  tip He is at the Marris Stead, in the west of the zone. Bring the 20 biscuits and 50 gold, and you get the horse feed. The next stop is the West wing.
   money 50g
   accept 97186
   collect 13724 x20 quest 97186.1 @22.2,63.5  -- Enriched Manna Biscuit
@@ -346,42 +354,43 @@ step Paladins: Nathanos Blightcaller
 
 step Camp Mojache: Talo Thornhoof
   zone Feralas
+  tip The quest is done in the East wing.
   getfp "Camp Mojache" optional
   accept 7489
 
 step Camp Mojache: Sage Korolusk
   zone Feralas
-  tip He walks along the road, so look around.
+  tip He walks along the road, so look around. The quest is done in the Library, in the West wing.
   accept 7481
 
 step Azj'Tordin
   zone Feralas
-  tip He is at the Lariss Pavilion, east of the dungeon and close to its back door.
+  tip He is at the Lariss Pavilion, east of the dungeon and close to its back door. The quest is done in the East wing.
   accept 7441
 
 # ---------------------------------------------------------------- East: Warpwood Quarter
 
 step Dire Maul East
   zone Feralas
-  tip A dungeon for a group of five. Go through the big gate in the middle of the zone, and take the eastern portal in the courtyard.
+  tip Wing: East. A dungeon for a group of five. Go through the big gate in the middle of the zone, and take the eastern portal in the courtyard.
   enter "Dire Maul" @64.8,30.0
 
-step Pusillin
+step East: Pusillin
   zone Feralas
-  tip The imp stands near the start. Talk to him, chase him each time he runs, and kill him when he stops for good. He drops the book and the Crescent Key, which opens the other two wings.
+  tip Wing: East. The imp stands near the start. Talk to him, chase him each time he runs, and kill him when he stops for good. He drops the book and the Crescent Key, which opens the other two wings.
   collect 18261 quest 7441.1 @64.8,30.0        -- Book of Incantations
   collect 18249 @64.8,30.0 optional    -- Crescent Key
 
-step Lethtendris
+step East: Lethtendris
   zone Feralas
-  tip She is on the upper level, with her imp Pimgib.
+  tip Wing: East. She is on the upper level, with her imp Pimgib.
   collect 18426 quest 7489.1 @64.8,30.0        -- Lethtendris's Web
 
 step Warlocks: Satyr Blood
   only Warlock
   when onquest 7581
   zone Feralas
-  tip The satyrs in this wing drop it, about four in five. You may need a second run.
+  tip Wing: East. The satyrs in this wing drop it, about four in five. You may need a second run.
   collect 18603 x15 quest 7581.1 @64.8,30.0 optional -- Satyr Blood
   task "I have 15, or I'll come back for the rest"
 
@@ -390,12 +399,12 @@ step Mages: Hydrospawn
   when level>=60
   when !turnedin 7463
   zone Feralas
-  tip Leave the water elemental Hydrospawn alive for now. You need his essence for a quest from the library in the West wing, and he comes back only when the dungeon resets.
+  tip Wing: East. Leave the water elemental Hydrospawn alive for now. You need his essence for a quest from the library in the West wing, and he comes back only when the dungeon resets.
   task "Got it"
 
-step Alzzin the Wildshaper
+step East: Alzzin the Wildshaper
   zone Feralas
-  tip The last boss. When he dies, loot a small red shard of the Felvine behind him and use Rabine's reliquary to seal it.
+  tip Wing: East. The last boss. When he dies, loot a small red shard of the Felvine behind him and use Rabine's reliquary to seal it.
   collect 18501 @64.8,30.0                    -- Felvine Shard
   use 18539 quest 5526.1 @64.8,30.0
   collect 18540 quest 5526.1 @64.8,30.0        -- Sealed Reliquary of Purity
@@ -408,14 +417,14 @@ step Azj'Tordin: the book
 
 # ---------------------------------------------------------------- North: Gordok Commons, the tribute run
 
-step Knot Thimblejack
+step North: Knot Thimblejack
   zone Feralas
-  tip Take the northern portal. The Crescent Key opens the inner door. For the tribute, kill no guard and no captain on the way to the king. Knot is the goblin chained up near the start. Don't free him yet, because he leaves.
+  tip Wing: North. Take the northern portal. The Crescent Key opens the inner door. For the tribute, kill no guard and no captain on the way to the king. Knot is the goblin chained up near the start. Don't free him yet, because he leaves.
   accept 5518 npc 14338 @62.7,24.9
 
-step The Gordok Ogre Suit
+step North: The Gordok Ogre Suit
   zone Feralas
-  tip The tannin is in a basket upstairs, in the corner after the first ramp. Knot makes the suit from it.
+  tip Wing: North. The tannin is in a basket upstairs, in the corner after the first ramp. Knot makes the suit from it.
   collect 18240 quest 5518.4 @62.7,24.9        -- Ogre Tannin
   collect 14048 x4 quest 5518.1 @62.7,24.9     -- Bolt of Runecloth
   collect 8170 x8 quest 5518.2 @62.7,24.9      -- Rugged Leather
@@ -425,37 +434,37 @@ step The Gordok Ogre Suit
 step Optional: A Broken Trap
   when !turnedin 1193
   zone Feralas
-  tip Repair the trap in the path of Guard Slip'kik, and it freezes him.
+  tip Wing: North. Repair the trap in the path of Guard Slip'kik, and it freezes him.
   accept 1193 object 179485 @62.7,24.9 optional
   turnin 1193 object 179485 @62.7,24.9 optional
   task "I repaired the trap, or I am skipping it"
 
-step Captain Kromcrush
+step North: Captain Kromcrush
   zone Feralas
-  tip Put on the ogre suit, and he talks to you instead of fighting. The suit lasts only 10 minutes. After King Gordok dies, come back to him. He may give Unfinished Gordok Business only then.
+  tip Wing: North. Put on the ogre suit, and he talks to you instead of fighting. The suit lasts only 10 minutes. After King Gordok dies, come back to him. He may give Unfinished Gordok Business only then.
   accept 7703 npc 14325 @62.7,24.9 optional
   task "I took it, or he doesn't offer it yet"
 
-step King Gordok
+step North: King Gordok
   zone Feralas
-  tip Kill the king and leave Cho'Rush the Observer alive. You are the new king, and the ogres you spared bring you tribute.
+  tip Wing: North. Kill the king and leave Cho'Rush the Observer alive. You are the new king, and the ogres you spared bring you tribute.
   kill 11501 @62.7,24.9                       -- King Gordok
 
 step Optional: The Gordok Taste Test
   when level>=57
   when !turnedin 5528
   zone Feralas
-  tip If you spared Stomper Kreeg, he gives you drinks now that you are king.
+  tip Wing: North. If you spared Stomper Kreeg, he gives you drinks now that you are king.
   level 57
   accept 5528 npc 14322 @62.7,24.9 optional
   turnin 5528 npc 14322 @62.7,24.9 optional
   task "I had a drink, or I am skipping it"
 
-step Captain Kromcrush: after the king
+step North: Captain Kromcrush: after the king
   when !onquest 7703
   when !turnedin 7703
   zone Feralas
-  tip If he is alive, take his quest now.
+  tip Wing: North. If he is alive, take his quest now.
   accept 7703 npc 14325 @62.7,24.9 optional
   task "I took it, or he is dead"
 
@@ -464,7 +473,7 @@ step Optional: Free Knot!
   when has 18250
   when !turnedin 5525
   zone Feralas
-  tip You found a Gordok Shackle Key. Free Knot after he made the suit, and open the cache he leaves behind.
+  tip Wing: North. You found a Gordok Shackle Key. Free Knot after he made the suit, and open the cache he leaves behind.
   level 57
   accept 5525 npc 14338 @62.7,24.9
   collect 18250 quest 5525.1 @62.7,24.9        -- Gordok Shackle Key
@@ -472,49 +481,49 @@ step Optional: Free Knot!
 
 # ---------------------------------------------------------------- West: Capital Gardens
 
-step Shen'dralar Ancient
+step West: Shen'dralar Ancient
   zone Feralas
-  tip Take the western portal, or the way through the library from the North. The Crescent Key opens the inner door. The Ancient stands on the bridge in the upper level.
+  tip Wing: West. Take the western portal, or the way through the library from the North. The Crescent Key opens the inner door. The Ancient stands on the bridge in the upper level.
   accept 7461 npc 14358 @60.3,30.1
 
 step Paladins: Tendris Warpwood
   only Paladin
   when onquest 97182
   zone Feralas
-  tip He is at the far end of the first courtyard. Kill the Ironbark Protectors around him first, because he calls them all. The spirit appears when he dies.
+  tip Wing: West. He is at the far end of the first courtyard. Kill the Ironbark Protectors around him first, because he calls them all. The spirit appears when he dies.
   kill 11489 @60.3,30.1                       -- Tendris Warpwood
   turnin 97182 npc 14566 @60.3,30.1
   accept 97183 npc 14566 @60.3,30.1
 
-step Immol'thar
+step West: Immol'thar
   zone Feralas
-  tip Kill the guardians of the five pylons to open his prison, then kill him.
+  tip Wing: West. Kill the guardians of the five pylons to open his prison, then kill him.
   kill 11496 quest 7461.1 @60.3,30.1
 
 step Warlocks: Dreadsteed of Xoroth
   only Warlock
   when onquest 7631
   zone Feralas
-  tip Use J'eevee's Jar where Immol'thar stood. Ignore the imps and kill the Dread Guards. When one of the three ritual objects goes out, use the Black Lodestone on it. After about six minutes the circle is complete: use the glyphs and kill the Dreadsteed. Then talk to its spirit.
+  tip Wing: West. Use J'eevee's Jar where Immol'thar stood. Ignore the imps and kill the Dread Guards. When one of the three ritual objects goes out, use the Black Lodestone on it. After about six minutes the circle is complete: use the glyphs and kill the Dreadsteed. Then talk to its spirit.
   use 18663 quest 7631.1 @60.3,30.1 optional
   use 18670 quest 7631.1 @60.3,30.1 optional
   kill 14502 quest 7631.1 @60.3,30.1
   turnin 7631 npc 14504 @60.3,30.1
 
-step Prince Tortheldrin
+step Library: Prince Tortheldrin
   zone Feralas
-  tip He is in the library, the Athenaeum. He attacks when Immol'thar is dead and you talk to him.
+  tip Wing: Library, in the West wing. He is in the library, the Athenaeum. He attacks when Immol'thar is dead and you talk to him.
   kill 11486 quest 7461.2 @60.3,30.1
 
-step The Prince's Chest
+step Library: The Prince's Chest
   when onquest 7703
   zone Feralas
-  tip The chest behind the prince holds the gauntlet.
+  tip Wing: Library, in the West wing. The chest behind the prince holds the gauntlet.
   collect 18336 quest 7703.1 @60.3,30.1        -- Gauntlet of Gordok Might
 
-step Elven Legends
+step Library: Elven Legends
   zone Feralas
-  tip The skeleton lies in the Athenaeum, near Lorekeeper Lydros. Click it and answer.
+  tip Wing: Library, in the West wing. The skeleton lies in the Athenaeum, near Lorekeeper Lydros. Click it and answer.
   interact 179544 quest 7481.1 @60.3,30.1
 
 step Rogues: the class book
@@ -522,14 +531,14 @@ step Rogues: the class book
   when has 18356
   when !turnedin 7498
   zone Feralas
-  tip You found the book of your class. Use it to start the quest.
+  tip You found the book of your class. Use it to start the quest. Its hand-in is in the Library, in the West wing.
   accept 7498 item 18356
 
 step Rogues: Lorekeeper Kildrath
   only Rogue
   when onquest 7498
   zone Feralas
-  tip The lorekeeper is in the Athenaeum.
+  tip Wing: Library, in the West wing. The lorekeeper is in the Athenaeum.
   turnin 7498 npc 14383 @60.3,30.1
 
 step Warriors: the class book
@@ -537,14 +546,14 @@ step Warriors: the class book
   when has 18357
   when !turnedin 7499
   zone Feralas
-  tip You found the book of your class. Use it to start the quest.
+  tip You found the book of your class. Use it to start the quest. Its hand-in is in the Library, in the West wing.
   accept 7499 item 18357
 
 step Warriors: Lorekeeper Kildrath
   only Warrior
   when onquest 7499
   zone Feralas
-  tip The lorekeeper is in the Athenaeum.
+  tip Wing: Library, in the West wing. The lorekeeper is in the Athenaeum.
   turnin 7499 npc 14383 @60.3,30.1
 
 step Mages: the class book
@@ -552,14 +561,14 @@ step Mages: the class book
   when has 18358
   when !turnedin 7500
   zone Feralas
-  tip You found the book of your class. Use it to start the quest.
+  tip You found the book of your class. Use it to start the quest. Its hand-in is in the Library, in the West wing.
   accept 7500 item 18358
 
 step Mages: Lorekeeper Kildrath
   only Mage
   when onquest 7500
   zone Feralas
-  tip The lorekeeper is in the Athenaeum.
+  tip Wing: Library, in the West wing. The lorekeeper is in the Athenaeum.
   turnin 7500 npc 14383 @60.3,30.1
 
 step Paladins: the class book
@@ -567,14 +576,14 @@ step Paladins: the class book
   when has 18359
   when !turnedin 7501
   zone Feralas
-  tip You found the book of your class. Use it to start the quest.
+  tip You found the book of your class. Use it to start the quest. Its hand-in is in the Library, in the West wing.
   accept 7501 item 18359
 
 step Paladins: Lorekeeper Mykos
   only Paladin
   when onquest 7501
   zone Feralas
-  tip The lorekeeper is in the Athenaeum.
+  tip Wing: Library, in the West wing. The lorekeeper is in the Athenaeum.
   turnin 7501 npc 14382 @60.3,30.1
 
 step Warlocks: the class book
@@ -582,14 +591,14 @@ step Warlocks: the class book
   when has 18360
   when !turnedin 7502
   zone Feralas
-  tip You found the book of your class. Use it to start the quest.
+  tip You found the book of your class. Use it to start the quest. Its hand-in is in the Library, in the West wing.
   accept 7502 item 18360
 
 step Warlocks: Lorekeeper Mykos
   only Warlock
   when onquest 7502
   zone Feralas
-  tip The lorekeeper is in the Athenaeum.
+  tip Wing: Library, in the West wing. The lorekeeper is in the Athenaeum.
   turnin 7502 npc 14382 @60.3,30.1
 
 step Hunters: the class book
@@ -597,14 +606,14 @@ step Hunters: the class book
   when has 18361
   when !turnedin 7503
   zone Feralas
-  tip You found the book of your class. Use it to start the quest.
+  tip You found the book of your class. Use it to start the quest. Its hand-in is in the Library, in the West wing.
   accept 7503 item 18361
 
 step Hunters: Lorekeeper Mykos
   only Hunter
   when onquest 7503
   zone Feralas
-  tip The lorekeeper is in the Athenaeum.
+  tip Wing: Library, in the West wing. The lorekeeper is in the Athenaeum.
   turnin 7503 npc 14382 @60.3,30.1
 
 step Priests: the class book
@@ -612,14 +621,14 @@ step Priests: the class book
   when has 18362
   when !turnedin 7504
   zone Feralas
-  tip You found the book of your class. Use it to start the quest.
+  tip You found the book of your class. Use it to start the quest. Its hand-in is in the Library, in the West wing.
   accept 7504 item 18362
 
 step Priests: Lorekeeper Javon
   only Priest
   when onquest 7504
   zone Feralas
-  tip The lorekeeper is in the Athenaeum.
+  tip Wing: Library, in the West wing. The lorekeeper is in the Athenaeum.
   turnin 7504 npc 14381 @60.3,30.1
 
 step Shamans: the class book
@@ -627,14 +636,14 @@ step Shamans: the class book
   when has 18363
   when !turnedin 7505
   zone Feralas
-  tip You found the book of your class. Use it to start the quest.
+  tip You found the book of your class. Use it to start the quest. Its hand-in is in the Library, in the West wing.
   accept 7505 item 18363
 
 step Shamans: Lorekeeper Javon
   only Shaman
   when onquest 7505
   zone Feralas
-  tip The lorekeeper is in the Athenaeum.
+  tip Wing: Library, in the West wing. The lorekeeper is in the Athenaeum.
   turnin 7505 npc 14381 @60.3,30.1
 
 step Druids: the class book
@@ -642,14 +651,14 @@ step Druids: the class book
   when has 18364
   when !turnedin 7506
   zone Feralas
-  tip You found the book of your class. Use it to start the quest.
+  tip You found the book of your class. Use it to start the quest. Its hand-in is in the Library, in the West wing.
   accept 7506 item 18364
 
 step Druids: Lorekeeper Javon
   only Druid
   when onquest 7506
   zone Feralas
-  tip The lorekeeper is in the Athenaeum.
+  tip Wing: Library, in the West wing. The lorekeeper is in the Athenaeum.
   turnin 7506 npc 14381 @60.3,30.1
 
 step Foror's Compendium
@@ -658,24 +667,24 @@ step Foror's Compendium
   when has 18401
   when !turnedin 7507
   zone Feralas
-  tip You found the rare dragon slaying book. Use it to start the quest.
+  tip You found the rare dragon slaying book. Use it to start the quest. Its hand-in is in the Library, in the West wing.
   level 60
   accept 7507 item 18401
 
-step Lorekeeper Lydros: the dragon book
+step Library: Lorekeeper Lydros: the dragon book
   only Warrior,Paladin
   when onquest 7507
   zone Feralas
-  tip He is in the Athenaeum.
+  tip Wing: Library, in the West wing. He is in the Athenaeum.
   turnin 7507 npc 14368 @60.3,30.1
 
-step Lorekeeper Lydros: Quel'Serrar
+step Library: Lorekeeper Lydros: Quel'Serrar
   only Warrior,Paladin
   when turnedin 7507
   when !turnedin 7509
   when !onquest 7509
   zone Feralas
-  tip Give him the dull blade back, and he gives you the Unfired Ancient Blade. Keep it for Onyxia.
+  tip Wing: Library, in the West wing. Give him the dull blade back, and he gives you the Unfired Ancient Blade. Keep it for Onyxia.
   level 60
   accept 7508 npc 14368 @60.3,30.1
   turnin 7508 npc 14368 @60.3,30.1
@@ -687,18 +696,19 @@ step Mages: Lorekeeper Lydros
   when !turnedin 7463
   when !onquest 7463
   zone Feralas
-  tip Optional: the best Conjure Water spell. He is in the Athenaeum.
+  tip Wing: Library, in the West wing. Optional: the best Conjure Water spell. He is in the Athenaeum.
   level 60
   accept 7463 npc 14368 @60.3,30.1 optional
   task "I took it, or I am skipping it"
 
-step Shen'dralar Ancient: the prince
+step West: Shen'dralar Ancient: the prince
   zone Feralas
+  tip Wing: West.
   turnin 7461 npc 14358 @60.3,30.1
 
-step The Treasure of the Shen'dralar
+step West: The Treasure of the Shen'dralar
   zone Feralas
-  tip The chest is under the ramp in the Athenaeum.
+  tip Wings: West, then the Library. The chest is under the ramp in the Athenaeum.
   accept 7877 npc 14358 @60.3,30.1
   turnin 7877 object 179517 @60.3,30.1
 
@@ -706,14 +716,14 @@ step Mages: Hydrospawn's essence
   only Mage
   when onquest 7463
   zone Feralas
-  tip Go back to the East wing with your group. He is in the pool at the bottom of the spiral ramp, and frost does nothing to him. Then bring the essence to Lydros.
+  tip Wings: East, then the Library. Go back to the East wing with your group. He is in the pool at the bottom of the spiral ramp, and frost does nothing to him. Then bring the essence to Lydros.
   collect 18299 quest 7463.1 @64.8,30.0        -- Hydrospawn Essence
   turnin 7463 npc 14368 @60.3,30.1
 
-step Captain Kromcrush: the gauntlet
+step North: Captain Kromcrush: the gauntlet
   when complete 7703
   zone Feralas
-  tip Back in the North wing, before the dungeon resets.
+  tip Wing: North. Back in the North wing, before the dungeon resets.
   turnin 7703 npc 14325 @62.7,24.9
 
 # ---------------------------------------------------------------- Hand-ins
@@ -739,7 +749,7 @@ step Warlocks: Satyr Blood: the rest
   only Warlock
   when onquest 7581
   zone Feralas
-  tip Run the East wing again if you don't have 15 yet.
+  tip Wing: East. Run the East wing again if you don't have 15 yet.
   collect 18603 x15 quest 7581.1 @64.8,30.0    -- Satyr Blood
 
 step Warlocks: Daio the Decrepit: Suppression
@@ -768,11 +778,11 @@ step Quel'Serrar: Onyxia
   use 18488 quest 7509.1 @52.6,76.8 optional
   collect 18492 quest 7509.1 @52.6,76.8       -- Treated Ancient Blade
 
-step Lorekeeper Lydros: the blade
+step Library: Lorekeeper Lydros: the blade
   only Warrior,Paladin
   when complete 7509
   zone Feralas
-  tip Back to the Athenaeum. Polestar's data doesn't show if the sword is in Forever yet.
+  tip Wing: Library, in the West wing. Back to the Athenaeum. Polestar's data doesn't show if the sword is in Forever yet.
   turnin 7509 npc 14368 @60.3,30.1
 
 step Paladins: Danitha Morr: the diamonds
