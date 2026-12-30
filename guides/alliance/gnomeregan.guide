@@ -32,6 +32,14 @@ why All Alliance quests of Gnomeregan, from Stormwind, Tinker Town and Kharanos,
 #          Polestar's forever-db (quest, giver and item ids), data/codex/entrances.json (the entrance)
 # Things inside have no map position, so the arrow leads to the entrance for them.
 
+# ---------------------------------------------------------------- Minimum level
+# 25: the highest level a main quest here asks for (The Grand Betrayal and Data Rescue). The quests found inside are optional.
+
+step Minimum level
+  zone Stormwind City
+  tip You need level 25 to take the main quests, and the guide goes on by itself once you reach it. The dungeon itself is for levels 29 to 38. The ring quest inside opens at level 28.
+  level 25
+
 # ---------------------------------------------------------------- Purchases
 
 step Purchases: Auction House
