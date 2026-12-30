@@ -144,10 +144,10 @@ step Magenta mushrooms
 
 step Power Stones and the Shattered Necklace
   zone Badlands
-  tip The Shadowforge dwarves in and around the tunnels drop both kinds of stones. They and the troggs can also drop the Shattered Necklace, a rare find that opens a long chain. The dungeon mobs drop it too.
-  collect 8009 x8 quest 2418.1 @39.3,18.8 optional -- Dentrium Power Stone
-  collect 8052 x8 quest 2418.2 @39.3,18.8 optional -- An'Alleum Power Stone
-  collect 7666 quest 2283.1 @39.3,18.8 optional -- Shattered Necklace
+  tip The Shadowforge dwarves drop both kinds of stones. Most of them are in the north of the dig, by the entrance near Loch Modan. They and the troggs can also drop the Shattered Necklace, a rare find that opens a long chain. The dungeon mobs drop it too.
+  collect 8009 x8 quest 2418.1 @45.0,12.4 optional -- Dentrium Power Stone
+  collect 8052 x8 quest 2418.2 @45.0,12.4 optional -- An'Alleum Power Stone
+  collect 7666 quest 2283.1 @45.0,12.4 optional -- Shattered Necklace
   task "I have the stones, and I looked for the necklace"
 
 # ---------------------------------------------------------------- Hand-ins
