@@ -49,7 +49,10 @@ step Helendis Riverhorn
 step Dragonkin Menace
   zone Burning Steppes
   tip The dragons are at Terror Wing Path, in the north-east corner. They are elites of level 51 to 54, so bring a group. All four kinds count for everyone in the group.
-  complete 4182
+  kill 7047 x15 quest 4182.1           -- Black Broodling
+  kill 7040 x10 quest 4182.2           -- Black Dragonspawn
+  kill 7044 x1 quest 4182.3            -- Black Drake
+  kill 7041 x4 quest 4182.4            -- Black Wyrmkin
 
 step Helendis Riverhorn: the letter
   zone Burning Steppes
@@ -67,7 +70,7 @@ step Highlord Bolvar Fordragon
   tip He is in Stormwind Keep. Lady Katrana Prestor stands beside him: talk to her, then go back to him.
   turnin 4184
   accept 4185
-  complete 4185
+  talk 1749 quest 4185.1               -- Lady Katrana Prestor
   turnin 4185
   accept 4186
 
@@ -85,7 +88,7 @@ step Marshal Maxwell
 step Ragged John
   zone Burning Steppes
   tip He is in a small cave near Flame Crest, in the north. Talk to him until he has told you the whole story. Keep away from the Horde guards of Flame Crest.
-  complete 4224
+  talk 9563 quest 4224.1
 
 step Marshal Maxwell: the missing marshal
   zone Burning Steppes
@@ -149,8 +152,7 @@ step Marshal Maxwell: Windsor is free
 
 step Stormwind Rendezvous
   zone Stormwind City
-  tip Talk to Squire Rowe at the city gate, in the Valley of Heroes, and he calls Windsor. If another group is doing the event, wait until it is over.
-  goto 74.2,90.3 "Squire Rowe"
+  tip Talk to Squire Rowe at the city gate, in the Valley of Heroes (74.2,90.3), and he calls Windsor to the same place. If another group is doing the event, wait until it is over.
   turnin 6402 npc 12580 @73.6,91.1
 
 step The Great Masquerade
