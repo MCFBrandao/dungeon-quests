@@ -64,6 +64,8 @@ group of their own.
 | Stratholme | Horde | 56-60 |
 | The Shaper's Terrace | Alliance | 55-60 |
 | The Shaper's Terrace | Horde | 55-60 |
+| Upper Blackrock Spire | Alliance | 57-60 |
+| Upper Blackrock Spire | Horde | 57-60 |
 | Onyxia's Lair Attunement (raid) | Alliance | 50-60 |
 | Onyxia's Lair Attunement (raid) | Horde | 55-60 |
 

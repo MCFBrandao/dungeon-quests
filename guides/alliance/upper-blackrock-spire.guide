@@ -1,0 +1,395 @@
+guide dungeon-quests/alliance/upper-blackrock-spire
+title Upper Blackrock Spire
+category Dungeons
+folder Alliance · 50-60
+faction Alliance
+levels 57-60
+zone Burning Steppes
+coords live
+keywords Upper Blackrock Spire, UBRS, Blackrock Spire, Blackrock Mountain, Seal of Ascension, Egg Freezing, Egg Collection, Tinkee Steamboil, Dawn's Gambit, The Rookery, Pyroguard Emberseer, Solakar Flamewreath, Father Flame, Goraluk Anvilcrack, The Demon Forge, Lorax, Warchief Rend Blackhand, Gyth, The Beast, Pip Quickwit, Finkle Einhorn, Malyfous Darkhammer, Awbee, The Matron Protectorate, Haleh, Wrath of the Blue Flight, General Drakkisath, Blackhand's Command, Doomrigger's Clasp, Mayara Brightwing, Delivery to Ridgewell, General Drakkisath's Command, General Drakkisath's Demise, Marshal Maxwell, End of the Dark Horde, Master Mathias Shaw, Might of Stormwind
+reward item 15860 15861
+reward item 15862 15863
+reward item 15853 15854
+why All Alliance quests of Upper Blackrock Spire, with End of the Dark Horde, new in Forever, and the long Dawn's Gambit chain as an option.
+
+# The level 59-60 half of Blackrock Spire for up to ten players. It shares its portal with Lower Blackrock Spire.
+# Nothing to buy.
+# Main quests: 4764 then 4765, 5089 (from Lower Blackrock Spire) then 5102, 84377 then 97883 (new in Forever), 5047, 5160 then 5161.
+# Optional: 4726, 4808 to 4810, 4734, 4735, 5522, 5531 to 4771 (Dawn's Gambit, ends in Scholomance); 5162 then 5164;
+#   7761 (Blackhand's Command, the way into Blackwing Lair, a raid that is not open yet); 4766 (lead-in).
+# Optional, armorsmiths of Warrior, Paladin and Shaman: 5126 then 5127 (The Demon Forge).
+# Sources: https://www.icy-veins.com/wow-forever/upper-blackrock-spire-quests (quests, givers, places)
+#          https://www.warcrafttavern.com/forever/guides/upper-blackrock-spire-quests/ (the Rookery)
+#          https://conquestcapped.com/guides/wow-forever/wow-forever-upper-blackrock-spire-guide/ (boss order)
+#          https://conquestcapped.com/guides/wow-forever/wow-forever-blackrock-spire-quests/ (what is new)
+#          Polestar's forever-db (corrections, players' recordings) and data/codex (GPL-3.0)
+# The Seal of Ascension (4742, 4743) is left out: original Classic needed it for the door, but no such key was found in Forever.
+# Left out too: Eye of the Emberseer (6821), which Polestar's data says is not in Forever for now; the hand-ins at Malyfous's
+#   Catalogue and Jeziba's catalogue (5063, 5067, 5068, 5166, 5167), whose rewards its data says are gone; the dungeon set quests.
+#   The Onyxia quests done here (6502) are in the guide Onyxia's Lair Attunement.
+# Things inside have no map position, so the arrow leads to the entrance.
+
+# ---------------------------------------------------------------- Minimum level
+# 57: the highest level a main quest here asks for, apart from End of the Dark Horde, which needs 60.
+
+step Minimum level
+  zone Stormwind City
+  tip You need level 57 to take the main quests, and the guide goes on by itself once you reach it. The dungeon itself is for levels 59 to 60.
+  level 57
+
+# ---------------------------------------------------------------- Optional: Dawn's Gambit, before the run
+
+step Tinkee Steamboil: do you want Dawn's Gambit?
+  when !turnedin 4726
+  when !onquest 4726
+  zone Burning Steppes
+  tip Optional and long: this chain goes through Winterspring and Upper Blackrock Spire, and ends with a boss in Scholomance. The reward is one of two weapons. She is in the cave by Flame Crest, in the north.
+  accept 4726 optional
+  task "I took it, or I am skipping this chain"
+
+step Broodling Essence
+  when onquest 4726
+  zone Burning Steppes
+  tip Use her device on a living broodling, then kill it and pick up the essence it leaves. The other dragonkin around them are elite.
+  use 12284 quest 4726.1 @87.8,33.5 optional -- Draco-Incarcinatrix 900
+  collect 12283 x8 quest 4726.1        -- Broodling Essence
+
+step Tinkee Steamboil: the essences
+  when onquest 4726
+  zone Burning Steppes
+  turnin 4726
+  accept 4808
+
+step Felnok Steelspring
+  when onquest 4808
+  zone Winterspring
+  tip He is in Everlook.
+  getfp "Everlook" optional
+  turnin 4808
+  accept 4809
+
+step Chillwind Horns
+  when onquest 4809
+  zone Winterspring
+  tip The chimaeras south-west of Everlook drop them, about one in five.
+  collect 12444 x8 quest 4809.1        -- Uncracked Chillwind Horn
+
+step Felnok Steelspring: the horns
+  when onquest 4809
+  zone Winterspring
+  turnin 4809
+  accept 4810
+
+step Tinkee Steamboil: the package
+  when onquest 4810
+  zone Burning Steppes
+  tip You choose one of two weapons.
+  turnin 4810
+
+step Tinkee Steamboil: Egg Freezing
+  when turnedin 4810
+  when !turnedin 4734
+  zone Burning Steppes
+  level 57
+  accept 4734
+
+# ---------------------------------------------------------------- Optional: The Demon Forge
+
+step Armorsmiths: Lorax
+  only Warrior, Paladin, Shaman
+  when !turnedin 5127
+  when !onquest 5127
+  zone Winterspring
+  tip Optional, only for Blacksmiths with the Armorsmith specialization and 270 skill. He is in the south of Winterspring. Listen to his whole story, and he gives you the Blood Stained Pike. The reward is a breastplate recipe.
+  accept 5126 optional
+  turnin 5126 optional
+  accept 5127 optional
+  task "I have The Demon Forge, or I am skipping it"
+
+# ---------------------------------------------------------------- Before the run: Lower Blackrock Spire
+
+step Overlord Wyrmthalak
+  when !turnedin 5089
+  when !onquest 5089
+  zone Burning Steppes
+  tip He is the last boss of Lower Blackrock Spire, a dungeon for a group of five. The letter he drops opens the quest for the last boss of the upper half.
+  kill 9568 @32.9,25.3
+
+step General Drakkisath's Command
+  when has 12780
+  when !turnedin 5089
+  zone Burning Steppes
+  tip Use the letter from Wyrmthalak to start the quest.
+  accept 5089 item 12780
+
+# ---------------------------------------------------------------- Pick-ups
+
+step Count Remington Ridgewell
+  when !turnedin 4764
+  when !onquest 4764
+  zone Stormwind City
+  tip Optional: a short quest that sends you to Mayara. He is in Stormwind Keep.
+  accept 4766 optional
+  task "I took it, or I am going straight to Mayara"
+
+step Morgan's Vigil: Mayara Brightwing: Ridgewell's message
+  when onquest 4766
+  zone Burning Steppes
+  turnin 4766
+
+step Morgan's Vigil: Mayara Brightwing
+  zone Burning Steppes
+  tip In the south-east of the zone. Her quest is done in the Rookery.
+  getfp "Morgan's Vigil" optional
+  accept 4764
+
+step Morgan's Vigil: Marshal Maxwell
+  when onquest 5089
+  zone Burning Steppes
+  turnin 5089
+
+step Morgan's Vigil: General Drakkisath's Demise
+  when turnedin 5089
+  when !turnedin 5102
+  zone Burning Steppes
+  accept 5102
+
+# ---------------------------------------------------------------- The dungeon
+
+step Blackhand's Command
+  when !turnedin 7761
+  when !onquest 7761
+  zone Burning Steppes
+  tip Optional: the Scarshield Quartermaster stands in the hallway outside the portal and drops a letter. Its quest is the way into Blackwing Lair, a raid that is not open yet, so for now it gives only experience.
+  kill 9046 optional                    -- Scarshield Quartermaster
+  task "I have the letter, or I am skipping it"
+
+step Blackhand's Command: the letter
+  when has 18987
+  when !turnedin 7761
+  zone Burning Steppes
+  tip Use the letter to start the quest.
+  accept 7761 item 18987
+
+step Upper Blackrock Spire
+  zone Burning Steppes
+  tip A dungeon for a group of up to ten. Take the high portal inside Blackrock Mountain and go up. In original Classic the door needed a key, the Seal of Ascension. We found no such key in Forever, so you don't need to look for it.
+  enter "Blackrock Spire" @32.9,25.3
+
+step Pyroguard Emberseer
+  zone Burning Steppes
+  tip The first boss, in chains. Kill the orcs in the side rooms, then click the altar to start the fight.
+  kill 9816 @32.9,25.3
+
+step The Rookery: an egg
+  when onquest 4734
+  zone Burning Steppes
+  tip The big room full of dragon eggs. Use the prototype on one egg from a distance, because eggs hatch when you come close.
+  use 12286 quest 4734.1 @32.9,25.3 optional  -- Eggscilloscope Prototype
+  complete 4734 @32.9,25.3
+
+step Tinkee Steamboil: Egg Collection
+  when complete 4734
+  zone Burning Steppes
+  tip Leave the dungeon and ride to the cave by Flame Crest. Ask your group to wait inside and leave the eggs alone, so that you don't need a second run.
+  turnin 4734
+
+step Tinkee Steamboil: the second quest
+  when turnedin 4734
+  when !turnedin 4735
+  zone Burning Steppes
+  accept 4735
+
+step The Rookery: eight eggs
+  when onquest 4735
+  zone Burning Steppes
+  tip Back to the Rookery. Freeze eight eggs with the Eggscilloscope, and collect each one with the Collectronic Module.
+  use 12144 quest 4735.1 @32.9,25.3 optional  -- Eggscilloscope
+  use 12287 quest 4735.1 @32.9,25.3 optional  -- Collectronic Module
+  complete 4735 @32.9,25.3
+
+step The Rookery: Doomrigger's Coffer
+  zone Burning Steppes
+  tip The chest is in the middle of the room, between a standing pillar and a fallen one. Keep away from the eggs.
+  collect 12352 quest 4764.1 @32.9,25.3         -- Doomrigger's Clasp
+
+step Goraluk Anvilcrack
+  only Warrior, Paladin, Shaman
+  when onquest 5127
+  zone Burning Steppes
+  tip He is in the hall after the Rookery. Kill him, use the Blood Stained Pike on his body, and take the breastplate from the wall behind his place.
+  use 12848 quest 5127.1 @32.9,25.3            -- Blood Stained Pike
+  collect 12847 quest 5127.1 @32.9,25.3        -- Soul Stained Pike
+  collect 12806 quest 5127.2 @32.9,25.3        -- Unforged Rune Covered Breastplate
+
+step Warchief Rend Blackhand
+  zone Burning Steppes
+  tip He comes into the arena after several waves of dragons, riding Gyth. At level 60, loot his head if you can: it starts End of the Dark Horde, new in Forever.
+  kill 10429 @32.9,25.3
+
+step End of the Dark Horde
+  when has 227911
+  when level>=60
+  when !turnedin 84377
+  zone Burning Steppes
+  tip Use the head to start the quest.
+  level 60
+  accept 84377 item 227911
+
+step Awbee
+  zone Burning Steppes
+  tip A wounded blue dragon on a ledge in the room after the arena.
+  accept 5160 npc 10740 @32.9,25.3
+
+step The Beast
+  zone Burning Steppes
+  tip A Skinner with 315 skill has to skin him. Then Pip Quickwit appears and gives everyone a quest. Keep the piece of meat he hands you. Without a Skinner, tick the box.
+  kill 10430 @32.9,25.3 optional
+  accept 5047 npc 10776 @32.9,25.3 optional
+  task "I took the quest, or nobody could skin The Beast"
+
+step General Drakkisath
+  when onquest 5102
+  zone Burning Steppes
+  tip The last boss, with two guards. If you are on the Onyxia attunement, loot his blood too.
+  kill 10363 quest 5102.1 @32.9,25.3
+
+step Drakkisath's Brand
+  when onquest 7761
+  zone Burning Steppes
+  tip The glowing orb behind General Drakkisath. Touch it.
+  turnin 7761 object 179880 @32.9,25.3
+
+# ---------------------------------------------------------------- Hand-ins: the Burning Steppes and Stormwind
+
+step Morgan's Vigil: Mayara Brightwing: the clasp
+  when complete 4764
+  zone Burning Steppes
+  turnin 4764
+
+step Morgan's Vigil: Delivery to Ridgewell
+  when turnedin 4764
+  when !turnedin 4765
+  zone Burning Steppes
+  accept 4765
+
+step Morgan's Vigil: Marshal Maxwell: Drakkisath
+  when complete 5102
+  zone Burning Steppes
+  tip The sources disagree on whether the three trinkets are still the reward, so look at the reward window.
+  turnin 5102
+
+step Count Remington Ridgewell: the crate
+  when onquest 4765
+  zone Stormwind City
+  tip In Stormwind Keep. If you can choose a reward, it is one of two items.
+  turnin 4765
+
+step Master Mathias Shaw
+  when onquest 84377
+  zone Stormwind City
+  tip He is upstairs in the SI:7 building in Old Town.
+  turnin 84377 npc 332
+
+step Master Mathias Shaw: the second quest
+  when turnedin 84377
+  when !turnedin 97883
+  zone Stormwind City
+  level 60
+  accept 97883
+
+step Major Mattingly
+  when onquest 97883
+  zone Stormwind City
+  tip Near the city gates. Players in Stormwind get a buff, Might of Stormwind, from the head.
+  turnin 97883
+
+# ---------------------------------------------------------------- Hand-ins: Winterspring
+
+step Everlook: Malyfous Darkhammer
+  when onquest 5047
+  zone Winterspring
+  getfp "Everlook" optional
+  turnin 5047
+
+step Armorsmiths: Lorax: the breastplate
+  only Warrior, Paladin, Shaman
+  when complete 5127
+  zone Winterspring
+  turnin 5127
+
+step Haleh
+  when onquest 5160
+  zone Winterspring
+  tip Enter the cave of Mazthoril and go down to the blue rune on the floor. Stand on it and it takes you up to Haleh. The dragonkin in the cave are elites of level 56 and 57, so bring a group.
+  goto 57.2,50.5 "The cave of Mazthoril"
+  goto 52.8,55.8 "The blue rune"
+  turnin 5160
+
+step Haleh: Wrath of the Blue Flight
+  when turnedin 5160
+  when !turnedin 5161
+  zone Winterspring
+  accept 5161
+  turnin 5161
+
+step Haleh: the second quest
+  when turnedin 5161
+  when !turnedin 5162
+  when !onquest 5162
+  zone Winterspring
+  tip Optional: it sends you to Jeziba in the Western Plaguelands, for experience only.
+  accept 5162 optional
+  task "I took it, or I am skipping it"
+
+step Jeziba
+  when onquest 5162
+  zone Western Plaguelands
+  turnin 5162
+
+step Catalogue of the Wayward
+  when turnedin 5162
+  when !turnedin 5164
+  zone Western Plaguelands
+  tip The book is next to her.
+  accept 5164
+  turnin 5164 object 176192
+
+# ---------------------------------------------------------------- Optional: Dawn's Gambit, the end
+
+step Tinkee Steamboil: the eggs
+  when complete 4735
+  zone Burning Steppes
+  turnin 4735
+
+step Tinkee Steamboil: the frozen eggs
+  when turnedin 4735
+  when !turnedin 5522
+  zone Burning Steppes
+  accept 5522
+
+step Leonid Barthalomew: the eggs
+  when onquest 5522
+  zone Eastern Plaguelands
+  tip He is at Light's Hope Chapel, in the east of the zone.
+  turnin 5522
+  accept 5531
+
+step Betina Bigglezink: the eggs
+  when onquest 5531
+  zone Eastern Plaguelands
+  turnin 5531
+  accept 4771
+
+step Dawn's Gambit: Vectus
+  when onquest 4771
+  zone Western Plaguelands
+  tip In the Scholomance, with a group of five, use Dawn's Gambit in the Viewing Room. The students turn into enemies, and then you can kill Vectus.
+  use 12368 quest 4771.2 @69.7,73.2             -- Dawn's Gambit
+  kill 10432 quest 4771.1 @69.7,73.2
+
+step Betina Bigglezink: Dawn's Gambit
+  when complete 4771
+  zone Eastern Plaguelands
+  tip You choose one of two weapons.
+  turnin 4771
