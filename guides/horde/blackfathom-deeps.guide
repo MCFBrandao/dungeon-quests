@@ -1,0 +1,339 @@
+guide dungeon-quests/horde/blackfathom-deeps
+title Blackfathom Deeps
+category Dungeons
+folder Horde · 30-40
+faction Horde
+levels 24-32
+zone Ashenvale
+coords live
+keywords Blackfathom Deeps, BFD, Ashenvale, Zoram Strand, Zoram'gar Outpost, Je'neu Sancrea, The Essence of Aku'Mai, Sapphire of Aku'Mai, Allegiance to the Old Gods, Damp Note, Lorgus Jett, Amongst the Ruins, Fathom Core, Fathom Stone, Baron Aquanis, Strange Water Globe, Blackfathom Villainy, Argent Guard Thaelrid, Twilight Lord Kelris, Bashana Runetotem, The Orb of Soran'ruk, Seeking the Kor Gem, A Moon-Kissed Blade, Moonsilver Blade, Wolfsbane, Paladin, Warlock
+reward item 7001 7002 270031 270032
+reward item 17694 17695
+reward item 16886 16887 270043
+reward item 6898 15109
+reward item 268484
+reward item 267369
+why All five Horde quests of Blackfathom Deeps and the note that opens one, with the full Undead Paladin and Warlock chains.
+
+# The level 24-32 dungeon on the coast of Ashenvale.
+# Nothing is bought: everything the quests ask for is looted, so there is no purchase step.
+# Before the run: the Damp Note (6564), a rare drop outside the portal, opens Allegiance to the Old Gods (6565).
+# In the tunnels: The Essence of Aku'Mai (6563). In the dungeon: Blackfathom Villainy (6561, given by Thaelrid inside),
+# 6565, Amongst the Ruins (6921) and Baron Aquanis (6922), which starts from the Baron's drop.
+# Left out: Trouble in the Deeps (6562), only a lead-in from Stonetalon. The sources list no new Forever quest here.
+# Class chains (optional):
+#   Undead Paladins, from 18: Diplomatic Incident (91858) to A Moon-Kissed Blade (95036) and Wolfsbane (95140). Its
+#   Kor Gem (95042) is here; the lumber (Deadmines) and the ingot (Shadowfang Keep) come after the run.
+#   Warlocks, from 20: The Orb of Soran'ruk (1740), also with a fragment from Shadowfang Keep.
+# Sources: https://www.icy-veins.com/wow-forever/blackfathom-deeps-quests and blackfathom-deeps-guide (quests, bosses)
+#          https://www.wowhead.com/forever/guide/dungeons/every-dungeon-quest-location
+#          https://www.warcrafttavern.com/forever/guides/blackfathom-deeps-quests/ (Thaelrid, the manuscript)
+#          Polestar's forever-db (quest, giver and item ids), data/codex/entrances.json (the entrance) and its own
+#          Ashenvale and class guides (the Fathom Stone, the way in, the class chains)
+# Things inside have no map position, so the arrow leads to the entrance for them.
+
+# ---------------------------------------------------------------- Class chains that start elsewhere
+
+step Warlocks: Doan Karhan
+  only Warlock
+  when level>=20
+  when !turnedin 1740
+  zone The Barrens
+  tip Optional: he wants fragments from Blackfathom Deeps and Shadowfang Keep. Skip this step if you don't want it. He camps beside the road just north-east of Camp Taurajo.
+  accept 1740
+
+step Undead Paladins: Danitha Morr
+  only Undead,Paladin
+  when level>=18
+  when !turnedin 91858
+  zone Tirisfal Glades
+  tip Optional: this chain leads to the Moonsilver Blade and Wolfsbane, and needs a gem from the naga at Blackfathom Deeps. Skip this step if you don't want it. She is inside Bandarion Keep, on the bluffs north-west of the Solliden Farmstead.
+  accept 91858
+
+step Undead Paladins: Trevan Rol
+  only Undead,Paladin
+  when onquest 91858,91859
+  zone Silverpine Forest
+  tip Trevan Rol is in the lower part of the Sepulcher, below ground. Deathguard Baldren is near the entrance of the town.
+  turnin 91858                        -- Trevan Rol
+  accept 91859
+  turnin 91859                        -- Deathguard Baldren
+  accept 91860
+
+step Undead Paladins: The pyre on Fenris Isle
+  only Undead,Paladin
+  when onquest 91860
+  zone Silverpine Forest
+  tip The isle is in the lake north-east of the Sepulcher. Click the Charred Remains on the shore to hand in, then again for the next quest.
+  turnin 91860 object 566037          -- Charred Remains
+  accept 91861
+
+step Undead Paladins: Fenris Keep
+  only Undead,Paladin
+  when onquest 91861,91862
+  zone Silverpine Forest
+  tip Lumina is caged in the basement of the keep, at the north end of the isle. The gnolls come in big groups and return fast, so bring help if you can. Any of them can drop the key. If the cage is empty, someone else is escorting her: wait.
+  turnin 91861                        -- Lumina Windsinger
+  accept 91862
+  collect 267412 quest 91862.1        -- Fenris Isle Key, from the Rot Hide gnolls
+
+step Undead Paladins: Free Lumina
+  only Undead,Paladin
+  when onquest 91862,96204
+  zone Silverpine Forest
+  tip Hand in the key before you start the escort. Stay with her through the keep and the courtyard until she runs for the dock.
+  turnin 91862                        -- Lumina Windsinger
+  accept 96204
+  talk 248755 quest 96204.1
+  complete 96204 @65.7,29.7           -- Escort her to safety
+
+step Undead Paladins: Lumina at the Sepulcher
+  only Undead,Paladin
+  when onquest 96204,95034
+  zone Silverpine Forest
+  tip She now stands beside Trevan Rol. For The Debt, click through every line of her story.
+  turnin 96204
+  accept 95034
+  talk 259620 quest 95034.1
+  turnin 95034
+
+step Undead Paladins: A Moon-Kissed Blade
+  only Undead,Paladin
+  when turnedin 95034
+  when !turnedin 95036
+  zone Silverpine Forest
+  tip This opens at level 20. Then talk to Trevan for his Weapon Notes and keep them: he wants them back.
+  level 20
+  accept 95036                        -- Lumina Windsinger
+  collect 267454 npc 248840 quest 95036.1 -- Trevan's Weapon Notes, from Trevan Rol
+
+# ---------------------------------------------------------------- Zoram'gar Outpost
+
+step Je'neu Sancrea
+  zone Ashenvale
+  tip He is at Zoram'gar Outpost, on Ashenvale's west coast. Fly there if you know the path; otherwise go through the Barrens and follow the road west.
+  getfp "Zoram'gar Outpost" optional
+  accept 6563
+  accept 6921
+
+step Undead Paladins: Ulric Frostveil
+  only Undead,Paladin
+  when onquest 95036
+  when !onquest 95042
+  when !has 272448
+  zone Ashenvale
+  tip He is at Zoram'gar Outpost too. Take his quest before you hunt the naga, because the gem doesn't drop without it.
+  accept 95042
+
+step The north end of the Zoram Strand
+  zone Ashenvale
+  tip The arrow leads you to the water's edge first. From there, swim north into the ruins.
+  goto 14.6,13.7 "The north end of the Zoram Strand"
+
+step The tunnels before the portal
+  zone Ashenvale
+  tip Go down into the pit and swim under the wall. The blue crystals along the tunnels are the Sapphires. The Tide Priestesses here sometimes drop a Damp Note, which starts a quest for one more kill inside. The naga are elite, so bring your group.
+  collect 16784 x20 quest 6563.1      -- Sapphires of Aku'Mai
+  accept 6564 item 16790 optional     -- Damp Note
+  task "I have the Damp Note, or I am moving on without it"
+
+step Undead Paladins: The Corrupted Kor Gem
+  only Undead,Paladin
+  when onquest 95042
+  zone Ashenvale
+  tip The naga around the entrance of Blackfathom Deeps drop it, about one in two. You don't have to go inside. They are elite, level 20-24, so bring a group, but not a raid group: some players report no drop in one.
+  collect 6995 quest 95042.1
+
+step Undead Paladins: Back to Ulric
+  only Undead,Paladin
+  when complete 95042
+  zone Ashenvale
+  tip He is close by, so go back before the run.
+  turnin 95042 reward 272448          -- Purified Kor Gem
+  collect 272448 quest 95036.4 @11.8,34.5
+
+step Je'neu Sancrea
+  when onquest 6564
+  zone Ashenvale
+  tip Hand in the note before the run: the next part is a kill inside.
+  turnin 6564
+  accept 6565
+
+# ---------------------------------------------------------------- The dungeon
+
+step Blackfathom Deeps
+  zone Ashenvale
+  tip A dungeon for a group of five. The portal is past the crystals, at the end of the tunnels.
+  enter "Blackfathom Deeps" @14.5,14.2
+
+step Argent Guard Thaelrid
+  zone Ashenvale
+  tip He sits by a campfire in an underwater side cave, off the lake where Ghamoo-ra stands on an island.
+  accept 6561 npc 4787 @14.5,14.2
+
+step Lorgus Jett
+  when onquest 6565
+  zone Ashenvale
+  tip He walks the corridor after Gelihast, the murloc boss.
+  complete 6565 @14.5,14.2
+
+step The Fathom Stone
+  zone Ashenvale
+  tip The stone is under water in the Moonshrine Ruins, beneath the walkway. Touching it brings Baron Aquanis. Kill him, then everyone takes a Fathom Core from the stone. Loot the Strange Water Globe from the Baron: it starts another quest.
+  complete 6921 @14.5,14.2            -- Fathom Core
+  accept 6922 item 16782 @14.5,14.2 optional -- Strange Water Globe
+  task "I have the globe, or I am leaving without it"
+
+step Warlocks: Soran'ruk Fragments
+  only Warlock
+  when onquest 1740
+  zone Ashenvale
+  tip The Twilight Acolytes near Twilight Lord Kelris drop them. Only three are there per run, one fragment each, so agree with other Warlocks who takes them.
+  collect 6914 x3 quest 1740.1 @14.5,14.2 optional
+  task "I have my fragments, or I am moving on"
+
+step Twilight Lord Kelris
+  zone Ashenvale
+  tip He is in the temple of the Twilight's Hammer. Loot his head. The four braziers behind him open the door to Aku'mai, the last boss, but each one you light brings a wave of enemies.
+  complete 6561 @14.5,14.2            -- Head of Kelris
+
+# ---------------------------------------------------------------- Hand-ins
+
+step Je'neu Sancrea
+  when complete 6563
+  zone Ashenvale
+  turnin 6563
+
+step Je'neu Sancrea
+  when complete 6921
+  zone Ashenvale
+  turnin 6921
+
+step Je'neu Sancrea
+  when complete 6565
+  zone Ashenvale
+  turnin 6565
+
+step Je'neu Sancrea
+  when onquest 6922
+  zone Ashenvale
+  turnin 6922
+
+step Bashana Runetotem
+  when complete 6561
+  zone Thunder Bluff
+  tip She is on the Elder Rise.
+  turnin 6561
+
+# ---------------------------------------------------------------- Undead Paladins: Moonsilver Blade and Wolfsbane
+
+step Undead Paladins: Zeppelin to Grom'gol
+  only Undead,Paladin
+  when onquest 95036
+  when !has 6994
+  when !zone "Stranglethorn Vale"
+  when !zone "Duskwood"
+  when !zone "Westfall"
+  zone Tirisfal Glades
+  tip The lumber is in the Deadmines, in Alliance land, so travel with your group. The zeppelin tower is outside the Undercity.
+  enter "Stranglethorn Vale" @61.8,59.2
+
+step Undead Paladins: Stranglethorn Vale
+  only Undead,Paladin
+  when onquest 95036
+  when !has 6994
+  when !zone "Duskwood"
+  when !zone "Westfall"
+  zone Stranglethorn Vale
+  tip Follow the road north. The beasts here are far above your level near the camp, so stay on the road.
+  getfp "Grom'gol" optional
+  enter "Duskwood" @40.8,4.2
+
+step Undead Paladins: Duskwood
+  only Undead,Paladin
+  when onquest 95036
+  when !has 6994
+  when !zone "Westfall"
+  zone Duskwood
+  tip Go west along the road to the bridge into Westfall. Keep away from Darkshire and Raven Hill.
+  enter "Westfall" @10.6,63.8
+
+step Undead Paladins: Whitestone Oak Lumber
+  only Undead,Paladin
+  when onquest 95036
+  zone Westfall
+  tip The Deadmines is a dungeon for a group of five. The way in is through a house in Moonbrook, then down the mine. Pass south of Sentinel Hill, because its guards attack you. The Goblin Woodcarvers in the room of Sneed, the second boss, drop the lumber.
+  collect 6994 quest 95036.2 @42.5,71.7 -- Whitestone Oak Lumber
+
+step Undead Paladins: Enchanted Silver Ingot
+  only Undead,Paladin
+  when onquest 95036
+  zone Silverpine Forest
+  tip It is in Shadowfang Keep, a dungeon for a group of five south of the Sepulcher. Look on the table next to Arugal, the last boss.
+  collect 267361 quest 95036.3 @44.8,67.8
+
+step Undead Paladins: Trevan Rol
+  only Undead,Paladin
+  when complete 95036
+  zone Silverpine Forest
+  tip Bring him all the parts and his notes. Keep the bundle he gives you.
+  turnin 95036
+  accept 95111
+
+step Undead Paladins: Ott
+  only Undead,Paladin
+  when onquest 95111,95125
+  zone Hillsbrad Foothills
+  tip He is just south of Tarren Mill. Stay near him until the blade is done.
+  turnin 95111
+  accept 95125
+  complete 95125 @60.3,26.1           -- Watch Ott forge the blade
+  turnin 95125
+  accept 95126
+
+step Undead Paladins: The Moonsilver Blade
+  only Undead,Paladin
+  when onquest 95126
+  zone Silverpine Forest
+  tip Back to Trevan and Lumina in the Sepulcher.
+  turnin 95126 reward 268484          -- Trevan Rol: Moonsilver Blade
+  accept 95140                        -- Lumina Windsinger
+
+step Undead Paladins: Two-Handed Swords
+  only Undead,Paladin
+  when onquest 95140
+  when !complete 95140
+  zone Undercity
+  tip Skip this if you can already use two-handed swords. Archibald in the War Quarter teaches them. Practise on easy mobs before the next fight.
+  train 11870 optional
+
+step Undead Paladins: Old Fire-Eye
+  only Undead,Paladin
+  when onquest 95140
+  zone Silverpine Forest
+  tip A level 25 elite worgen south of the Sepulcher, toward the gates of Gilneas. Your first swing with the Moonsilver Blade breaks his shield. Bring a friend if you are below 25.
+  equip 268484
+  kill 259897 quest 95140.1 @49.7,88.0
+
+step Undead Paladins: Wolfsbane
+  only Undead,Paladin
+  when complete 95140
+  zone Silverpine Forest
+  tip Lumina takes the Moonsilver Blade and blesses it.
+  turnin 95140 reward 267369          -- Wolfsbane
+
+# ---------------------------------------------------------------- Warlocks: The Orb of Soran'ruk
+
+step Warlocks: Large Soran'ruk Fragment
+  only Warlock
+  when onquest 1740
+  zone Silverpine Forest
+  tip This one is in Shadowfang Keep, a dungeon for a group of five. The Shadowfang Darksouls, after Baron Silverlaine, drop it about one time in five. They are immune to Shadow damage. If you still miss fragments from Blackfathom Deeps, run that one again.
+  collect 6915 quest 1740.2 @44.8,67.8
+
+step Warlocks: Back to Doan Karhan
+  only Warlock
+  when complete 1740
+  zone The Barrens
+  tip Choose the orb for your off hand, or the staff.
+  turnin 1740 choose 6898 15109
