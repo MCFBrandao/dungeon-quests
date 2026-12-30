@@ -53,7 +53,6 @@ step Nogg
   accept 2841
 
 step Sovik
-  when onquest 2841
   zone Orgrimmar
   tip He stands beside Nogg. He only offers this while Rig Wars is in your log, so don't miss it: it leads to your way into Gnomeregan.
   accept 2842
@@ -102,6 +101,7 @@ step The Sparklematic 5200
   zone Dun Morogh
   tip The cleaning machines are in the Clean Room. Use one with a Grime-Encrusted Object, which most mobs drop, and 3 silver. It gives you a box with a random item.
   accept 2951 object 142487 @22,38.7 optional
+  collect 9308 quest 2951.1 @22,38.7 optional -- Grime-Encrusted Object
   turnin 2951 object 142487 @22,38.7 optional
   accept 2952 object 142487 @22,38.7 optional
   turnin 2952 object 142487 @22,38.7 optional
