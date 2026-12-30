@@ -1,0 +1,201 @@
+guide dungeon-quests/alliance/the-drowned-city
+title The Drowned City
+category Dungeons
+folder Alliance · 30-40
+faction Alliance
+levels 35-40
+zone Stranglethorn Vale
+coords live
+keywords The Drowned City, Drowned City, Stranglethorn Vale, Sunken Hollow, The Vile Reef, Rebel Camp, Sergeant Yohwa, Brother Nimetz, The Second Rebellion, Bad Medicine, Kurzen's Mystery, Troll Witchery, An Acquaintance in Southshore, Loremaster Dibbs, Take Two With Water, Tablet of I'lalai, Magics of the Drowned City, I'lalai Fetish, Ancient Gurubashi Secrets, Archmage Timear, Ancient Gurubashi Idol, Deathless Marrow, Shady Saltseers, The Saltseer Captain, Krazek, Captain Dreadrise, Var'Taka, Zul'Alai, Min'loth the Serpent, Findings for the Explorer's League, Historian Karnik, The Web of Magic, Abra Cadabra
+reward item 279930 279882
+reward item 279883 279884
+reward item 279880 279881
+reward item 279878 279879
+reward item 4126 4140
+why All five Alliance quests of this new Forever dungeon, with the jungle chain that opens two of them.
+
+# The new Forever dungeon off the coast of Stranglethorn Vale, level 35-40, played as Alliance.
+# Nothing is bought: everything the quests ask for is looted, so there is no purchase step.
+# Before the run: The Second Rebellion (203) and Bad Medicine (204), Kurzen's Mystery (207), Troll Witchery (205) and
+#   An Acquaintance in Southshore (95786) open Take Two With Water (95787) and Magics of the Drowned City (95788).
+# In the dungeon: 95787, 95788, Ancient Gurubashi Secrets (97130), Shady Saltseers (95789), The Saltseer Captain (95791).
+# After the run: Findings for the Explorer's League (95799) and The Web of Magic (95798), which hold the item rewards.
+# The sources list no class quest here.
+# Sources: https://www.icy-veins.com/wow-forever/drowned-city-quests (quests, places inside, rewards)
+#          https://www.wowhead.com/forever/guide/dungeons/every-dungeon-quest-location
+#          https://www.warcrafttavern.com/forever/guides/the-drowned-city-quests/ and the-drowned-city/ (bosses, pearls)
+#          Polestar's forever-db (quest, giver and item ids), data/codex/entrances.json (the entrance)
+# Things inside have no map position, so the arrow leads to the entrance for them.
+
+# ---------------------------------------------------------------- Minimum level
+# 34: the highest level a main quest here asks for (Krazek's two quests and Ancient Gurubashi Secrets, per Wowhead).
+
+step Minimum level
+  zone Stranglethorn Vale
+  tip You need level 34 to take the main quests, and the guide goes on by itself once you reach it. The dungeon itself is for levels 35 to 40.
+  level 34
+
+# ---------------------------------------------------------------- The jungle chain
+
+step The Rebel Camp
+  when !turnedin 207
+  zone Stranglethorn Vale
+  tip The camp is beside the road from Duskwood, at the north end of the vale.
+  accept 203                          -- Sergeant Yohwa
+  accept 204                          -- Sergeant Yohwa
+
+step Kurzen's compound
+  when onquest 203,204
+  zone Stranglethorn Vale
+  tip It is in the hills east of the Rebel Camp. The Medicine Men are the best source of the remedies. The extract is in a crate of Kurzen Supplies.
+  kill 937 quest 203.1                -- 15 Kurzen Jungle Fighters
+  collect 2633 x7 quest 204.1         -- Jungle Remedy
+  collect 2634 quest 204.2            -- Venom Fern Extract
+
+step Back to the Rebel Camp
+  when !turnedin 207
+  zone Stranglethorn Vale
+  turnin 203                          -- Sergeant Yohwa
+  turnin 204                          -- Sergeant Yohwa
+  accept 207                          -- Brother Nimetz
+
+step Kurzen's Mystery: the west coast
+  when onquest 207
+  zone Stranglethorn Vale
+  tip Each stone tablet lies in a troll ruin. The second is underwater, near elite murlocs: swim to it from the open water.
+  collect 2005 quest 207.1            -- The First Troll Legend
+  collect 2006 quest 207.2            -- The Second Troll Legend
+
+step Kurzen's Mystery: the Ruins of Zul'Kunda
+  when onquest 207
+  zone Stranglethorn Vale
+  tip In the north-west, held by Bloodscalp trolls, level 36-37. Pull them one at a time.
+  collect 2007 quest 207.3            -- The Third Troll Legend
+  collect 2008 quest 207.4            -- The Fourth Troll Legend
+
+step Brother Nimetz
+  when !turnedin 205
+  zone Stranglethorn Vale
+  turnin 207
+  accept 205
+
+step Troll Witchery
+  when onquest 205
+  zone Stranglethorn Vale
+  tip The Skullsplitter Mystics and Witch Doctors, level 39-42, hold the ruins in the middle of the vale, east of the road. Bring a friend if you are below 38.
+  collect 2466 x4 quest 205.1         -- Skullsplitter Fetish
+
+step Brother Nimetz again
+  when !turnedin 95786
+  zone Stranglethorn Vale
+  tip Keep the bundle he gives you.
+  turnin 205
+  accept 95786
+
+# ---------------------------------------------------------------- Pick-ups
+
+step Krazek
+  zone Stranglethorn Vale
+  tip He is on the top floor of the inn in Booty Bay.
+  getfp "Booty Bay" optional
+  accept 95789
+  accept 95791
+
+step Loremaster Dibbs
+  when !turnedin 95787
+  zone Hillsbrad Foothills
+  tip He is in Southshore.
+  getfp "Southshore" optional
+  turnin 95786
+  accept 95787
+  accept 95788
+
+step Archmage Timear
+  zone Alterac Mountains
+  tip He is in Dalaran, outside the Violet Hold, the prison.
+  accept 97130
+
+# ---------------------------------------------------------------- The dungeon
+
+step The Drowned City
+  zone Stranglethorn Vale
+  tip A dungeon for a group of five. Fly to Booty Bay and go up the west coast. The way in is underwater at the Sunken Hollow, past the Vile Reef: look for a cavern with a large tablet beside it. Stay away from Grom'gol, a Horde camp.
+  enter "The Drowned City" @21.6,27.7
+
+step The first tablet
+  zone Stranglethorn Vale
+  tip Zul'Alai, the first boss, is at the top of the hill. After him, look near the big troll skull, by the stairs down to the pool in the south. Don't fall into the pool, because the shark there kills you.
+  collect 270308 quest 95787.1 @21.6,27.7
+
+step Var'Taka
+  zone Stranglethorn Vale
+  tip The naga boss, on the platform. The second tablet is behind him. Then click the Glowing Pearl: this one and the pirates' one together open the west side.
+  collect 270309 quest 95787.2 @21.6,27.7
+
+step The pirates
+  zone Stranglethorn Vale
+  tip They are in the north. Captain Dreadrise walks around, and the Coroners stand by the beached ship. The third tablet is opposite the ship, inside a snake's mouth on the wall. Click the second Glowing Pearl, under the ship.
+  complete 95791 @21.6,27.7           -- Captain Dreadrise and 3 Saltseer Coroners
+  collect 270310 quest 95787.3 @21.6,27.7
+
+step Deathless Marrow
+  zone Stranglethorn Vale
+  tip He is in the west, behind the barrier that the two pearls open. Kill several of his adds before you focus him.
+  collect 276894 quest 97130.1 @21.6,27.7 -- Ancient Gurubashi Idol
+
+step Min'loth the Serpent
+  zone Stranglethorn Vale
+  tip The last boss. The fourth tablet is right behind him. He poisons the whole group in his serpent phase.
+  collect 270311 quest 95787.4 @21.6,27.7
+
+step Before you leave
+  zone Stranglethorn Vale
+  tip The trolls all over the dungeon drop the fetishes. The Saltseer pirates in the north drop the artifacts, and you may need more than one run for all 10.
+  complete 95788 @21.6,27.7 optional  -- 5 I'lalai Fetishes
+  complete 95789 @21.6,27.7 optional  -- 10 Voodoo-Infused Artifacts
+  task "I have what I need, or I am leaving without it"
+
+# ---------------------------------------------------------------- Hand-ins
+
+step Krazek: the captain
+  when complete 95791
+  zone Stranglethorn Vale
+  tip Back in the inn in Booty Bay.
+  turnin 95791
+
+step Krazek: the artifacts
+  when complete 95789
+  zone Stranglethorn Vale
+  turnin 95789
+
+step Loremaster Dibbs: the tablets
+  when complete 95787
+  zone Hillsbrad Foothills
+  tip Fly to Southshore. The next quest gives the item reward.
+  turnin 95787
+  accept 95799
+
+step Loremaster Dibbs: the fetishes
+  when complete 95788
+  zone Hillsbrad Foothills
+  tip The next quest gives the item reward.
+  turnin 95788
+  accept 95798
+
+step Archmage Timear: the idol
+  when complete 97130
+  zone Alterac Mountains
+  tip In Dalaran again.
+  turnin 97130
+
+step Abra Cadabra
+  when onquest 95798
+  zone Alterac Mountains
+  tip Also in Dalaran, in the shop called the Militant Mystic.
+  turnin 95798
+
+step Historian Karnik
+  when onquest 95799
+  zone Ironforge
+  tip He is in the Hall of Explorers.
+  turnin 95799

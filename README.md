@@ -32,6 +32,8 @@ group of their own.
 | Gnomeregan | Horde | 29-38 |
 | Razorfen Kraul | Alliance | 29-38 |
 | Razorfen Kraul | Horde | 29-38 |
+| The Drowned City | Alliance | 35-40 |
+| The Drowned City | Horde | 35-40 |
 | Onyxia's Lair Attunement (raid) | Alliance | 50-60 |
 | Onyxia's Lair Attunement (raid) | Horde | 55-60 |
 
