@@ -1,0 +1,140 @@
+guide dungeon-quests/horde/gnomeregan
+title Gnomeregan
+category Dungeons
+folder Horde · 30-40
+faction Horde
+levels 29-38
+zone Orgrimmar
+coords live
+keywords Gnomeregan, Gnomer, Dun Morogh, Rig Wars, Nogg, Rig Blueprints, Thermaplugg's Safe Combination, Mekgineer Thermaplugg, Chief Engineer Scooty, Sovik, Scooty, Booty Bay, Gnomer-gooooone!, Goblin Transponder, transporter, A Fine Mess, Kernobee, Grime-Encrusted Ring, Return of the Ring, Nogg's Ring Redo, The Sparklematic 5200, Workshop Key, Silver Bar, Moss Agate
+reward item 9623 9624 9625
+reward item 9535 9536 270042
+reward item 9588
+why All Horde quests of Gnomeregan, with the Booty Bay transporter that takes you there, the ring chain and the escort inside.
+
+# The level 29-38 dungeon in Dun Morogh.
+# To buy first: 1 Silver Bar and 1 Moss Agate at the Auction House, only for Nogg's Ring Redo (2950) at the end of the
+#   ring chain. That quest also costs 30 silver. Nothing from vendors.
+# Before the run: Rig Wars (2841) has to be in the log for Chief Engineer Scooty (2842). That one opens Gnomer-gooooone!
+#   (2843), which gives the Goblin Transponder, the Horde's way in.
+# In the dungeon: 2841; found inside: The Sparklematic 5200! (2951, 2952), Grime-Encrusted Ring (2945, 2949, 2950) and
+#   A Fine Mess (2904), which ends in Booty Bay.
+# Left out: the repeatable More Sparklematic Action. The three cleaning machines give the same quest under other numbers.
+# The sources list no class quest and no new Forever quest here, only extra reward choices.
+# Optional: the Workshop Key (6893) opens the back door.
+# Sources: https://www.icy-veins.com/wow-forever/gnomeregan-quests and gnomeregan-guide (quests, bosses, the way in)
+#          https://www.wowhead.com/forever/guide/dungeons/every-dungeon-quest-location
+#          https://www.warcrafttavern.com/forever/guides/gnomeregan-quests/ (the transponder, the machines, the escort)
+#          Polestar's forever-db (quest, giver and item ids), data/codex/entrances.json (the entrance)
+# Things inside have no map position, so the arrow leads to the entrance for them.
+
+# ---------------------------------------------------------------- Purchases
+
+step Purchases: Auction House
+  when !turnedin 2950
+  zone Orgrimmar
+  tip Only for the ring chain, which gives Nogg's Gold Ring. It starts from a ring that doesn't drop in every run, and it also costs 30 silver at the end. Skip this step if you'd rather buy these once you have the ring.
+  auction 2842 x1                     -- Silver Bar
+  auction 1206 x1                     -- Moss Agate
+
+# ---------------------------------------------------------------- Pick-ups
+
+step Nogg
+  zone Orgrimmar
+  tip He is in the Valley of Honor.
+  accept 2841
+
+step Sovik
+  when onquest 2841
+  zone Orgrimmar
+  tip He stands beside Nogg. He only offers this while Rig Wars is in your log, so don't miss it: it leads to your way into Gnomeregan.
+  accept 2842
+
+step Scooty
+  zone Stranglethorn Vale
+  tip You find Scooty in Booty Bay. Take the zeppelin to Grom'gol and go south, or the boat from Ratchet. Wait there while the Goblin Transponder is made ready.
+  getfp "Booty Bay" optional
+  turnin 2842
+  accept 2843
+  talk 7853 quest 2843.1
+  turnin 2843
+
+step The transporter
+  when !zone "Dun Morogh"
+  zone Stranglethorn Vale
+  tip With the Goblin Transponder in your bags, step on the transporter beside Scooty. It takes you to Gnomeregan, close to the portal. Lost the transponder? Scooty gives you a new one. Everyone in your group needs their own.
+  goto 27.6,77.5 "The transporter beside Scooty"
+  task "I am at Gnomeregan"
+
+# ---------------------------------------------------------------- The dungeon
+
+step Gnomeregan
+  zone Dun Morogh
+  tip A dungeon for a group of five. If you came on foot, go into the tunnel at 24.3,39.8 and ride the lift down to the portal.
+  enter "Gnomeregan" @22,38.7
+
+step Electrocutioner 6000
+  zone Dun Morogh
+  tip He is on the top platform of the Launch Bay. He drops the Workshop Key, which opens the back door for later runs. No quest needs it.
+  collect 6893 @22,38.7 optional      -- Workshop Key
+  task "He is dead"
+
+step Mekgineer Thermaplugg
+  zone Dun Morogh
+  tip He is the last boss, in Tinker's Court. One player should turn off the bomb dispensers during the fight. Loot the safe combination from him, then open the safe behind him for the blueprints.
+  complete 2841 @22,38.7              -- Rig Blueprints and Thermaplugg's Safe Combination
+
+step Grime-Encrusted Ring
+  zone Dun Morogh
+  tip The Dark Iron Agents near the end can drop a dirty ring, but not in every run. If you get one, right-click it to start its quest.
+  accept 2945 item 9326 @22,38.7 optional
+  task "I have the ring's quest, or no ring dropped"
+
+step The Sparklematic 5200
+  zone Dun Morogh
+  tip The cleaning machines are in the Clean Room. Use one with a Grime-Encrusted Object, which most mobs drop, and 3 silver. It gives you a box with a random item.
+  accept 2951 object 142487 @22,38.7 optional
+  turnin 2951 object 142487 @22,38.7 optional
+  accept 2952 object 142487 @22,38.7 optional
+  turnin 2952 object 142487 @22,38.7 optional
+  task "I used the machine, or I am skipping it"
+
+step The Sparklematic 5200: the ring
+  when onquest 2945
+  zone Dun Morogh
+  tip Clean the ring in the machine for 3 silver, then take the next quest from it.
+  turnin 2945 object 142487 @22,38.7
+  accept 2949 object 142487 @22,38.7
+
+step Kernobee
+  zone Dun Morogh
+  tip Optional, on your way out: he is in the Dormitory, near the Clean Room. Escort him to the entrance before his bot explodes, and clear the way first. If he dies, you need a new run. His quest ends in Booty Bay.
+  accept 2904 npc 7850 @22,38.7 optional
+  complete 2904 @22,38.7 optional
+  task "Kernobee is safe, or I am skipping him"
+
+# ---------------------------------------------------------------- Hand-ins
+
+step Scooty: A Fine Mess
+  when complete 2904
+  zone Stranglethorn Vale
+  tip Back in Booty Bay. Icy Veins says the transponder also takes you back there from Gnomeregan.
+  turnin 2904
+
+step Nogg: Rig Wars
+  when complete 2841
+  zone Orgrimmar
+  turnin 2841
+
+step Nogg: Return of the Ring
+  when onquest 2949
+  zone Orgrimmar
+  tip Keep the ring in your bags: he needs it for his next quest.
+  turnin 2949
+  accept 2950
+
+step Nogg's Ring Redo
+  when onquest 2950
+  zone Orgrimmar
+  tip Give him the Silver Bar, the Moss Agate and 30 silver. If you didn't buy them at the start, the Auction House has them.
+  turnin 2950
