@@ -1,0 +1,428 @@
+guide dungeon-quests/horde/uldaman
+title Uldaman
+category Dungeons
+folder Horde · 50-60
+faction Horde
+levels 40-51
+zone Orgrimmar
+coords live
+keywords Uldaman, Ulda, Badlands, Necklace Recovery, Dran Droffers, Remains of a Paladin, Translating the Journal, Jarkal Mossmeld, Find the Gems and Power Source, Deliver the Gems, Reclaimed Treasures, Patrick Garrett, Garrett Family Treasure, Uldaman Reagent Run, Badlands Reagent Run, Solution to Doom, Theldurin the Lost, Power Stones, Rigglefuzz, The Platinum Discs, Portents of Uldum, Forbidden Knowledge, Power in Uldaman, Celestial Orb, Archaedas
+reward item 9522 10358 10359 270055
+reward item 4746 270074 270075
+reward item 7888
+reward item 9587
+reward item 7515 9517
+reward item 4984
+why All Horde quests of Uldaman with every chain before them, and the Mage chain as an option.
+
+# The level 41-51 dungeon in the north of the Badlands.
+# Nothing is bought: everything the quests ask for is killed or looted, so there is no purchase step.
+# Outside the portal: Solution to Doom (709), Reclaimed Treasures (2342), Power Stones (2418), Uldaman Reagent Run (2202, after
+#   2258), Necklace Recovery (2283).
+# In the dungeon: Necklace Recovery, Take 2 (2284), Find the Gems and Power Source (2339, after 2318 and 2338), The Platinum
+#   Discs (2278), Power in Uldaman (1956, Mages).
+# After them: 2340 and 2341 for the necklace, 2280 and 2440 for the discs. Optional: 728, 736 and 737; 2965, 2966, 2954, 2967 and
+#   2968; 2203 (Alchemy).
+# The necklace chain goes into the dungeon twice: to the remains of the paladin, then for the gems after Kargath.
+# The sources list no quest here that is new in Forever, only extra reward choices.
+# Sources: https://www.icy-veins.com/wow-forever/uldaman-quests (quests, places, rewards)
+#          https://www.wowhead.com/forever/guide/dungeons/every-dungeon-quest-location, and its pages and comments for
+#          quests 735, 2201, 2240, 2278, 2339, 2361 and 2501
+#          https://www.warcrafttavern.com/forever/guides/uldaman-quests/ and /uldaman/ (the staff, the doors, the bosses)
+#          Polestar's forever-db (quest, giver and item ids), data/codex/entrances.json (the doors), and its own
+#          Celestial Orb guide (the Mage chain)
+# Things inside have no map position, so the arrow leads to the entrance for them.
+
+# ---------------------------------------------------------------- Minimum level
+# 40: the highest level a main quest here asks for (The Platinum Discs).
+
+step Minimum level
+  zone Orgrimmar
+  tip You need level 40 to take the main quests, and the guide goes on by itself once you reach it. The dungeon itself is for levels 41 to 51.
+  level 40
+
+# ---------------------------------------------------------------- Pick-ups
+
+step Dran Droffers
+  zone Orgrimmar
+  tip He is in the Drag.
+  accept 2283
+
+step Mages: Return to the Marsh
+  only Mage
+  when !turnedin 1953
+  when !onquest 1954
+  when !turnedin 1954
+  zone Orgrimmar
+  tip Optional: this chain gives an orb or a staff and needs a boss in Uldaman. Skip this step if you don't want it. Deino is in Darkbriar Lodge, and mage trainers in the Undercity and Thunder Bluff give the same quest.
+  accept 1953 npc 5885
+
+step Mages: Tabetha
+  only Mage
+  when onquest 1953
+  zone Dustwallow Marsh
+  tip She lives in a cottage in the marsh, west of Theramore. Come from the west, because elites walk on the east side of her farm.
+  turnin 1953
+  accept 1954
+
+step Mages: The Infernal Orb
+  only Mage
+  when onquest 1954
+  zone Desolace
+  tip The Burning Blade Summoners at the Mannoroc Coven, in the south of Desolace, each carry one.
+  collect 7291 quest 1954.1 npc 4668 @51.5,81.9 -- Infernal Orb
+
+step Mages: The Exorcism
+  only Mage
+  when onquest 1954,1955
+  zone Dustwallow Marsh
+  tip Kill the critters around the cottage first, because they join the fight. Taking The Exorcism starts a 3 minute timer and calls an elite demon of level 40. Hand the quest in right after the kill. If the time runs out, abandon it and take it again.
+  turnin 1954
+  accept 1955
+  kill 6549 quest 1955.1               -- Demon of the Orb
+  turnin 1955
+
+step Mages: Power in Uldaman
+  only Mage
+  when turnedin 1955
+  when !turnedin 1956
+  zone Dustwallow Marsh
+  accept 1956
+
+step Patrick Garrett
+  zone Undercity
+  tip He is in the Trade Quarter.
+  accept 2342
+
+step Jarkal Mossmeld
+  zone Badlands
+  tip He is inside a building in Kargath.
+  getfp "Kargath" optional
+  accept 2258
+
+step Rigglefuzz
+  zone Badlands
+  tip A goblin in the Valley of Fangs, in the middle of the zone.
+  accept 2418
+
+step Theldurin the Lost
+  zone Badlands
+  tip He sits in the ruins at Agmond's End, in the south.
+  accept 709
+
+step Reagents of the Badlands
+  when !turnedin 2258
+  zone Badlands
+  tip Buzzards, coyotes and rock elementals roam the whole zone, so kill them on your way between the other stops. The Starving Buzzards in the hills north of Hammertoe's Digsite drop gizzards most often.
+  collect 7846 x10 quest 2258.2           -- Crag Coyote Fang
+  collect 7847 x5 quest 2258.1 @57.5,28.6 -- Buzzard Gizzard
+  collect 7848 x5 quest 2258.3 @20.2,47.9 -- Rock Elemental Shard
+
+step Jarkal Mossmeld: the reagents
+  when complete 2258
+  zone Badlands
+  turnin 2258
+
+step Jarkal Mossmeld: Uldaman Reagent Run
+  when turnedin 2258
+  when !turnedin 2202
+  zone Badlands
+  accept 2202
+
+# ---------------------------------------------------------------- Around the dig
+
+step The two chests
+  zone Badlands
+  tip Everything here is in the caves outside the dungeon, but nearly all mobs are elites of level 35 to 40, so bring your group. The chests are in the tunnels.
+  collect 4631 quest 709.1              -- Tablet of Ryun'eh
+  collect 8026 quest 2342.1             -- Garrett Family Treasure
+
+step Magenta mushrooms
+  zone Badlands
+  tip They grow in the caves outside the portal, on the west side of the dig.
+  collect 8047 x12 quest 2202.1         -- Magenta Fungus Cap
+
+step Power Stones and the Shattered Necklace
+  zone Badlands
+  tip The Shadowforge dwarves drop both kinds of stones. Most of them are in the north of the dig, by the entrance near Loch Modan. They and the troggs can also drop the Shattered Necklace, a rare find that opens a long chain. The dungeon mobs drop it too.
+  collect 8009 x8 quest 2418.1 @45.0,12.4 optional -- Dentrium Power Stone
+  collect 8052 x8 quest 2418.2 @45.0,12.4 optional -- An'Alleum Power Stone
+  collect 7666 quest 2283.1 @45.0,12.4 optional -- Shattered Necklace
+  task "I have the stones, and I looked for the necklace"
+
+# ---------------------------------------------------------------- Hand-ins
+
+step Rigglefuzz: Power Stones
+  when complete 2418
+  zone Badlands
+  tip You choose one of four rewards.
+  turnin 2418
+
+step Theldurin the Lost: the tablet
+  when complete 709
+  zone Badlands
+  tip You choose one of three rewards. His next quest is the start of an optional chain.
+  turnin 709
+  accept 728 optional
+
+step Jarkal Mossmeld: the mushrooms
+  when complete 2202
+  zone Badlands
+  tip Alchemists with enough skill can take a last quest here, Badlands Reagent Run II. It teaches a potion.
+  turnin 2202
+  accept 2203 optional
+
+step Alchemists: Vessel of Dragon's Blood
+  when onquest 2203
+  zone Badlands
+  tip Open the lockbox you got for three empty vessels. Use each one on a Scorched Guardian, an elite dragonkin in Lethlor Ravine, in the east. You don't have to kill it.
+  collect 7867 x3 quest 2203.1 @80.3,50.0 -- Vessel of Dragon's Blood
+
+step Alchemists: Jarkal Mossmeld
+  when complete 2203
+  zone Badlands
+  tip You learn a potion recipe.
+  turnin 2203
+
+step Patrick Garrett: the treasure
+  when complete 2342
+  zone Undercity
+  turnin 2342
+
+step Keeper Bel'dugur
+  when onquest 728
+  zone Undercity
+  tip He is in the Apothecarium.
+  turnin 728
+
+step Dran Droffers: the necklace
+  when complete 2283
+  zone Orgrimmar
+  turnin 2283
+
+step Dran Droffers: Necklace Recovery, Take 2
+  when turnedin 2283
+  when !turnedin 2284
+  zone Orgrimmar
+  accept 2284
+
+# ---------------------------------------------------------------- The dungeon
+
+step Uldaman
+  zone Badlands
+  tip A dungeon for a group of five. This is the door at the north-west of the dig, the one players call the main entrance. There is a back door on the east side, in Dustwind Gulch. If you have Necklace Recovery, Take 2, you first go in for a journal and then to Kargath, so tell your group.
+  enter "Uldaman" @35.2,11.0
+
+step Remains of a Paladin
+  when onquest 2284
+  zone Badlands
+  tip In the corridor north of the boss Revelosh. The remains give you a journal.
+  turnin 2284 npc 6912 @35.2,11.0
+  accept 2318 npc 6912 @35.2,11.0
+
+step Jarkal Mossmeld: Translating the Journal
+  when onquest 2318
+  zone Badlands
+  tip In Kargath. He reads the journal while you wait.
+  turnin 2318
+
+step Jarkal Mossmeld: the translation
+  when turnedin 2318
+  when !turnedin 2338
+  zone Badlands
+  accept 2338
+  turnin 2338
+
+step Jarkal Mossmeld: Find the Gems and Power Source
+  when turnedin 2338
+  when !turnedin 2339
+  zone Badlands
+  accept 2339
+
+step Mages: Obsidian Sentinel
+  only Mage
+  when onquest 1956
+  zone Badlands
+  tip He stands just past the back door of Uldaman, on the east side. He splits off shards as he loses health. While a shard lives, both send your spells back, so kill the shards first.
+  collect 8053 quest 1956.1 @35.2,11.0       -- Obsidian Power Source
+
+step The three gems
+  when onquest 2339
+  zone Badlands
+  tip The topaz is in the Conspicuous Urn in the room of the three Lost Dwarves, who are enemies for the Horde. The ruby is in the Shadowforge Cache, a crate in the hall of Galgann Firehammer, and opening it calls several dwarves. The boss Grimlok drops the sapphire.
+  collect 7671 quest 2339.3 @35.2,11.0         -- Shattered Necklace Topaz
+  collect 7669 quest 2339.1 @35.2,11.0         -- Shattered Necklace Ruby
+  collect 7670 quest 2339.2 @35.2,11.0         -- Shattered Necklace Sapphire
+
+step Archaedas
+  zone Badlands
+  tip The last boss. His statues wake up during the fight. For the necklace, loot the power source from him.
+  kill 2748 @35.2,11.0
+  collect 7672 quest 2339.4 @35.2,11.0 optional -- Shattered Necklace Power Source
+
+step The Discs of Norgannon
+  zone Badlands
+  tip In the treasure room behind Archaedas. Take the quest from the discs, then talk to the ghostly Lore Keeper beside them until the quest is complete. Click the discs again for the hand-in and the next quest. Do all of this before anyone leaves the room or the group.
+  accept 2278 object 131474 @35.2,11.0
+  talk 7172 quest 2278.1 @35.2,11.0
+  turnin 2278 object 131474 @35.2,11.0
+  accept 2280 object 131474 @35.2,11.0
+
+# ---------------------------------------------------------------- After the run
+
+step Rigglefuzz: Power Stones after the run
+  when complete 2418
+  zone Badlands
+  turnin 2418
+
+step Jarkal Mossmeld: the gems
+  when complete 2339
+  zone Badlands
+  turnin 2339
+
+step Jarkal Mossmeld: Deliver the Gems
+  when turnedin 2339
+  when !turnedin 2340
+  zone Badlands
+  accept 2340
+
+step Dran Droffers: the gems
+  when onquest 2340
+  zone Orgrimmar
+  turnin 2340
+  accept 2341
+
+step Jarkal Mossmeld: Necklace Recovery, Take 3
+  when onquest 2341
+  zone Badlands
+  tip Back in Kargath one last time. You get Jarkal's Enhancing Necklace.
+  turnin 2341
+
+step Sage Truthseeker
+  when onquest 2280
+  zone Thunder Bluff
+  turnin 2280
+  accept 2440
+
+step Bena Winterhoof
+  when onquest 2440
+  zone Thunder Bluff
+  tip The alchemy trainer. You get the Thawpelt Sack, a bag, and choose a stack of potions.
+  turnin 2440
+
+step Mages: Mana Surges
+  only Mage
+  when onquest 1956,1957
+  zone Dustwallow Marsh
+  tip Taking Mana Surges opens a rift beside the cottage and starts a 10 minute timer. Kill 12 surges, which come about four at a time, and hand in before the time runs out.
+  turnin 1956
+  accept 1957
+  kill 6550 x12 quest 1957.1           -- Mana Surge
+  turnin 1957
+
+step Mages: Celestial Power
+  only Mage
+  when turnedin 1957
+  when !turnedin 1958
+  zone Dustwallow Marsh
+  tip You choose the Celestial Orb or the Celestial Stave.
+  accept 1958
+  turnin 1958
+
+# ---------------------------------------------------------------- Optional follow-ups
+
+step Sage Truthseeker: Portents of Uldum
+  when turnedin 2440
+  when !turnedin 2965
+  zone Thunder Bluff
+  tip Optional, from level 45: a short chain that goes to Tanaris and back for experience. Skip this step if you don't want it.
+  level 45
+  accept 2965
+
+step Nara Wildmane: Seeing What Happens
+  when onquest 2965
+  zone Thunder Bluff
+  turnin 2965
+  accept 2966
+
+step Uldum Pedestal
+  when onquest 2966
+  zone Tanaris
+  tip It is at the closed gate of Uldum, in the south of Tanaris.
+  turnin 2966 object 142343
+
+step The Stone Watcher
+  when turnedin 2966
+  when !turnedin 2954
+  zone Tanaris
+  tip The Stone Watcher appears at the pedestal. Listen to him to the end, then click the pedestal.
+  accept 2954 npc 7918
+  talk 7918 quest 2954.1
+  turnin 2954 object 142343
+
+step Uldum Pedestal: the way back
+  when turnedin 2954
+  when !turnedin 2967
+  zone Tanaris
+  accept 2967 object 142343
+
+step Nara Wildmane: back from Tanaris
+  when onquest 2967
+  zone Thunder Bluff
+  turnin 2967
+  accept 2968
+
+step Sage Truthseeker: A Future Task
+  when onquest 2968
+  zone Thunder Bluff
+  tip The chain ends here.
+  turnin 2968
+
+step Keeper Bel'dugur: The Star, the Hand and the Heart
+  when turnedin 728
+  when !turnedin 736
+  zone Undercity
+  tip Optional: this chain sends you to three elites in three zones and ends with the Skull of Impending Doom. Skip this step if you don't want it. Bring a friend.
+  accept 736
+
+step Star of Xil'yeh
+  when onquest 736
+  zone Alterac Mountains
+  tip Grel'borg the Miser is an ogre in the Ruins of Alterac. He walks between the town hall and the keep.
+  collect 4646 quest 736.1             -- Star of Xil'yeh
+
+step Enchanted Sea Kelp
+  when onquest 736
+  when !turnedin 736
+  zone Dustwallow Marsh
+  tip The Mirefin Oracles on the murloc island north of Theramore drop it. It can take a while. Then clear the murlocs around the altar.
+  collect 4639 @57.1,11.3               -- Enchanted Sea Kelp
+
+step Hand of Dagun
+  when onquest 736
+  zone Dustwallow Marsh
+  tip Right-click the Seaworn Altar with the kelp in your bags. Dagun the Ravenous, an elite of level 43, comes out of the water.
+  collect 4641 quest 736.2 @59.4,9.5   -- Hand of Dagun
+
+step The Legacy Heart
+  when onquest 736
+  zone Stranglethorn Vale
+  tip Mogh the Undying is an elite troll in the Ruins of Zul'Mamwe, with a healer beside him and many trolls around. He is the hardest of the three.
+  collect 4644 quest 736.3             -- The Legacy Heart
+
+step Keeper Bel'dugur: the three relics
+  when complete 736
+  zone Undercity
+  turnin 736
+
+step Keeper Bel'dugur: Forbidden Knowledge
+  when turnedin 736
+  when !turnedin 737
+  zone Undercity
+  accept 737 npc 2934
+
+step Theldurin the Lost: the skull
+  when onquest 737
+  zone Badlands
+  tip He gives you the Skull of Impending Doom, and the chain ends here.
+  turnin 737

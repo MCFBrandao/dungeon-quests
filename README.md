@@ -40,6 +40,8 @@ group of their own.
 | Krol'dok Stronghold | Horde | 40-45 |
 | Scarlet Monastery | Alliance | 30-46 |
 | Scarlet Monastery | Horde | 30-46 |
+| Uldaman | Alliance | 41-51 |
+| Uldaman | Horde | 41-51 |
 | Onyxia's Lair Attunement (raid) | Alliance | 50-60 |
 | Onyxia's Lair Attunement (raid) | Horde | 55-60 |
 
