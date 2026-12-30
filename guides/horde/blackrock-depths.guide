@@ -1,0 +1,490 @@
+guide dungeon-quests/horde/blackrock-depths
+title Blackrock Depths
+category Dungeons
+folder Horde · 50-60
+faction Horde
+levels 52-60
+zone Badlands
+coords live
+keywords Blackrock Depths, BRD, Blackrock Mountain, Shadowforge Key, Dark Iron Legacy, Franclorn Forgewright, Ironfel, Fineous Darkvire, Lord Incendius, Overmaster Pyron, The Heart of the Mountain, Maxwort Uberglint, Ribbly Screwspigot, Yuka Screwspigot, Hurley Blackbreath, Lost Thunderbrew Recipe, The Love Potion, Mistress Nagmara, A Taste of Flame, Cyrus Therepentous, Velarok Windblade, Trinkets, Emperor Dagran Thaurissan, Princess Moira Bronzebeard, General Angerforge, Golem Lord Argelmach, Ever After, Rugged Traveler, Traveler's Symbols, Prison Cell Key, Kargath, Disharmony of Flame, Disharmony of Fire, Thunderheart, Commander Gor'shak, What Is Going On?, The Eastern Kingdom, The Royal Rescue, The Princess Saved?, Thrall, KILL ON SIGHT, Warlord Goretooth, Grark Lorkrub, Precarious Predicament, Operation: Death to Angerforge, The Rise of the Machines, Lotwil Veriatus, The Last Element, Shadowmage Vivian Lagrave, Fragment of the Firelands, Alaana Stormwalker, Skywatcher Plateau
+reward item 11000
+reward item 12066 12082 12083
+reward item 12112 12113 12114 12115
+reward item 11964 12000
+reward item 11865 11963 12049
+reward item 12108 12109 12110 12111
+reward item 12059
+reward item 12038
+reward item 12544 12545
+reward item 11866 11962
+why All Horde quests of Blackrock Depths in three runs, with the Shadowforge Key and the chains from Kargath.
+
+# The level 52-60 dungeon inside Blackrock Mountain. The quests need three runs, because three chains come back to it.
+# To buy: only 4 Gromsblood, for the optional Love Potion.
+# First run: 3802 (after 3801, for the Shadowforge Key), 3907, 3981 and 7201 (after 3906), 4024, 4063 (after 4061 and 4062), 4081,
+#   4123, 4134, 4136, and 4201, which starts inside.
+# Second run: 4003 (after 3982, 4001 and 4002), 4082, 4201, 82062 and 97197, which is new in Forever.
+# Third run: 4132 (after 4122 and 4121).
+# Lead-ins left out, because the next quest doesn't need them: 4133 (Apothecary Zinge), 4324 (Yorba Screwspigot).
+# Sources: https://www.icy-veins.com/wow-forever/blackrock-depths-quests (quests, levels, rewards), and its news on Ever After
+#          https://www.wowhead.com/forever/guide/dungeons/every-dungeon-quest-location, and Wowhead's quest pages
+#          https://www.warcrafttavern.com/forever/guides/blackrock-depths-quests/ (places inside; based on Classic, as it says)
+#          Polestar's forever-db (quest, giver and item ids), data/codex/entrances.json (the entrance)
+# Left out: repeatable hand-ins, The Spectral Chalice (4083, a mining recipe), Attunement to the Core (Molten Core isn't
+#   open yet), and dungeon set quests. The sources list no class quest here.
+# Things inside have no map position, so the arrow leads to the entrance for them.
+
+# ---------------------------------------------------------------- Minimum level
+# 52: the highest level a main quest here asks for.
+
+step Minimum level
+  zone Orgrimmar
+  tip You need level 52 to take the main quests, and the guide goes on by itself once you reach it. The dungeon itself is for levels 52 to 60.
+  level 52
+
+# ---------------------------------------------------------------- Purchases
+
+step Auction House: The Love Potion
+  when !turnedin 4201
+  zone Orgrimmar
+  tip Only for The Love Potion, an optional quest from inside the dungeon. Skip this step if you don't want to do it.
+  auction 8846 x4                      -- Gromsblood
+
+# ---------------------------------------------------------------- Pick-ups
+
+step The path to Skywatcher Plateau
+  when !turnedin 97197
+  when !onquest 97197
+  zone Mulgore
+  tip Take a lift down from Thunder Bluff. The mountain path up to the plateau starts north of the city.
+  goto 40.3,17.6 "The path to Skywatcher Plateau"
+
+step Alaana Stormwalker
+  zone Mulgore
+  tip She is in the Earthen Ring camp on the plateau.
+  accept 97197 npc 259119 @33.3,22.5
+
+step Kargath: Thunderheart
+  zone Badlands
+  getfp "Kargath" optional
+  accept 3906
+
+step Kargath: Shadowmage Vivian Lagrave
+  zone Badlands
+  accept 4134
+
+step Kargath: Hierophant Theodora Mulvadania
+  zone Badlands
+  accept 4061
+
+step Kargath: the WANTED sign
+  zone Badlands
+  accept 4081 object 164867
+
+step Optional: Velarok Windblade
+  when !turnedin 3481
+  when !onquest 3441
+  when !turnedin 3441
+  zone Searing Gorge
+  tip Optional: a long chain with a good reward, which also gives you the item for A Taste of Flame. Without it, you kill an elite drake instead. He sits in a hut in the north-west part of the gorge.
+  accept 3441 optional
+  task "I took it, or I am skipping this chain"
+
+step Velarok Windblade: his story
+  when onquest 3441
+  zone Searing Gorge
+  talk 8479 quest 3441.1               -- Velarok Windblade
+  turnin 3441
+  accept 3442
+
+step The Flawless Flame
+  when onquest 3442
+  zone Searing Gorge
+  tip The elementals in and around the Cauldron drop the hearts, and the war golems there the oil.
+  collect 10509 x4 quest 3442.1        -- Heart of Flame
+  collect 10511 x4 quest 3442.2        -- Golem Oil
+
+step Velarok Windblade: Forging the Shaft
+  when onquest 3442
+  zone Searing Gorge
+  turnin 3442
+  accept 3443
+
+step Forging the Shaft
+  when onquest 3443
+  zone Searing Gorge
+  tip The Dark Iron dwarves of the Cauldron drop the daggers.
+  collect 10551 x8 quest 3443.1        -- Thorium Plated Dagger
+
+step Velarok Windblade: The Flame's Casing
+  when onquest 3443
+  zone Searing Gorge
+  turnin 3443
+  accept 3452
+
+step The Flame's Casing
+  when onquest 3452
+  zone Searing Gorge
+  tip The Twilight cultists in the west drop the symbol. Some of them are elites, so bring a friend.
+  collect 10552 quest 3452.1           -- Symbol of Ragnaros
+
+step Velarok Windblade: The Torch of Retribution
+  when onquest 3452
+  zone Searing Gorge
+  turnin 3452
+  accept 3453
+
+step The Torch of Retribution
+  when onquest 3453
+  zone Searing Gorge
+  tip Hear his story, then take the torch at his feet. Squire Maltrake stands beside him.
+  talk 8479 quest 3453.1               -- Velarok Windblade
+  turnin 3453
+  accept 3454
+  turnin 3454 object 149047
+  accept 3462
+  turnin 3462
+  accept 3463
+
+step Set Them Ablaze!
+  when onquest 3463
+  zone Searing Gorge
+  tip Equip the torch and light the brazier on top of each of the four towers around the Cauldron.
+  use 10515 quest 3463.4 @33.3,54.5
+  interact 149032 quest 3463.4 @33.3,54.5
+  use 10515 quest 3463.1 @35.7,60.7
+  interact 149025 quest 3463.1 @35.7,60.7
+  use 10515 quest 3463.2 @44.0,60.9
+  interact 149030 quest 3463.2 @44.0,60.9
+  use 10515 quest 3463.3 @50.1,54.8
+  interact 149031 quest 3463.3 @50.1,54.8
+
+step Squire Maltrake
+  when onquest 3463
+  zone Searing Gorge
+  tip You choose one of three rewards. Then take the hoard beside him and keep it, because it holds the molt for A Taste of Flame.
+  turnin 3463
+  accept 3481 object 149502
+  turnin 3481 object 149502
+
+step Overmaster Pyron
+  zone Searing Gorge
+  tip An elite fire elemental near the dungeon portal, at the bottom of Blackrock Mountain. Bring your group.
+  kill 9026 quest 3906.1 @25.4,80.1
+
+step Franclorn Forgewright
+  zone Burning Steppes
+  tip He is a ghost on the tomb in the middle of Blackrock Mountain, above the lava, and only dead players see him. Die near him, or run there as a ghost. Talk to him and take the second quest too.
+  accept 3801
+  turnin 3801
+  accept 3802
+
+step Flame Crest: Maxwort Uberglint
+  zone Burning Steppes
+  tip He is in the north of the zone.
+  accept 4123
+
+step Flame Crest: Yuka Screwspigot
+  zone Burning Steppes
+  accept 4136
+
+step Fractured Elemental Shards
+  zone Burning Steppes
+  tip The War Reavers and obsidian elementals in the middle of the zone drop them.
+  collect 11266 x10 quest 4061.1       -- Fractured Elemental Shard
+
+step Cyrus Therepentous: with the hoard
+  when turnedin 3481
+  when !turnedin 4024
+  zone Burning Steppes
+  tip He is in a small cave in the far east. Slip past the elite drakes outside, then open the hoard.
+  accept 4022
+  collect 10575 quest 4022.1 @95.1,31.6 -- Black Dragonflight Molt
+  talk 9459 quest 4022.2               -- Cyrus Therepentous
+  turnin 4022
+
+step Cyrus Therepentous
+  when !turnedin 3481
+  when !turnedin 4022
+  when !turnedin 4023
+  zone Burning Steppes
+  tip He is in a small cave in the far east. Take your group: the Frenzied Black Drake outside is an elite and drops the molt.
+  accept 4023
+  collect 10575 quest 4023.1 npc 9461  -- Black Dragonflight Molt
+  turnin 4023
+
+step Cyrus Therepentous: the dungeon
+  when !turnedin 4024
+  zone Burning Steppes
+  tip He gives you an altered molt. Keep it for the boss Bael'Gar.
+  accept 4024
+
+step Thunderheart: Disharmony of Fire
+  zone Badlands
+  turnin 3906
+  accept 3907
+
+step Kargath: Galamav the Marksman
+  zone Badlands
+  accept 3981
+
+step Shadowmage Vivian Lagrave: The Last Element
+  zone Badlands
+  accept 7201
+
+step Hierophant Theodora Mulvadania: the shards
+  zone Badlands
+  turnin 4061
+  accept 4062
+
+step Lotwil Veriatus
+  zone Badlands
+  tip He is east of Kargath, on the way through the Badlands.
+  turnin 4062
+  accept 4063
+
+# ---------------------------------------------------------------- First run
+
+step Blackrock Depths
+  zone Searing Gorge
+  tip A dungeon for a group of five, at the bottom of Blackrock Mountain. Fire elementals and golems inside drop the Essence of the Elements, and golems also the Intact Elemental Cores.
+  enter "Blackrock Depths" @26.8,72.6
+
+step Commander Gor'shak
+  zone Searing Gorge
+  tip Kill High Interrogator Gerstahn, close to the start, for the Prison Cell Key. He is in a cell of the Detention Block. Everyone hands in the first quest before one of you talks to him, because guards attack in waves. Keep him alive.
+  collect 11140 @26.8,72.6 optional    -- Prison Cell Key
+  turnin 3981 npc 9020 @26.8,72.6
+  accept 3982 npc 9020 @26.8,72.6
+  talk 9020 quest 3982.1 @26.8,72.6
+  turnin 3982 npc 9020 @26.8,72.6
+  accept 4001 npc 9020 @26.8,72.6
+
+step Kharan Mighthammer
+  zone Searing Gorge
+  tip He is in the cell across from Gor'shak. Listen to all of his story.
+  complete 4001 @26.8,72.6
+
+step KILL ON SIGHT: Dark Iron Dwarves
+  zone Searing Gorge
+  tip They are in and around the Detention Block.
+  kill 8891 x15 quest 4081.1 @26.8,72.6       -- Anvilrage Guardsman
+  kill 8890 x10 quest 4081.2            -- Anvilrage Warden
+  kill 8892 x5 quest 4081.3 @26.8,72.6        -- Anvilrage Footman
+
+step Fineous Darkvire
+  zone Searing Gorge
+  tip He walks around in the halls near Lord Incendius and drops Franclorn's hammer.
+  collect 10999 quest 3802.1 @26.8,72.6        -- Ironfel
+
+step The Shadowforge Key
+  zone Searing Gorge
+  tip Put the hammer in the statue of Franclorn, behind Pyromancer Loregrain. You get the key, which opens the gates to the upper city for the whole group.
+  turnin 3802 object 164689 @26.8,72.6 reward 11000
+
+step Lord Incendius
+  zone Searing Gorge
+  tip He stands in the room with the Black Anvil, above the lava.
+  kill 9017 quest 3907.1 @26.8,72.6
+  collect 11126 quest 3907.2 @26.8,72.6        -- Tablet of Kurniya
+
+step Bael'Gar
+  zone Searing Gorge
+  tip The big molten giant at the Dark Iron Highway. Kill him, then use the altered molt on his body.
+  collect 11230 quest 4024.1 @26.8,72.6        -- Encased Fiery Essence
+
+step The Black Vault
+  zone Searing Gorge
+  tip The enemies here drop Relic Coffer Keys. Open the 12 small doors in the vault, and Watchman Doomgrip and his golems come out. Kill them, then take the red gem from the vault behind them.
+  collect 11309 quest 4123.1 @26.8,72.6        -- The Heart of the Mountain
+
+step Golem Lord Argelmach
+  zone Searing Gorge
+  tip He is in the Manufactory, with two golems beside him.
+  collect 11268 quest 4063.1 @26.8,72.6        -- Head of Argelmach
+
+step The Grim Guzzler: Ribbly Screwspigot
+  zone Searing Gorge
+  tip Talk to him to start the fight. His friends help him.
+  collect 11313 quest 4136.1 @26.8,72.6        -- Ribbly's Head
+
+step The Grim Guzzler: Hurley Blackbreath
+  zone Searing Gorge
+  tip Break the three Thunderbrew kegs in the side room of the bar, and he comes in with his friends.
+  collect 11312 quest 4134.1 @26.8,72.6        -- Lost Thunderbrew Recipe
+
+step The Grim Guzzler: Mistress Nagmara
+  when !turnedin 4201
+  when !onquest 4201
+  zone Searing Gorge
+  tip Optional: The Love Potion. It needs trips to Un'Goro Crater and Azshara before your next run.
+  accept 4201 npc 9500 @26.8,72.6 optional
+  task "I took The Love Potion, or I am skipping it"
+
+step Before you leave
+  zone Searing Gorge
+  tip You need 10 of each. You can also finish them on the next runs.
+  collect 11269 x10 quest 4063.2 @26.8,72.6 optional -- Intact Elemental Core
+  collect 11129 x10 quest 7201.1 @26.8,72.6 optional -- Essence of the Elements
+  task "I have them, or I'll finish them on the next run"
+
+# ---------------------------------------------------------------- Between the first two runs
+
+step Maxwort Uberglint: the heart
+  when complete 4123
+  zone Burning Steppes
+  turnin 4123
+
+step Yuka Screwspigot: the head
+  when complete 4136
+  zone Burning Steppes
+  tip You choose one of three rewards.
+  turnin 4136
+
+step Cyrus Therepentous: the essence
+  when complete 4024
+  zone Burning Steppes
+  tip You choose one of three rewards.
+  turnin 4024
+
+step Thunderheart: Lord Incendius
+  when complete 3907
+  zone Badlands
+  tip You choose one of four rewards.
+  turnin 3907
+
+step Shadowmage Vivian Lagrave: the recipe
+  when complete 4134
+  zone Badlands
+  tip You choose one of two weapons.
+  turnin 4134
+
+step Warlord Goretooth
+  zone Badlands
+  turnin 4081
+
+step Kargath: the second sign
+  zone Badlands
+  accept 4082 object 164868
+
+step Thrall
+  zone Orgrimmar
+  tip Talk to him until he has nothing more to say.
+  turnin 4001
+  accept 4002
+  turnin 4002
+  accept 4003
+
+step The Love Potion: Nagmara's Vial
+  when onquest 4201
+  zone Un'Goro Crater
+  tip Fill the vial in the pool on the hill at Golakka Hot Springs.
+  collect 11413 quest 4201.3 @30.2,50.1 -- Nagmara's Filled Vial
+
+step The Love Potion: Giant Silver Veins
+  when onquest 4201
+  zone Azshara
+  tip The elite stone giants in the south drop two or three each. Bring a friend.
+  collect 11405 x10 quest 4201.2       -- Giant Silver Vein
+
+# ---------------------------------------------------------------- Second run
+
+step Blackrock Depths again
+  zone Searing Gorge
+  tip Bring your group again, with the Shadowforge Key.
+  enter "Blackrock Depths" @26.8,72.6
+
+step Optional: Ever After
+  when !turnedin 82062
+  zone Searing Gorge
+  tip A hidden quest that gives a toy and a shirt. Players say the Rugged Traveler leaves about 5 minutes after the first of you enters, so go there first. Take the bridge just east of the Ring of Law, look down on the left, jump onto the ledge and follow the wall to him. The door beside him is a one-way trip to Lord Incendius.
+  accept 82062 npc 222530 optional
+  turnin 82062 npc 222530 optional
+  task "I did Ever After, or I am skipping it"
+
+step KILL ON SIGHT: High Ranking Dark Iron Officials
+  zone Searing Gorge
+  tip They are past the Shadowforge gate, around the Dark Iron Highway and the West Garrison.
+  kill 8894 x10 quest 4082.1 @26.8,72.6        -- Anvilrage Medic
+  kill 8893 x10 quest 4082.2 @26.8,72.6        -- Anvilrage Soldier
+  kill 8895 x10 quest 4082.3 @26.8,72.6        -- Anvilrage Officer
+
+step Mistress Nagmara: The Love Potion
+  when onquest 4201
+  zone Searing Gorge
+  tip In the Grim Guzzler. You also need the 4 Gromsblood from the Auction House.
+  collect 8846 x4 quest 4201.1         -- Gromsblood
+  turnin 4201 npc 9500 @26.8,72.6
+
+step Magmus
+  zone Searing Gorge
+  tip The boss before the emperor's throne room. He drops the fragment.
+  collect 277129 quest 97197.1 @26.8,72.6      -- Fragment of the Firelands
+
+step Emperor Dagran Thaurissan
+  zone Searing Gorge
+  tip The last boss. Princess Moira stands beside him and must stay alive. Fight him away from her, and don't use attacks that hit everything around you. Then talk to her.
+  kill 9019 quest 4003.1 @26.8,72.6
+  turnin 4003 npc 8929 @26.8,72.6
+  accept 4004 npc 8929 @26.8,72.6
+
+# ---------------------------------------------------------------- Between the last two runs
+
+step Warlord Goretooth: the officials
+  zone Badlands
+  turnin 4082
+
+step Kargath: Lexlort
+  zone Badlands
+  accept 4122
+
+step Grark Lorkrub
+  zone Burning Steppes
+  tip He is in the west of the zone. Taking his next quest starts a fight. When he gives up, put the shackles on him and walk him out through Blackrock Mountain. Enemies attack on the way, so bring your group.
+  turnin 4122
+  accept 4121
+  complete 4121 @40.2,34.2
+
+step Lexlort: the prisoner
+  zone Badlands
+  turnin 4121
+
+step Warlord Goretooth: Operation: Death to Angerforge
+  zone Badlands
+  accept 4132
+
+# ---------------------------------------------------------------- Third run
+
+step General Angerforge
+  zone Searing Gorge
+  tip He is in the West Garrison, past the Shadowforge gate.
+  kill 9033 quest 4132.1 @26.8,72.6
+
+# ---------------------------------------------------------------- Last hand-ins
+
+step Warlord Goretooth: the general
+  when complete 4132
+  zone Badlands
+  turnin 4132 reward 12059
+
+step Shadowmage Vivian Lagrave: the essences
+  when complete 7201
+  zone Badlands
+  turnin 7201 reward 12038
+
+step Lotwil Veriatus: the head
+  when complete 4063
+  zone Badlands
+  tip You choose one of four rewards.
+  turnin 4063
+
+step Thrall: the princess
+  when onquest 4004
+  zone Orgrimmar
+  tip You choose one of two rewards.
+  turnin 4004
+
+step Alaana Stormwalker: the fragment
+  when complete 97197
+  zone Mulgore
+  turnin 97197 npc 259119 @33.3,22.5
