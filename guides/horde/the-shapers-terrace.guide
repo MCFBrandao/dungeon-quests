@@ -1,0 +1,119 @@
+guide dungeon-quests/horde/the-shapers-terrace
+title The Shaper's Terrace
+category Dungeons
+folder Horde · 50-60
+faction Horde
+levels 55-60
+zone Un'Goro Crater
+coords live
+keywords The Shaper's Terrace, Shapers Terrace, Un'Goro Crater, Marshal's Refuge, Power Crystals, Archival Panel, Pillar of Assimilation, Nanaya, Cinder, Snowtalon, Vitrix, Bolt, Titanosaur, Venomridge, Mayena Earthseeker, Crystalline Elements, Chemist Fuely, Essence of Seeping Slimes, Master Apothecary Faranell, The Dark Crystal, Drained Crystal Fragment, Achromatic Crystal, Skywatcher Plateau
+reward item 279908 279910 279912
+reward item 279904 279906
+reward item 279932 279902
+why All three Horde quests of this new Forever dungeon, from Undercity and Mulgore to the hand-ins, with where to find each thing inside.
+
+# The new Forever dungeon in Un'Goro Crater, level 58-60. Its quests open at 55. No key and no attunement.
+# Nothing to buy, no chains and no class quests: the sources list none.
+# Quests: 95926 and 97049 from Undercity, and 95928 from Mulgore.
+# Sources: https://www.icy-veins.com/wow-forever/shapers-terrace-quests (quests, places inside, rewards)
+#          https://www.warcrafttavern.com/forever/guides/shapers-terrace-quests/ and /shapers-terrace/ (places, bosses)
+#          https://conquestcapped.com/guides/wow-forever/wow-forever-shapers-terrace-guide/ (bosses, panels, rewards)
+#          Polestar's forever-db (quests, givers) and data/codex/entrances.json (entrance)
+# Things inside have no map position, so the arrow leads to the entrance.
+
+# ---------------------------------------------------------------- Minimum level
+# 55: the level all the quests here ask for.
+
+step Minimum level
+  zone Undercity
+  tip You need level 55 to take the main quests, and the guide goes on by itself once you reach it. The dungeon itself is for levels 58 to 60.
+  level 55
+
+# ---------------------------------------------------------------- Pick-ups
+
+step The Apothecarium
+  zone Undercity
+  tip Both are in the Apothecarium, close to each other.
+  accept 95926                         -- Master Apothecary Faranell
+  accept 97049                         -- Chemist Fuely
+
+step The path to Skywatcher Plateau
+  when !onquest 95928
+  when !turnedin 95928
+  zone Mulgore
+  tip Take a lift down from Thunder Bluff. The mountain path up to the plateau starts north of the city.
+  goto 40.3,17.6 "The path to Skywatcher Plateau"
+
+step Mayena Earthseeker
+  zone Mulgore
+  tip She is in the Earthen Ring camp on the plateau.
+  accept 95928
+
+# ---------------------------------------------------------------- The dungeon
+
+step The Shaper's Terrace
+  zone Un'Goro Crater
+  tip A dungeon for a group of five, on the northern edge of the crater. The nearest flight master is in Marshal's Refuge: go up the stairs from there.
+  getfp "Marshal's Refuge" optional
+  enter "The Shaper's Terrace" @48.2,5.5
+
+step How the dungeon works
+  zone Un'Goro Crater
+  tip Jump from the balcony at the start into the pool below. Mobs drop Power Crystals in four colours. Fifteen of one colour start the boss at the panel of that colour. The crystals for Mayena lie near those four panels.
+  task "Understood"
+
+step Fiery Crystal
+  zone Un'Goro Crater
+  tip On the hill in the south-west, near the red panel and Cinder.
+  collect 271894 quest 95928.1 @48.2,5.5        -- Fiery Crystal
+
+step Moist Crystal
+  zone Un'Goro Crater
+  tip On the island in the north-west, near the blue panel and Snowtalon.
+  collect 271912 quest 95928.4 @48.2,5.5        -- Moist Crystal
+
+step Noxious Crystal
+  zone Un'Goro Crater
+  tip Near the green panel and Vitrix.
+  collect 271902 quest 95928.3 @48.2,5.5        -- Noxious Crystal
+
+step Charged Crystal
+  zone Un'Goro Crater
+  tip On the beach in the north-east, near the yellow panel and Bolt.
+  collect 271898 quest 95928.2 @48.2,5.5        -- Charged Crystal
+
+step Drained Crystal Fragment
+  zone Un'Goro Crater
+  tip On the ground near the Achromatic Crystal, in the tar pit in the south. It has no colour.
+  collect 271771 quest 95926.1 @48.2,5.5        -- Drained Crystal Fragment
+
+step Seeping Slime Essence
+  zone Un'Goro Crater
+  tip The small slimes around the same tar pit drop it. You may need a second run.
+  collect 276235 x8 quest 97049.1 @48.2,5.5 optional -- Seeping Slime Essence
+  task "I have 8, or I will come back for the rest"
+
+step Nanaya
+  zone Un'Goro Crater
+  tip The last boss. When all four panels are done, use the panel at the Pillar of Assimilation in the middle to call her.
+  kill 261809 @48.2,5.5
+
+# ---------------------------------------------------------------- Hand-ins
+
+step Mayena Earthseeker: the crystals
+  when complete 95928
+  zone Mulgore
+  tip On Skywatcher Plateau again. You choose one of two armor pieces.
+  turnin 95928
+
+step Master Apothecary Faranell: the fragment
+  when complete 95926
+  zone Undercity
+  tip You choose one of three weapons and off-hands.
+  turnin 95926
+
+step Chemist Fuely: the slimes
+  when complete 97049
+  zone Undercity
+  tip You choose one of two armor pieces.
+  turnin 97049
