@@ -200,7 +200,7 @@ step Corin's Crossing: Living Rot
   when onquest 6022
   zone Eastern Plaguelands
   tip Keep 7 bag slots free. The undead of the town drop Living Rot, which spoils after 10 minutes. As soon as you have 7, use the Mortar and Pestle.
-  collect 15447 x7 quest 6022.1 @52.3,58.2 optional -- Living Rot
+  collect 15447 x7 @52.3,58.2 optional -- Living Rot
   use 15454 quest 6022.1 @52.3,58.2 optional -- Mortar and Pestle
   collect 15448 quest 6022.1 @52.3,58.2 -- Coagulated Rot
 
@@ -234,7 +234,7 @@ step Nathanos Blightcaller: three hand-ins
 step The Undercroft
   zone Eastern Plaguelands
   tip The crypt in the south-west of the zone. Click the Loose Dirt Mound at the grave outside. Mercutio Filthgorger comes with a few helpers, so clear the ghouls around first.
-  interact 177240 quest 5781 optional  -- Loose Dirt Mound
+  interact 177240 quest 5781.1 optional-- Loose Dirt Mound
   collect 14613 quest 5781.1           -- Taelan's Hammer
 
 step Tirion Fordring: Taelan's Hammer

@@ -214,7 +214,7 @@ step Tirion Fordring: Redemption
 step The Undercroft
   zone Eastern Plaguelands
   tip The crypt in the south-west of the zone. Click the Loose Dirt Mound at the grave outside. Mercutio Filthgorger comes with a few helpers, so clear the ghouls around first.
-  interact 177240 quest 5781 optional  -- Loose Dirt Mound
+  interact 177240 quest 5781.1 optional-- Loose Dirt Mound
   collect 14613 quest 5781.1           -- Taelan's Hammer
 
 # ---------------------------------------------------------------- Optional class chain: Orthas, Paladins only
@@ -242,8 +242,8 @@ step Paladins: Orthas: the hammer
   when onquest 84318
   zone Eastern Plaguelands
   tip Use Orthas' Favorite Gold Tooth to call him.
-  turnin 84318 npc 228619 @53.4,58.5
-  accept 84319 npc 228619 @53.4,58.5
+  turnin 84318 npc 228619
+  accept 84319 npc 228619
 
 step Paladins: Orthas's armor
   only Paladin
@@ -580,7 +580,8 @@ step Paladins: the Mysterious Chest
   only Paladin
   when onquest 84414
   zone Eastern Plaguelands
-  tip Watch the ritual. When Orthas rides off, he leaves a chest.
+  tip Enraged Spirits appear during the ritual, so be ready to fight. When Orthas rides off, he leaves a chest.
+  complete 84414 @23.1,73.5
   turnin 84414 object 462236 @23.1,73.5
   accept 84332 object 462236 @23.1,73.5
   turnin 84332 object 462236 @23.1,73.5
