@@ -301,8 +301,7 @@ step Not on Squealing Terms
   zone Shen'dralas
   tip Pick 5 Vibrant Flowers in the Forlorn Gardens. The plants there drop them too. Then use them to make the bouquet.
   collect 260245 x5 @69.7,71.8         -- Vibrant Flower
-  use 260245
-  collect 260244 quest 93606.1         -- Benevolent Bouquet
+  use 260245 quest 93606.1 @69.7,71.8  -- makes the Benevolent Bouquet
 
 step Quolga the Wise
   when onquest 93606
