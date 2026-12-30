@@ -27,7 +27,7 @@ why All four Alliance quests of Razorfen Kraul, with the journal that opens one 
 #   that lie beside its giver in Ratchet.
 # In the dungeon: 1101, 1221; found inside near the end: Willix the Importer (1144) and Mortality Wanes (1142).
 # Class chains (optional), each for something inside the dungeon:
-#   Warriors, from 20: The Rethban Gauntlet (1698, 1699, 1702) to Fire Hardened Mail (1701), whose vial Roogug drops.
+#   Warriors, from 20: The Rethban Gauntlet (1699, 1702, lead-in 1698) to Fire Hardened Mail (1701), whose vial Roogug drops.
 #   Then the hauberk (1782) and the three smiths: coif (1700, 1705, 1706), gauntlets (1704, 1708, 1709) and leggings
 #   (1703, 1710, 1711). The smiths' own quests are open to every Alliance Warrior.
 #   Shamans, from 30: Call of Air (94789) to Elemental Aid (96264), new in Forever, whose note Charlga drops. Then
@@ -54,8 +54,7 @@ step Warriors: Yorus Barleybrew
   only Warrior
   when !turnedin 1699
   zone Redridge Mountains
-  tip Optional: this chain leads to four pieces of Fire Hardened armor, and needs a vial from Razorfen Kraul. Skip this step if you don't want it. Yorus is in the inn in Lakeshire. His quest has a one-hour timer and starts as soon as you take it.
-  turnin 1698 optional                -- only if your trainer sent you here
+  tip Optional: this chain leads to four pieces of Fire Hardened armor, and needs a vial from Razorfen Kraul. Skip this step if you don't want it. Yorus is in the inn in Lakeshire. His quest has a one-hour timer and starts as soon as you take it. If your trainer sent you to him, hand that in too.
   accept 1699
 
 step Warriors: The Rethban Gauntlet
@@ -97,6 +96,7 @@ step Shamans: Eldrun Stormbreaker
   when !turnedin 94789
   zone Ironforge
   tip Optional: this chain gives your Air Totem, then a weapon at the end, and needs a note from Razorfen Kraul. Skip this step if you don't want it.
+  level 30
   accept 94789
 
 step Shamans: Veyric Thunderhame
@@ -112,6 +112,7 @@ step Shamans: Elemental Aid
   when !turnedin 96264
   zone Arathi Highlands
   tip Take this before the dungeon, so that the note drops for you.
+  level 30
   accept 96264                        -- Veyric Thunderhame
 
 # ---------------------------------------------------------------- The way there
@@ -350,10 +351,16 @@ step Shamans: Back to Veyric
   turnin 96264                        -- Veyric Thunderhame
   accept 79358
 
+step Shamans: Level 40
+  only Shaman
+  when onquest 79358
+  zone Badlands
+  tip The next enemies are level 34 to 41, so the guide waits here until you are level 40.
+  level 40
+
 step Shamans: Twisted Fire Totems
   only Shaman
   when onquest 79358
-  when level>=40
   zone Badlands
   tip The Stonevault troggs in the south of the Badlands drop them.
   collect 274044 x5 quest 79358.3
@@ -361,7 +368,6 @@ step Shamans: Twisted Fire Totems
 step Shamans: Twisted Earth Totems
   only Shaman
   when onquest 79358
-  when level>=40
   zone Swamp of Sorrows
   tip The Lost Ones north and north-east of Stonard drop them. Stay clear of Stonard, a Horde town.
   collect 274045 x5 quest 79358.2
@@ -369,7 +375,6 @@ step Shamans: Twisted Earth Totems
 step Shamans: Twisted Water Totems
   only Shaman
   when onquest 79358
-  when level>=40
   zone Dustwallow Marsh
   tip The Mirefin murlocs in the north of the marsh drop them.
   collect 274046 x5 quest 79358.1
@@ -377,7 +382,6 @@ step Shamans: Twisted Water Totems
 step Shamans: Twisted Air Totems
   only Shaman
   when onquest 79358
-  when level>=40
   zone Desolace
   tip The Maraudine centaurs in the west of Desolace drop them. Pull one at a time.
   collect 274047 x5 quest 79358.4

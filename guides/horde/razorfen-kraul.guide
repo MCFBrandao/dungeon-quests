@@ -6,7 +6,7 @@ faction Horde
 levels 29-38
 zone Orgrimmar
 coords live
-keywords Razorfen Kraul, RFK, The Barrens, A Vengeful Fate, Auld Stonespire, Charlga Razorflank, Razorflank's Heart, Going, Going, Guano!, Master Apothecary Faranell, Kraul Guano, An Unholy Alliance, Small Scroll, Varimathras, Ambassador Malcin, Blueleaf Tubers, Mebok Mizzyrix, Snufflenose Gopher, Willix the Importer, Roogug, Vial of Phlogiston, Brutal Armor, Thun'grim Firegaze, Ruga Ragetotem, Trial at the Field of Giants, Iron Bar, Ula'elek, Orm Stonehoof, Velora Nitely, Call of Air, Elemental Aid, Prate Cloudseer, Rau Cliffrunner, Tattered Note, The Tempest's Weapons, Warrior, Shaman
+keywords Razorfen Kraul, RFK, The Barrens, A Vengeful Fate, Auld Stonespire, Charlga Razorflank, Razorflank's Heart, Guano, Master Apothecary Faranell, Kraul Guano, An Unholy Alliance, Small Scroll, Varimathras, Ambassador Malcin, Blueleaf Tubers, Mebok Mizzyrix, Snufflenose Gopher, Willix the Importer, Roogug, Vial of Phlogiston, Brutal Armor, Thun'grim Firegaze, Ruga Ragetotem, Trial at the Field of Giants, Iron Bar, Ula'elek, Orm Stonehoof, Velora Nitely, Call of Air, Elemental Aid, Prate Cloudseer, Rau Cliffrunner, Tattered Note, The Tempest's Weapons, Warrior, Shaman
 reward item 4197 6725 6742 274084
 reward item 17039 17042 17043
 reward item 6748 6749 6750 274078
@@ -27,7 +27,7 @@ why All five Horde quests of Razorfen Kraul, with the hunt for Ambassador Malcin
 # After the run: Varimathras's second An Unholy Alliance (6521), whose target stands outside Razorfen Downs. Going, Going,
 #   Guano! opens Hearts of Zeal (1113), which belongs to the Scarlet Monastery, so it is left for that guide.
 # Class chains (optional), each for something inside the dungeon:
-#   Warriors, from 20: Trial at the Field of Giants (1823, 1824, 1825) to Brutal Armor (1838), whose vial Roogug drops.
+#   Warriors, from 20: Trial at the Field of Giants (1824, 1825, lead-in 1823) to Brutal Armor (1838), whose vial Roogug drops.
 #   Then the hauberk (1848), gauntlets (1839, 1842, 1843), helm (1840, 1844, 1845) and legguards (1841, 1846, 1847).
 #   Shamans, from 30: Call of Air (1531, 1532 or 96136) to Elemental Aid (79360), whose note Charlga drops. Then
 #   79364, Storm, Earth, and Fire (79361), Heed My Call (79366) and The Tempest's Weapons (79442).
@@ -83,13 +83,11 @@ step Shamans: Alaana Stormwalker
   when !turnedin 1531
   when !turnedin 1532
   zone Mulgore
-  tip Optional: this chain gives your Air Totem, then a weapon at the end. She stands where the airship from Zephras Isle lands. If she has no quest for you, skip this step and see Xanis in Thunder Bluff.
+  tip Optional: this chain gives your Air Totem, then a weapon at the end. She stands where the airship from Zephras Isle lands. If she has no quest for you, skip this step and take Call of Air from Xanis Flameweaver on Spirit Rise in Thunder Bluff: it gives the same totem.
   accept 96136 npc 259119
 
 step Shamans: Xanis Flameweaver
-  only Tauren,Skyborne,Shaman
-  when !onquest 96136
-  when !turnedin 96136
+  only Tauren,Shaman
   when !onquest 1531
   when !turnedin 1531
   when !turnedin 1532
@@ -101,8 +99,7 @@ step Warriors: Ruga Ragetotem
   only Warrior
   when !turnedin 1824
   zone The Barrens
-  tip Optional: this chain leads to four pieces of Brutal armor, and needs a vial from Razorfen Kraul. Skip this step if you don't want it. Ruga is in a hut in Camp Taurajo. His quest has a 30-minute timer and starts as soon as you take it.
-  turnin 1823 optional                -- only if your trainer sent you here
+  tip Optional: this chain leads to four pieces of Brutal armor, and needs a vial from Razorfen Kraul. Skip this step if you don't want it. Ruga is in a hut in Camp Taurajo. His quest has a 30-minute timer and starts as soon as you take it. If your trainer sent you to him, hand that in too.
   accept 1824
 
 step Warriors: Trial at the Field of Giants
@@ -112,6 +109,7 @@ step Warriors: Trial at the Field of Giants
   tip Every silithid in the Field of Giants, south of Camp Taurajo, drops an antenna. Each one disappears 15 minutes after you loot it, so be quick.
   collect 7119 x5 quest 1824.1        -- Twitching Antenna
   turnin 1824 reward 7120             -- Ruga Ragetotem
+  accept 1825
 
 step Warriors: Thun'grim Firegaze
   only Warrior
@@ -119,7 +117,7 @@ step Warriors: Thun'grim Firegaze
   when !turnedin 1838
   zone The Barrens
   tip His hut is on top of Thorn Hill, east of the Crossroads. Climb the ridge from the north or east. Take his quest before the dungeon, because the vial doesn't count without it.
-  turnin 1825 optional                -- only if you took it from Ruga
+  turnin 1825
   accept 1838
 
 step Ratchet
@@ -159,8 +157,7 @@ step Shamans: Your Air Totem (Alaana's quest)
 
 step Shamans: Elemental Aid
   only Shaman
-  when turnedin 1531,1532,96136
-  when !turnedin 79360
+  when available 79360
   zone Thousand Needles
   tip Take this before the dungeon, so that the note drops for you.
   accept 79360 npc 5905               -- Prate Cloudseer
@@ -387,10 +384,16 @@ step Shamans: Eyes on the Sky
   turnin 79364 npc 5905               -- Prate Cloudseer
   accept 79361 npc 5905
 
+step Shamans: Level 40
+  only Shaman
+  when onquest 79361
+  zone Badlands
+  tip The next enemies are level 34 to 41, so the guide waits here until you are level 40.
+  level 40
+
 step Shamans: Twisted Fire Totems
   only Shaman
   when onquest 79361
-  when level>=40
   zone Badlands
   tip The Stonevault troggs in the south of the Badlands drop them.
   collect 274044 x5 quest 79361.3
@@ -398,7 +401,6 @@ step Shamans: Twisted Fire Totems
 step Shamans: Twisted Earth Totems
   only Shaman
   when onquest 79361
-  when level>=40
   zone Swamp of Sorrows
   tip The Lost Ones north and north-east of Stonard drop them.
   collect 274045 x5 quest 79361.2
@@ -406,7 +408,6 @@ step Shamans: Twisted Earth Totems
 step Shamans: Twisted Water Totems
   only Shaman
   when onquest 79361
-  when level>=40
   zone Dustwallow Marsh
   tip The Mirefin murlocs in the north of the marsh drop them.
   collect 274046 x5 quest 79361.1
@@ -414,7 +415,6 @@ step Shamans: Twisted Water Totems
 step Shamans: Twisted Air Totems
   only Shaman
   when onquest 79361
-  when level>=40
   zone Desolace
   tip The Maraudine centaurs in the west of Desolace drop them. Pull one at a time.
   collect 274047 x5 quest 79361.4
