@@ -1,0 +1,238 @@
+guide dungeon-quests/alliance/onyxias-lair-attunement
+title Onyxia's Lair Attunement
+category Dungeons
+folder Alliance · Raids
+faction Alliance
+levels 50-60
+zone Burning Steppes
+coords live
+keywords Onyxia's Lair, Onyxia, attunement, Drakefire Amulet, raid, Dragonkin Menace, Helendis Riverhorn, The True Masters, Magistrate Solomon, Highlord Bolvar Fordragon, Lady Katrana Prestor, Marshal Maxwell, Ragged John, Marshal Windsor, Abandoned Hope, A Crumpled Up Note, A Shred of Hope, Jail Break!, Stormwind Rendezvous, Squire Rowe, The Great Masquerade, The Dragon's Eye, Haleh, Mazthoril, General Drakkisath, Blood of the Black Dragon Champion, Blackrock Depths, Upper Blackrock Spire, Head of Onyxia, Victory for the Alliance
+reward item 16309
+reward item 12018 12021 12041
+reward item 12061 12062
+reward item 12065
+reward item 18403 18404 18406
+why The full Alliance chain for the Drakefire Amulet, which lets you into Onyxia's Lair, with the hand-ins for her head.
+
+# The Alliance attunement of the level 60 raid in Dustwallow Marsh. Everyone needs their own amulet.
+# Nothing to buy.
+# Chain: 4182, 4183 to 4186, 4223, 4224, 4241, 4242 (from level 48), 4264, 4282, 4322, 6402, 6403, 6501, 6502 (from 50).
+#   It needs Blackrock Depths twice (4241, then 4264 to 4322) and Upper Blackrock Spire once (6502).
+# The Great Masquerade has a second number in Forever, 99435 from Squire Rowe. Either one opens The Dragon's Eye (6501).
+# After the raid: 7495, 7496 and 7497, from the Head of Onyxia.
+# Sources: https://www.wowhead.com/forever/guide/raids/onyxias-lair-attunement-guide
+#          https://www.warcrafttavern.com/forever/guides/onyxias-lair-attunement-alliance/
+#          https://www.method.gg/wow-forever/onyxias-lair-attunement-in-wow-forever-how-to-get-the-drakefire-amulet
+#          https://www.icy-veins.com/wow-forever/upper-blackrock-spire-guide (the dungeon and its bosses)
+#          Polestar's forever-db (quest, giver and item ids), data/codex/entrances.json (the entrances)
+# No key for Upper Blackrock Spire: original Classic needed the Seal of Ascension (4742, 4743). Marcelo sees no such key
+#   in Forever, and Polestar's data says Forever removed it. Wowhead, Icy Veins and Method still list it.
+# Left out: Quel'Serrar (Warrior, Paladin) and A Proper String (Hunter), which need Onyxia but not this attunement.
+# Things inside have no map position, so the arrow leads to the entrance for them.
+
+# ---------------------------------------------------------------- Minimum level
+# 50: the highest level a quest of the attunement asks for (A Crumpled Up Note and later).
+
+step Minimum level
+  zone Burning Steppes
+  tip You need level 50 to take every quest of the attunement, and the guide goes on by itself once you reach it. The mobs and dungeons on the way are for levels 51 to 60, and the raid is for level 60.
+  level 50
+
+# ---------------------------------------------------------------- The True Masters
+
+step Helendis Riverhorn
+  zone Burning Steppes
+  tip He is at Morgan's Vigil, in the south-east. Never been there? Ride up the pass from Lakeshire.
+  getfp "Morgan's Vigil" optional
+  accept 4182
+
+step Dragonkin Menace
+  zone Burning Steppes
+  tip The dragons are at Terror Wing Path, in the north-east corner. They are elites of level 51 to 54, so bring a group. All four kinds count for everyone in the group.
+  kill 7047 x15 quest 4182.1           -- Black Broodling
+  kill 7040 x10 quest 4182.2           -- Black Dragonspawn
+  kill 7044 x1 quest 4182.3            -- Black Drake
+  kill 7041 x4 quest 4182.4            -- Black Wyrmkin
+
+step Helendis Riverhorn: the letter
+  zone Burning Steppes
+  turnin 4182
+  accept 4183
+
+step Magistrate Solomon
+  zone Redridge Mountains
+  tip He is in the town hall of Lakeshire.
+  turnin 4183
+  accept 4184
+
+step Highlord Bolvar Fordragon
+  zone Stormwind City
+  tip He is in Stormwind Keep. Lady Katrana Prestor stands beside him: talk to her, then go back to him.
+  turnin 4184
+  accept 4185
+  talk 1749 quest 4185.1               -- Lady Katrana Prestor
+  turnin 4185
+  accept 4186
+
+step Magistrate Solomon: the decree
+  zone Redridge Mountains
+  turnin 4186
+  accept 4223
+
+step Marshal Maxwell
+  zone Burning Steppes
+  tip He is at Morgan's Vigil.
+  turnin 4223
+  accept 4224
+
+step Ragged John
+  zone Burning Steppes
+  tip He is in a small cave near Flame Crest, in the north. Talk to him until he has told you the whole story. Keep away from the Horde guards of Flame Crest.
+  talk 9563 quest 4224.1
+
+step Marshal Maxwell: the missing marshal
+  zone Burning Steppes
+  turnin 4224
+  accept 4241
+
+# ---------------------------------------------------------------- Blackrock Depths, first run
+
+step Blackrock Depths
+  zone Searing Gorge
+  tip A dungeon for a group of five, inside Blackrock Mountain. It is the low portal.
+  enter "Blackrock Depths" @26.8,72.6
+
+step Marshal Windsor
+  zone Searing Gorge
+  tip Kill High Interrogator Gerstahn, close to the start, for the Prison Cell Key. Windsor is in the cell in the south-east corner of the Detention Block.
+  collect 11140 @26.8,72.6 optional    -- Prison Cell Key
+  turnin 4241 npc 9023 @26.8,72.6
+  accept 4242 npc 9023 @26.8,72.6
+
+step Marshal Maxwell: Abandoned Hope
+  zone Burning Steppes
+  tip You have to hand this in before the note for the next quest can drop.
+  turnin 4242
+
+# ---------------------------------------------------------------- Blackrock Depths, second run
+
+step A Crumpled Up Note
+  zone Searing Gorge
+  tip Mobs in Blackrock Depths drop it, about one in four. The Quarry Slaves outside the dungeon can drop it too. Right-click the note to start its quest.
+  accept 4264 item 11446 @26.8,72.6
+
+step Marshal Windsor: the note
+  zone Searing Gorge
+  tip He is still in his cell in the Detention Block.
+  turnin 4264 npc 9023 @26.8,72.6
+  accept 4282 npc 9023 @26.8,72.6
+
+step A Shred of Hope
+  zone Searing Gorge
+  tip General Angerforge has one half of the lost information, Golem Lord Argelmach the other. Clear as much as you can on the way back, because Windsor walks through here next.
+  complete 4282 @26.8,72.6
+
+step Marshal Windsor: Jail Break!
+  zone Searing Gorge
+  tip Taking the next quest starts the escort at once. Wait until everyone in the group who needs it has handed in A Shred of Hope, and take it together.
+  turnin 4282 npc 9023 @26.8,72.6
+  accept 4322 npc 9023 @26.8,72.6
+
+step Jail Break!
+  zone Searing Gorge
+  tip Keep Windsor alive while he gets his gear, frees his friends and walks out. If he dies, you have to start the escort again.
+  complete 4322 @26.8,72.6
+
+step Marshal Maxwell: Windsor is free
+  zone Burning Steppes
+  turnin 4322
+  accept 6402
+
+# ---------------------------------------------------------------- Stormwind
+
+step Stormwind Rendezvous
+  zone Stormwind City
+  tip Talk to Squire Rowe at the city gate, in the Valley of Heroes (74.2,90.3), and he calls Windsor to the same place. If another group is doing the event, wait until it is over.
+  turnin 6402 npc 12580 @73.6,91.1
+
+step The Great Masquerade
+  when !onquest 99435
+  when !turnedin 99435
+  zone Stormwind City
+  tip Windsor offers it. If he is gone, Squire Rowe can offer it instead. Everyone in the group should take it before he starts to walk.
+  accept 6403 npc 12580 @73.6,91.1
+
+step Follow Windsor
+  when onquest 6403
+  zone Stormwind City
+  tip Walk with him to Stormwind Keep and watch what happens there. The guards do most of the fighting.
+  complete 6403 @80.2,38.3
+  turnin 6403
+
+step Follow Windsor
+  when onquest 99435
+  zone Stormwind City
+  tip Walk with him to Stormwind Keep and watch what happens there. The guards do most of the fighting.
+  turnin 99435 npc 1748 @80.2,38.3
+
+step Highlord Bolvar Fordragon: The Dragon's Eye
+  zone Stormwind City
+  accept 6501
+
+# ---------------------------------------------------------------- Winterspring
+
+step Haleh
+  zone Winterspring
+  tip Never been there? Go through Timbermaw Hold in the north of Felwood. Enter the cave of Mazthoril and go down to the blue rune on the floor. Stand on it and it takes you up to Haleh. The dragonkin in the cave are elites of level 56 and 57, so bring a group.
+  getfp "Everlook" optional
+  goto 57.2,50.5 "The cave of Mazthoril"
+  goto 52.8,55.8 "The blue rune"
+  turnin 6501
+  accept 6502
+
+# ---------------------------------------------------------------- Upper Blackrock Spire
+
+step Upper Blackrock Spire
+  zone Burning Steppes
+  tip Take the high portal inside Blackrock Mountain and go up. You need a raid group. In original Classic the door needed a key, the Seal of Ascension. We found no such key in Forever, so you don't need to look for it.
+  enter "Blackrock Spire" @32.9,25.3
+
+step General Drakkisath
+  zone Burning Steppes
+  tip He is the last boss. Everyone on the quest should loot his blood.
+  complete 6502 @32.9,25.3             -- Blood of the Black Dragon Champion
+
+step Haleh: Drakefire Amulet
+  zone Winterspring
+  tip Back through the cave of Mazthoril to the blue rune. She gives you the amulet, and you are attuned.
+  goto 57.2,50.5 "The cave of Mazthoril"
+  goto 52.8,55.8 "The blue rune"
+  turnin 6502
+
+# ---------------------------------------------------------------- The raid
+
+step Onyxia's Lair
+  zone Dustwallow Marsh
+  tip You are attuned. Keep the Drakefire Amulet in your bags, not in the bank. The lair is a level 60 raid for up to 40 players, in a cave in the south of the marsh.
+  level 60
+  enter "Onyxia's Lair" @52.6,76.8
+
+step Head of Onyxia
+  zone Dustwallow Marsh
+  tip Optional. Onyxia drops her head for the raid to share out. If you win it, right-click it to start its quest.
+  accept 7495 item 18423 @52.6,76.8 optional
+  task "I have the quest, or I didn't get the head"
+
+step Highlord Bolvar Fordragon: Victory for the Alliance
+  when onquest 7495
+  zone Stormwind City
+  turnin 7495
+  accept 7496
+
+step Major Mattingly
+  when onquest 7496
+  zone Stormwind City
+  tip You choose a ring, a necklace or a trinket.
+  turnin 7496
+  accept 7497 optional
+  turnin 7497 optional
