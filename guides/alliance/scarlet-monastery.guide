@@ -261,7 +261,7 @@ step Paladins: Harold's Old Dinghy
   when onquest 96449
   zone Wetlands
   tip Click the dinghy by the docks. It takes you to Newman's Landing.
-  goto 9.6,62.3 "Harold's Old Dinghy"
+  complete 96449 @9.6,62.3          -- Ride the Old Dinghy
 
 step Paladins: Newman's Landing
   only Paladin
