@@ -1,0 +1,386 @@
+guide dungeon-quests/horde/maraudon
+title Maraudon
+category Dungeons
+folder Horde · 50-60
+faction Horde
+levels 45-55
+zone Orgrimmar
+coords live
+keywords Maraudon, Mara, Desolace, Princess Theradras, Twisted Evils, Willow, Theradric Crystal Carving, Legends of Maraudon, The Scepter of Celebras, Cavindra, Celebras, The Pariah's Instructions, Centaur Pariah, The Nameless Prophet, Mark of the Chosen, Vyletongue Corruption, Noxxion, Lord Vyletongue, Corruption of Earth and Seed, Shadowshard Fragments, Seed of Life, Zaetar, Rot and Regret, Shen'dralas, Vark Battlescar, Selendra, Uthel'nay, An'she's Radiance, Olana Brighthoof, Skywatcher Plateau
+reward item 17705 17743 17753
+reward item 17775 17776 17777 17779
+reward item 17768 17770 17778
+reward item 17191
+reward item 17774
+reward item 272184 272185
+reward item 272186 272187
+why All Horde quests of Maraudon, with the scepter and the new Rot and Regret chain.
+
+# The level 46-55 dungeon in Desolace, with its orange and purple sides.
+# In the dungeon: 7028, 7044 and 7046 (the scepter that opens the shortcut), 7066, 7067, 7029, 7064, 7068, and An'she's Radiance (96776), new in Forever.
+# Optional, new in Forever: Rot and Regret (93404), with the Shen'dralas chain from 92914 to 93609.
+# Nothing is bought: everything the quests ask for is killed, looted or found, so there is no purchase step.
+# Sources: https://www.icy-veins.com/wow-forever/maraudon-quests (quests, levels, rewards)
+#          https://www.wowhead.com/forever/guide/dungeons/every-dungeon-quest-location, and Wowhead's quest pages
+#          https://www.warcrafttavern.com/forever/guides/ (places inside)
+#          Polestar's forever-db (quest, giver and item ids), data/codex/entrances.json (the entrance)
+# The sources list no class quest here.
+# Things inside have no map position, so the arrow leads to the entrance for them.
+
+# ---------------------------------------------------------------- Minimum level
+# 45: the highest level a main quest here asks for.
+
+step Minimum level
+  zone Orgrimmar
+  tip You need level 45 to take the main quests, and the guide goes on by itself once you reach it. The dungeon itself is for levels 46 to 55.
+  level 45
+
+# ---------------------------------------------------------------- Pick-ups
+
+step Uthel'nay
+  zone Orgrimmar
+  tip He is with the mage trainers in the Valley of Spirits.
+  accept 7068 npc 7311
+
+step The path to Skywatcher Plateau
+  when !turnedin 96776
+  when !onquest 96776
+  zone Mulgore
+  tip Take a lift down from Thunder Bluff. The mountain path up to the plateau starts north of the city.
+  goto 40.3,17.6 "The path to Skywatcher Plateau"
+
+step Olana Brighthoof
+  zone Mulgore
+  tip She is in the Earthen Ring camp on the plateau.
+  accept 96776 npc 268557 @32.6,24.2
+
+step Shadowprey Village: Vark Battlescar
+  zone Desolace
+  getfp "Shadowprey Village" optional
+  tip He gives you a vial for later.
+  accept 7029
+
+step Selendra
+  zone Desolace
+  tip She stands south-east of Shadowprey Village.
+  accept 7064
+
+step Willow
+  zone Desolace
+  tip She is at a camp in the east of Desolace, near Kormek's Hut.
+  accept 7028
+
+step Centaur Pariah
+  zone Desolace
+  tip He walks around in the far south of Desolace, so look nearby if he isn't at the arrow.
+  accept 7067
+
+# ---------------------------------------------------------------- Optional: Rot and Regret, from Shen'dralas
+
+step Shen'dralas: the long chain
+  when !turnedin 93609
+  when !onquest 92914
+  when !turnedin 92914
+  zone Shen'dralas
+  tip Optional, new in Forever: a long chain with its middle part in Maraudon. It ends with an amulet, after a trip to the outside of Razorfen Downs. To skip it, tick the task. Shen'dralas is south of Desolace, through the Valley of Bones. Fly to Shadowprey Village and ride east past Gelkis Village. Click the crystal of the western pylon from the road on its west side, because elites walk around on the east side.
+  accept 92914 object 577959 optional
+  task "I took Strange Pylons, or I am skipping this chain"
+
+step Strange Pylons: the eastern pylon
+  when onquest 92914
+  zone Shen'dralas
+  tip Go east along the valley road to the end of Bristleback Retreat. Keep away from Kog'thug the Brave, an elite, on the south side of the camp.
+  goto 73.2,23.2 "The eastern pylon"
+
+step Strange Pylons: the temple
+  when onquest 92914
+  zone Shen'dralas
+  tip The third pylon is inside the temple of Shen'dralas, in the middle of the zone. The guards there leave you alone.
+  complete 92914 @47.6,76.7
+
+step Mordent Evenshade
+  when onquest 92914
+  zone Shen'dralas
+  tip He is at his camp on Evenshade's Overlook, north-west of the temple.
+  turnin 92914
+  accept 96010
+
+step Fragments of the Pylons
+  when onquest 96010
+  zone Desolace
+  tip The fragment is at the west edge of Magram Village, the shard at the south end of Gelkis Village. Don't kill the centaurs: they leave you alone until you attack one, and then the whole clan is hostile.
+  collect 255656 quest 96010.1 @68.1,79.2
+  collect 255657 quest 96010.2 @36.1,85.6
+
+step Mordent Evenshade: the fragments
+  when onquest 96010
+  zone Shen'dralas
+  turnin 96010
+  accept 96018
+
+step The Mana Sieve
+  when onquest 96018
+  when !complete 96018
+  zone Shen'dralas
+  tip It is in the temple, beside Historian Biraxas. Then walk through the blue sparks along the road north. You need 4 crystals for each of the two pylons.
+  collect 255662 @45.9,78.2
+  collect 255667 x4 npc 264149 @46.3,42.9
+
+step The western pylon
+  when onquest 96018
+  zone Shen'dralas
+  tip Use the Pile of Pylon Parts on the west side of the pylon. Pull the Protectors to the road one at a time.
+  use 271882 quest 96018.2 @44.0,35.6
+
+step Crystals for the eastern pylon
+  when onquest 96018
+  when !complete 96018
+  zone Shen'dralas
+  tip Collect 4 more crystals from the blue sparks along the road east.
+  collect 255667 x4 npc 264149 @51.3,34.9
+
+step The eastern pylon
+  when onquest 96018
+  zone Shen'dralas
+  tip Come from the west and use the Pile of Pylon Parts again.
+  use 271882 quest 96018.3 @73.4,23.9
+
+step Mordent Evenshade: his story
+  when onquest 96018,93016
+  zone Shen'dralas
+  tip Talk to him again and hear the whole story before you hand in the second quest.
+  turnin 96018
+  accept 93016
+  talk 253471 quest 93016.1
+  turnin 93016
+  accept 93394
+
+step Magister Kirandis and Mithera
+  when onquest 93394
+  zone Shen'dralas
+  tip He is inside the temple. Mithera is on its east side.
+  turnin 93394
+  accept 93341
+
+step Forlorn Gardens
+  when onquest 93341
+  zone Shen'dralas
+  tip The gardens are east of the temple. Look at the pedestal at their south end. The plants attack on sight.
+  complete 93341 @70.3,79.7
+
+step Mithera: Word of the Woods
+  when onquest 93341
+  zone Shen'dralas
+  turnin 93341
+  accept 93594
+
+step Woodwyrd
+  when onquest 93594
+  zone Shen'dralas
+  tip A treant in the middle of the gardens.
+  turnin 93594
+  accept 93404
+
+# ---------------------------------------------------------------- Outside the dungeon portals
+
+step Maraudon
+  zone Desolace
+  tip A dungeon for a group of five. The cave is in the Valley of Spears. Everything up to the two portals is still outside the dungeon, but the enemies there are elites, so go in as a group.
+  goto 29.1,62.5 "Maraudon"
+
+step The Nameless Prophet
+  when onquest 7067
+  zone Desolace
+  tip He is in the first cave and drops the Amulet of Spirits. Use it on the spirit of each centaur Khan, then kill the ghost that comes out. That gives you a gem each time.
+  collect 17757 @28.2,64.2    -- Amulet of Spirits
+
+step The first Khan
+  when onquest 7067
+  zone Desolace
+  tip Kolk is out here, near the prophet.
+  collect 17761 @29.8,60.3 optional -- Gem of the First Khan
+  task "I have the gem from Kolk"
+
+step Cavindra
+  zone Desolace
+  tip She is in the caves before the portals.
+  accept 7044
+
+step Khans on the way
+  when onquest 7067
+  zone Desolace
+  tip Gelk is on the purple side, and Magra on the orange side by the stairs. Both are before the portals.
+  collect 17762 @29.0,57.1 optional -- Gem of the Second Kahn
+  collect 17763 @35.2,60.2 optional -- Gem of the Third Kahn
+  task "I have the gems from Gelk and Magra"
+
+step Shadowshard Fragments
+  zone Desolace
+  tip Rumblers and Smashers on the purple side drop them, before the portal.
+  collect 17756 x10 quest 7068.1 @28.9,58.3 -- Shadowshard Fragment
+
+step The Cerulean Vial
+  zone Desolace
+  tip Fill the vial at the pool with orange crystals, just outside the orange portal.
+  collect 17696 quest 7029.2 @29.1,62.5    -- Filled Cerulean Vial
+
+# ---------------------------------------------------------------- The dungeon
+
+step Orange side
+  zone Desolace
+  enter "Maraudon" @29.1,62.5
+  tip Use the filled vial on the Vylestem Vines and kill the Scions that come out. Noxxion, a boss here, drops the rod.
+  kill 13696 x8 quest 7029.1 @29.1,62.5           -- Noxxious Scion
+  collect 17702 quest 7044.2 @29.1,62.5          -- Celebrian Rod
+
+step Veng
+  when onquest 7067
+  zone Desolace
+  tip He is inside the orange side, near the boss Razorlash.
+  collect 17764 @29.1,62.5 optional -- Gem of the Fourth Kahn
+  task "I have the gem from Veng"
+
+step Purple side
+  zone Desolace
+  tip Lord Vyletongue drops the diamond.
+  collect 17703 quest 7044.1 @29.1,62.5          -- Celebrian Diamond
+
+step Maraudos
+  when onquest 7067
+  zone Desolace
+  tip He is inside the purple side.
+  collect 17765 @29.1,62.5 optional -- Gem of the Fifth Kahn
+  task "I have the gem from Maraudos"
+
+step The Amulet of Union
+  when onquest 7067
+  zone Desolace
+  tip With all five gems in your bags, use one of them to join them. You can do it anywhere, so ignore the arrow.
+  collect 17758 quest 7067.1 @35.2,60.2 -- Amulet of Union
+
+step Celebras the Redeemed
+  zone Desolace
+  tip Kill Celebras the Cursed where the two sides meet. His spirit then takes the rod and the diamond.
+  turnin 7044 npc 13716 @29.1,62.5
+  accept 7046 npc 13716 @29.1,62.5
+
+step The Scepter of Celebras
+  zone Desolace
+  tip Follow his spirit, read the book when he asks, and let him finish the ritual. The scepter opens a shortcut to the last part on later runs.
+  interact 178965 quest 7046 @29.1,62.5           -- Incantation of Celebras
+  turnin 7046 npc 13716 @29.1,62.5 reward 17191
+
+step Landslide
+  zone Desolace
+  tip Kill this boss, then click the Shard of Pure Light behind him.
+  collect 277140 quest 96776.1 @29.1,62.5       -- An'she's Radiance
+
+step Princess Theradras
+  zone Desolace
+  tip The last boss. When she is dead, the spirit of Zaetar appears.
+  kill 12201 quest 7064.1 @29.1,62.5
+  accept 7066 npc 12238 @29.1,62.5 optional
+  task "I took Seed of Life, or I am skipping it"
+
+step Rot and Regret
+  when onquest 93404
+  zone Desolace
+  tip In the pool below the last boss. Under the stone bridge in the east of the pool, water shoots up: click it for the vial.
+  collect 258296 @29.1,62.5            -- Vial of Earth Song Water
+
+step Theradric Crystal Carvings
+  zone Desolace
+  tip Most enemies inside drop them, and the group shares them, so you may need a second run.
+  collect 17684 x25 quest 7028.1 @29.1,62.5 optional -- Theradric Crystal Carving
+  task "I have 25, or I'll finish them on another run"
+
+# ---------------------------------------------------------------- Hand-ins
+
+step Centaur Pariah: the amulet
+  when complete 7067
+  zone Desolace
+  turnin 7067 reward 17774
+
+step Willow: the carvings
+  when complete 7028
+  zone Desolace
+  tip You choose one of four rewards.
+  turnin 7028
+
+step Vark Battlescar: the vines
+  when complete 7029
+  zone Desolace
+  tip You choose one of three rewards.
+  turnin 7029
+
+step Selendra: the princess
+  when complete 7064
+  zone Desolace
+  tip You choose one of three rewards.
+  turnin 7064
+
+step Olana Brighthoof: the light
+  when complete 96776
+  zone Mulgore
+  turnin 96776 npc 268557 @32.6,24.2
+
+step Uthel'nay: the fragments
+  when complete 7068
+  zone Orgrimmar
+  turnin 7068 npc 7311
+
+step Keeper Remulos: Seed of Life
+  when onquest 7066
+  zone Moonglade
+  tip Optional: only experience. Druids can teleport there. Other classes need a friendly standing with Timbermaw Hold or a careful run through their tunnel in Felwood.
+  turnin 7066 optional
+  task "I handed it in, or I am skipping it"
+
+# ---------------------------------------------------------------- Rot and Regret: the end of the chain
+
+step Rot and Regret: the burning treant
+  when onquest 93404
+  zone Shen'dralas
+  tip Use the vial on the big burning tree beside Woodwyrd, not on Woodwyrd himself. Then hand in the quest and choose a reward.
+  use 258296 @69.7,71.8
+  turnin 93404
+  accept 93601
+
+step Kog'thug the Brave
+  when onquest 93601
+  zone Shen'dralas
+  tip He is in Bristleback Retreat, on the south side of the camp. The quilboar around him attack on sight, so bring a friend.
+  turnin 93601
+  accept 93604
+
+step Agamaggan's Blood
+  when onquest 93604
+  zone The Barrens
+  tip You don't have to go into Razorfen Downs. Go up the ramp and over the bridge above the portal, and click the cauldron. It calls an elite of level 42, which drops the blood. Blood from Razorfen Kraul doesn't count.
+  collect 260237 quest 93604.1 @49,93
+
+step Kog'thug the Brave: the blood
+  when onquest 93604
+  zone Shen'dralas
+  turnin 93604
+  accept 93606
+
+step Not on Squealing Terms
+  when onquest 93606
+  zone Shen'dralas
+  tip Pick 5 Vibrant Flowers in the Forlorn Gardens. The plants there drop them too. Then use them to make the bouquet.
+  collect 260245 x5 @69.7,71.8         -- Vibrant Flower
+  use 260245 quest 93606.1 @69.7,71.8  -- makes the Benevolent Bouquet
+
+step Quolga the Wise
+  when onquest 93606
+  zone Shen'dralas
+  tip She is in the north of the zone. She gives you the Forlorn Necklace: right-click it to start the last quest.
+  turnin 93606
+  accept 93609 item 260247
+
+step Mithera: Forlorn Necklace
+  when onquest 93609
+  zone Shen'dralas
+  tip Back at the temple. You choose one of two amulets, and the chain ends here for now.
+  turnin 93609

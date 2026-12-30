@@ -1,0 +1,843 @@
+guide dungeon-quests/horde/sunken-temple
+title Sunken Temple
+category Dungeons
+folder Horde · 50-60
+faction Horde
+levels 48-60
+zone Orgrimmar
+coords live
+keywords Sunken Temple, The Temple of Atal'Hakkar, ST, Swamp of Sorrows, Jammal'an the Prophet, Atal'ai Exile, Into the Depths, Secret of the Circle, Marvon Rivetseeker, The Stone Circle, The Essence of Eranikus, Shade of Eranikus, Itharius, The God Hakkar, Avatar of Hakkar, Yeh'kinya, Hakkari Urn, Atal'alarion, Morphaz, Voodoo Feather, Bloodpetal, Atal'ai Haze, The Hunter's Charm, The Azure Key, Destroy Morphaz, Blood of Morphaz, Trolls of a Feather, Voodoo Feathers, A Better Ingredient, Fel'zerul, Fetish of Hakkar, Larion, Zapper Fuel, Liv Rizzlefix, Bloodpetal Zapper, Da Voodoo
+reward item 1490
+reward item 11123 11124 270115
+reward item 10773
+reward item 10749 10750 10751 270117
+reward item 11320
+why All Horde quests of the Sunken Temple with their chains, and the class chains as options.
+
+# The level 50-60 dungeon in the Pool of Tears, also called the Temple of Atal'Hakkar.
+# To buy: only for class chains, 1 Ichor of Undeath (Priest), 1 Felcloth (Warlock) and one of each element (Shaman).
+# In the dungeon: 1446, 1445 (after 1424, 1429 and 1444), 3446 and 3447 (after 3380 and 3444), 3373, 4146 (after 4145 and 4147).
+# Optional: The God Hakkar (3528), which needs Zul'Farrak and an egg first (3520, 3527, 4787), then 5065.
+# After it: 3374 and 3512, 4148. The Final Tablets (4788) is done in Lower Blackrock Spire, so it belongs to that guide.
+# Class chains, optional, level 50: Hunter 8151 to 8232, Rogue 8233 to 8236, Mage 8250 to 8253, Priest 8254 to 8257,
+#   Shaman 8410 to 8413, Warlock 8419 to 8422, Warrior 8417 to 8425, Druid 9063 to 9053.
+# Sources: https://www.icy-veins.com/wow-forever/sunken-temple-quests and /sunken-temple-class-quest-guide
+#          https://www.wowhead.com/forever/guide/dungeons/every-dungeon-quest-location, and Wowhead's quest pages
+#          https://www.warcrafttavern.com/forever/guides/sunken-temple-quests/ (places inside, the statues)
+#          Polestar's forever-db (quest, giver and item ids), data/codex/entrances.json (the entrance), and its class guides
+# Things inside have no map position, so the arrow leads to the entrance for them.
+
+# ---------------------------------------------------------------- Minimum level
+# 48: the highest level a main quest here asks for (3373).
+
+step Minimum level
+  zone Orgrimmar
+  tip You need level 48 to take the main quests, and the guide goes on by itself once you reach it. The dungeon itself is for levels 50 to 60.
+  level 48
+
+# ---------------------------------------------------------------- Purchases
+
+step Priests: Auction House
+  only Priest
+  when level>=50
+  when !turnedin 8256
+  zone Orgrimmar
+  tip Only for the optional Priest chain. Skip this step if you don't want to do it. Undead also drop it, but rarely.
+  auction 7972 x1                    -- Ichor of Undeath
+
+step Warlocks: Auction House
+  only Warlock
+  when level>=50
+  when !turnedin 8419
+  zone Orgrimmar
+  tip Only for the optional Warlock chain. Skip this step if you don't want to do it. Satyrs in Felwood also drop it.
+  auction 14256 x1                    -- Felcloth
+
+step Shamans: Auction House
+  only Shaman
+  when level>=50
+  when !turnedin 8410
+  zone Orgrimmar
+  tip Only for the optional Shaman chain. Skip this step if you don't want to do it. Elementals in the Arathi Highlands also drop them.
+  auction 7069 x1                    -- Elemental Air
+  auction 7068 x1                    -- Elemental Fire
+  auction 7067 x1                    -- Elemental Earth
+  auction 7070 x1                    -- Elemental Water
+
+# ---------------------------------------------------------------- Pick-ups and chains
+
+step Fel'zerul
+  zone Swamp of Sorrows
+  tip He is in Stonard.
+  getfp "Stonard" optional
+  accept 1424 npc 1443 @47.9,54.8
+
+step Atal'ai Artifacts
+  zone Swamp of Sorrows
+  tip They lie in the water and on the ground around the temple in the Pool of Tears.
+  collect 6175 x10 quest 1424.1        -- Atal'ai Artifact
+
+step Fel'zerul: The Atal'ai Exile
+  zone Swamp of Sorrows
+  turnin 1424 npc 1443 @47.9,54.8
+  accept 1429 npc 1443 @47.9,54.8
+
+step Atal'ai Exile
+  zone The Hinterlands
+  tip He is at Shadra'Alor, the ruin in the south-west.
+  getfp "Revantusk Village" optional
+  turnin 1429 npc 5598 @33.8,75.2
+  accept 1444 npc 5598 @33.8,75.2
+  accept 1446 npc 5598 @33.8,75.2
+
+step Witch Doctor Uzer'i
+  zone Feralas
+  tip He is in Camp Mojache.
+  getfp "Camp Mojache" optional
+  accept 3380
+
+step Marvon Rivetseeker
+  zone Tanaris
+  tip He is at the Broken Pillar, south of Gadgetzan.
+  getfp "Gadgetzan" optional
+  turnin 3380
+  accept 3444
+
+step Yeh'kinya: Screecher Spirits
+  when !turnedin 3520
+  when !onquest 3520
+  zone Tanaris
+  tip Optional: his chain ends with The God Hakkar in the Sunken Temple, but it needs a Zul'Farrak run and an egg from the Hinterlands first. He is in Steamwheedle Port.
+  accept 3520 optional
+  task "I took it, or I am skipping this chain"
+
+step Larion
+  zone Un'Goro Crater
+  tip He is at Marshal's Refuge, in the north of the crater.
+  getfp "Marshal's Refuge" optional
+  accept 4145
+
+step Larion and Muigin
+  zone Un'Goro Crater
+  tip Each kind of plant grows in its own part of the crater, so follow the arrow from one to the next.
+  kill 6511 x5 quest 4145.4            -- Bloodpetal Thresher
+  kill 6509 x5 quest 4145.1            -- Bloodpetal Lasher
+  kill 6510 x5 quest 4145.3            -- Bloodpetal Flayer
+  kill 6512 x5 quest 4145.2            -- Bloodpetal Trapper
+
+step Larion: Marvon's Workshop
+  zone Un'Goro Crater
+  turnin 4145
+  accept 4147
+
+step Vale Screechers
+  when onquest 3520
+  zone Feralas
+  tip They fly around the ruins in the south-west of Feralas. Kill one, use Yeh'kinya's Bramble on its body, then talk to the spirit that appears. Do this three times.
+  use 10699 quest 3520.1 @60.2,62.2    -- Yeh'kinya's Bramble
+  talk 8612 quest 3520.1               -- Screecher Spirit
+
+step Marvon's Workshop
+  zone The Barrens
+  tip In Ratchet. The chest is inside too.
+  getfp "Ratchet" optional
+  turnin 4147
+  accept 4146
+  collect 10556 quest 3444.1 @62.5,38.5 -- Stone Circle
+
+step Marvon Rivetseeker: the temple
+  zone Tanaris
+  turnin 3444
+  accept 3446
+  accept 3447
+
+step Yeh'kinya: the spirits
+  when complete 3520
+  zone Tanaris
+  turnin 3520
+
+step Yeh'kinya: The Prophecy of Mosh'aru
+  when turnedin 3520
+  when !turnedin 3527
+  zone Tanaris
+  accept 3527
+
+step The Prophecy of Mosh'aru: Zul'Farrak
+  when onquest 3527
+  zone Tanaris
+  tip You need a group for Zul'Farrak, in the north-west of the desert. Theka the Martyr drops the first tablet and Hydromancer Velratha the second.
+  collect 10660 quest 3527.1 @38.7,20.1       -- First Mosh'aru Tablet
+  collect 10661 quest 3527.2 @38.7,20.1       -- Second Mosh'aru Tablet
+
+step Yeh'kinya: the tablets
+  when complete 3527
+  zone Tanaris
+  turnin 3527
+
+step Yeh'kinya: The Ancient Egg
+  when turnedin 3527
+  when !turnedin 4787
+  zone Tanaris
+  accept 4787
+
+step The Ancient Egg
+  when onquest 4787
+  zone The Hinterlands
+  tip The egg lies in a cave in Jintha'Alor, the big troll city in the south-east. The city is full of elites, so bring your group.
+  collect 12402 quest 4787.1 @57.6,86.8 -- Ancient Egg
+
+step Yeh'kinya: the egg
+  when complete 4787
+  zone Tanaris
+  turnin 4787
+
+step Yeh'kinya: The God Hakkar
+  when turnedin 4787
+  when !turnedin 3528
+  zone Tanaris
+  tip He gives you the Egg of Hakkar. Keep it in your bags for the dungeon.
+  accept 3528
+
+step Fel'zerul: The Temple of Atal'Hakkar
+  zone Swamp of Sorrows
+  turnin 1444 npc 1443 @47.9,54.8
+  accept 1445 npc 1443 @47.9,54.8
+
+# ---------------------------------------------------------------- Optional class chains, before the run
+
+step Hunters: The Hunter's Charm
+  only Hunter
+  when level>=50
+  when !turnedin 8232
+  when !onquest 8151
+  when !turnedin 8151
+  zone Orgrimmar
+  tip Optional class chain with its last part in the Sunken Temple. Any hunter trainer gives it. Skip it with the task if you don't want it.
+  level 50
+  accept 8151 npc 3352 optional
+  task "I took it, or I am skipping this chain"
+
+step Hunters: Ogtinc
+  only Hunter
+  when onquest 8151
+  zone Azshara
+  getfp "Valormok" optional
+  tip He lives on the cliffs above the Ruins of Eldarath. Stay on the high ground north of the ruins, because there is no way up from below.
+  level 50
+  turnin 8151
+  accept 8153
+
+step Hunters: Courser Antlers
+  only Hunter
+  when onquest 8153
+  zone Azshara
+  tip The deer all over Azshara drop them, about one in twelve. If you find none, kill hippogryphs, which share their places.
+  collect 20017 x2 quest 8153.1        -- Perfect Courser Antler
+
+step Hunters: Ogtinc: the antlers
+  only Hunter
+  when onquest 8153
+  zone Azshara
+  level 50
+  turnin 8153
+  accept 8231
+
+step Hunters: Wavethrashing
+  only Hunter
+  when onquest 8231
+  zone Azshara
+  tip Three-headed sea beasts along the coast drop them. The young ones in the north-east are the easiest.
+  collect 20087 x6 quest 8231.1        -- Wavethrasher Scales
+
+step Hunters: Ogtinc: the scales
+  only Hunter
+  when onquest 8231
+  zone Azshara
+  level 50
+  turnin 8231
+  accept 8232
+
+step Rogues: A Simple Request
+  only Rogue
+  when level>=50
+  when !turnedin 8236
+  when !onquest 8233
+  when !turnedin 8233
+  zone Orgrimmar
+  tip Optional class chain with its last part in the Sunken Temple. Any rogue trainer gives it. Skip it with the task if you don't want it.
+  level 50
+  accept 8233 npc 3328 optional
+  task "I took it, or I am skipping this chain"
+
+step Rogues: Lord Jorach Ravenholdt
+  only Rogue
+  when onquest 8233
+  zone Alterac Mountains
+  tip He is in Ravenholdt Manor, in the hills north of Durnholde Keep. Don't attack anyone there.
+  level 50
+  turnin 8233
+  accept 8234
+
+step Rogues: Sealed Azure Bag
+  only Rogue
+  when onquest 8234
+  zone Azshara
+  getfp "Valormok" optional
+  tip Only the Timbermaw Shamans in the north carry it, about one in thirty. Pick their pockets and you lose no Timbermaw reputation.
+  collect 19775 quest 8234.1           -- Sealed Azure Bag
+
+step Rogues: Archmage Xylem
+  only Rogue
+  when onquest 8234
+  zone Azshara
+  tip Sanath Lim-yo teleports you up to the tower. Dismount first.
+  goto 28.1,50.1 "Sanath Lim-yo"
+  level 50
+  turnin 8234
+  accept 8235
+
+step Rogues: Encoded Fragments
+  only Rogue
+  when onquest 8235
+  zone Azshara
+  tip Forest Oozes drop them often. The largest group is in the hills of the north-east. Pick their pockets too for more.
+  collect 20023 x10 quest 8235.1       -- Encoded Fragment
+
+step Rogues: Archmage Xylem: the fragments
+  only Rogue
+  when onquest 8235
+  zone Azshara
+  goto 28.1,50.1 "Sanath Lim-yo"
+  level 50
+  turnin 8235
+  accept 8236
+
+step Mages: Magecraft
+  only Mage
+  when level>=50
+  when !turnedin 8253
+  when !onquest 8250
+  when !turnedin 8250
+  zone Orgrimmar
+  tip Optional class chain with its last part in the Sunken Temple. Any mage trainer gives it. Skip it with the task if you don't want it.
+  level 50
+  accept 8250 npc 7311 optional
+  task "I took it, or I am skipping this chain"
+
+step Mages: Sanath Lim-yo
+  only Mage
+  when onquest 8250
+  zone Azshara
+  getfp "Valormok" optional
+  tip He camps under the cliffs east of Valormok and teleports you up to Archmage Xylem. Dismount first.
+  level 50
+  turnin 8250
+  accept 8251
+
+step Mages: Glittering Dust
+  only Mage
+  when onquest 8251
+  zone Azshara
+  tip The blood elves of the Thalassian Base Camp in the north-east drop it, about one in four.
+  collect 20028 x10 quest 8251.1       -- Glittering Dust
+
+step Mages: Archmage Xylem: the dust
+  only Mage
+  when onquest 8251
+  zone Azshara
+  goto 28.1,50.1 "Sanath Lim-yo"
+  level 50
+  turnin 8251
+  accept 8252
+
+step Mages: Enchanted Coral
+  only Mage
+  when onquest 8252
+  zone Azshara
+  tip Only the Spitelash Sirens drop it, about one in four. They walk around the Ruins of Eldarath and the bay.
+  collect 20029 x6 quest 8252.1        -- Enchanted Coral
+
+step Mages: Archmage Xylem: the coral
+  only Mage
+  when onquest 8252
+  zone Azshara
+  goto 28.1,50.1 "Sanath Lim-yo"
+  level 50
+  turnin 8252
+  accept 8253
+
+step Priests: Cenarion Aid
+  only Priest
+  when level>=50
+  when !turnedin 8257
+  when !onquest 8254
+  when !turnedin 8254
+  zone Orgrimmar
+  tip Optional class chain with its last part in the Sunken Temple. Any priest trainer in a city gives it. Skip it with the task if you don't want it.
+  level 50
+  accept 8254 npc 6018 optional
+  task "I took it, or I am skipping this chain"
+
+step Priests: Ogtinc
+  only Priest
+  when onquest 8254
+  zone Azshara
+  getfp "Valormok" optional
+  tip He lives on the cliffs above the Ruins of Eldarath. Stay on the high ground north of the ruins, because there is no way up from below.
+  level 50
+  turnin 8254
+  accept 8255
+
+step Priests: Of Coursers We Know
+  only Priest
+  when onquest 8255
+  zone Azshara
+  tip The deer all over Azshara drop them, about one in three.
+  collect 20027 x4 quest 8255.1        -- Healthy Courser Gland
+
+step Priests: Ogtinc: the glands
+  only Priest
+  when onquest 8255
+  zone Azshara
+  level 50
+  turnin 8255
+  accept 8256
+
+step Priests: Ogtinc: the ichor
+  only Priest
+  when onquest 8256
+  zone Azshara
+  tip Hand in the Ichor of Undeath you bought.
+  level 50
+  collect 7972 quest 8256.1            -- Ichor of Undeath
+  turnin 8256
+  accept 8257
+
+step Shamans: Elemental Mastery
+  only Shaman
+  when level>=50
+  when !turnedin 8413
+  when !onquest 8410
+  when !turnedin 8410
+  zone Orgrimmar
+  tip Optional class chain with its last part in the Sunken Temple. Beram Skychaser in Thunder Bluff gives it too. The quest may not be open to Skyborne. Skip it with the task if you don't want it.
+  level 50
+  accept 8410 npc 13417 optional
+  task "I took it, or I am skipping this chain"
+
+step Shamans: Bath'rah the Windwatcher
+  only Shaman
+  when onquest 8410
+  zone Alterac Mountains
+  tip He camps in the east of the zone. From Tarren Mill, follow the river north into the hills. Hand in the four elements you bought.
+  collect 7069 quest 8410.1            -- Elemental Air
+  collect 7068 quest 8410.2            -- Elemental Fire
+  collect 7067 quest 8410.3            -- Elemental Earth
+  collect 7070 quest 8410.4            -- Elemental Water
+  level 50
+  turnin 8410
+  accept 8412
+
+step Shamans: Spirit Totem
+  only Shaman
+  when onquest 8412
+  zone Western Plaguelands
+  tip At the west edge of the zone, spiders drop the eyes and bears the claws, about one in five.
+  collect 20610 x8 quest 8412.1        -- Bloodshot Spider Eye
+  collect 20611 x8 quest 8412.2        -- Thick Black Claw
+
+step Shamans: Bath'rah: the totem
+  only Shaman
+  when onquest 8412
+  zone Alterac Mountains
+  level 50
+  turnin 8412
+  accept 8413
+
+step Warlocks: An Imp's Request
+  only Warlock
+  when level>=50
+  when !turnedin 8422
+  when !onquest 8419
+  when !turnedin 8419
+  zone Orgrimmar
+  tip Optional class chain with its last part in the Sunken Temple. Any warlock trainer gives it. Skip it with the task if you don't want it.
+  level 50
+  accept 8419 npc 3326 optional
+  task "I took it, or I am skipping this chain"
+
+step Warlocks: Impsy
+  only Warlock
+  when onquest 8419
+  zone Felwood
+  tip He stands beside Niby the Almighty, north-east of Bloodvenom Post. Hand in the Felcloth you bought.
+  level 50
+  turnin 8419
+  accept 8421
+
+step Warlocks: The Wrong Stuff
+  only Warlock
+  when onquest 8421
+  zone Felwood
+  tip The treants of Irontree Woods in the north drop the wood, and the oozes along the Bloodvenom river the essence.
+  collect 20613 x10 quest 8421.1       -- Rotting Wood
+  collect 20614 x4 quest 8421.2        -- Bloodvenom Essence
+
+step Warlocks: Impsy: Trolls of a Feather
+  only Warlock
+  when onquest 8421
+  zone Felwood
+  level 50
+  turnin 8421
+  accept 8422
+
+step Warriors: A Troubled Spirit
+  only Warrior
+  when level>=50
+  when !turnedin 8425
+  when !onquest 8417
+  when !turnedin 8417
+  zone Orgrimmar
+  tip Optional class chain with its last part in the Sunken Temple. Any warrior trainer in a city gives it. Skip it with the task if you don't want it.
+  level 50
+  accept 8417 npc 3354 optional
+  task "I took it, or I am skipping this chain"
+
+step Warriors: Fallen Hero of the Horde
+  only Warrior
+  when onquest 8417
+  zone Swamp of Sorrows
+  tip A ghost at the pass to the Blasted Lands, in the south-west of the swamp. He talks to both factions.
+  level 50
+  turnin 8417
+  accept 8423
+
+step Warriors: Warrior Kinship
+  only Warrior
+  when onquest 8423
+  zone Blasted Lands
+  kill 5993 x7 quest 8423.1            -- Helboar
+
+step Warriors: Fallen Hero: the boars
+  only Warrior
+  when onquest 8423
+  zone Swamp of Sorrows
+  level 50
+  turnin 8423
+  accept 8424
+
+step Warriors: War on the Shadowsworn
+  only Warrior
+  when onquest 8424
+  zone Blasted Lands
+  tip They camp around the cave south of Nethergarde Keep. Kill the Adepts first, because they heal the others.
+  kill 6006 x20 quest 8424.1           -- Shadowsworn Adept
+  kill 6004 x10 quest 8424.2           -- Shadowsworn Cultist
+  kill 6005 x20 quest 8424.3           -- Shadowsworn Thug
+
+step Warriors: Fallen Hero: the Shadowsworn
+  only Warrior
+  when onquest 8424
+  zone Swamp of Sorrows
+  level 50
+  turnin 8424
+  accept 8425
+
+step Druids: Torwa Pathfinder
+  only Druid
+  when level>=50
+  when !turnedin 9053
+  when !onquest 9063
+  when !turnedin 9063
+  zone Moonglade
+  tip Optional class chain with its last part in the Sunken Temple. Teleport to Moonglade. Any druid trainer gives it. Skip it with the task if you don't want it.
+  level 50
+  accept 9063 npc 12042 optional
+  task "I took it, or I am skipping this chain"
+
+step Druids: Torwa Pathfinder
+  only Druid
+  when onquest 9063
+  zone Un'Goro Crater
+  tip He camps at the foot of the ramp from Tanaris, in the south-east corner.
+  level 50
+  turnin 9063
+  accept 9052
+
+step Druids: Bloodpetal Poison
+  only Druid
+  when onquest 9052
+  zone Un'Goro Crater
+  tip Wasps and Stingers around the insect hive in the south drop the stings. Open the small Bloodpetal Sprouts on the ground for the Bloodcaps.
+  collect 22435 x8 quest 9052.1        -- Gorishi Sting
+  collect 22434 x8 quest 9052.2        -- Bloodcap
+
+step Druids: Torwa: the poison
+  only Druid
+  when onquest 9052
+  zone Un'Goro Crater
+  level 50
+  turnin 9052
+  accept 9051
+
+step Druids: Toxic Test
+  only Druid
+  when onquest 9051
+  zone Un'Goro Crater
+  tip Put a Devilsaur to sleep with Hibernate, use the Devilsaur Barb on it, then run. You don't have to kill it.
+  kill 6498 quest 9051.1 "Use the Devilsaur Barb on a Devilsaur" -- Devilsaur
+
+step Druids: Torwa: A Better Ingredient
+  only Druid
+  when onquest 9051
+  zone Un'Goro Crater
+  level 50
+  turnin 9051
+  accept 9053
+
+# ---------------------------------------------------------------- The dungeon
+
+step Sunken Temple
+  zone Swamp of Sorrows
+  tip A dungeon for a group of five. Fly to Stonard. Climb the steps of the temple in the Pool of Tears, swim down through the flooded hall and follow the stairs to the portal.
+  enter "Sunken Temple" @69.9,53.5
+
+step Into the Depths
+  zone Swamp of Sorrows
+  tip Find the Altar of Hakkar in the lower part of the temple and click it.
+  turnin 3446 object 148836 @69.9,53.5
+
+step Secret of the Circle
+  zone Swamp of Sorrows
+  tip Click the six serpent statues on the ring above the altar in this order: south, north, south-west, south-east, north-west, north-east. Atal'alarion appears below. Kill him, then click the idol he leaves.
+  turnin 3447 object 148838 @69.9,53.5 reward 10773
+
+step Druids: Putrid Vine
+  only Druid
+  when onquest 9053
+  zone Swamp of Sorrows
+  tip Atal'alarion, the boss of the statues, drops it.
+  collect 22444 quest 9053.1 @69.9,53.5       -- Putrid Vine
+
+step Shamans: Voodoo Feathers
+  only Shaman
+  when onquest 8413
+  zone Swamp of Sorrows
+  tip Two of each colour, one from each of the six troll guardians on the balconies: Gasher and Zul'Lor drop amber, Hukku and Mijan blue, Zolo and Loro green.
+  collect 20606 x2 quest 8413.1 @69.9,53.5    -- Amber Voodoo Feather
+  collect 20607 x2 quest 8413.2 @69.9,53.5    -- Blue Voodoo Feather
+  collect 20608 x2 quest 8413.3 @69.9,53.5    -- Green Voodoo Feather
+
+step Warlocks: Voodoo Feathers
+  only Warlock
+  when onquest 8422
+  zone Swamp of Sorrows
+  tip Two of each colour, one from each of the six troll guardians on the balconies: Gasher and Zul'Lor drop amber, Hukku and Mijan blue, Zolo and Loro green.
+  collect 20606 x2 quest 8422.1 @69.9,53.5    -- Amber Voodoo Feather
+  collect 20607 x2 quest 8422.2 @69.9,53.5    -- Blue Voodoo Feather
+  collect 20608 x2 quest 8422.3 @69.9,53.5    -- Green Voodoo Feather
+
+step Warriors: Voodoo Feathers
+  only Warrior
+  when onquest 8425
+  zone Swamp of Sorrows
+  tip Two of each colour, one from each of the six troll guardians on the balconies: Gasher and Zul'Lor drop amber, Hukku and Mijan blue, Zolo and Loro green.
+  collect 20606 x2 quest 8425.1 @69.9,53.5    -- Amber Voodoo Feather
+  collect 20607 x2 quest 8425.2 @69.9,53.5    -- Blue Voodoo Feather
+  collect 20608 x2 quest 8425.3 @69.9,53.5    -- Green Voodoo Feather
+
+step Jammal'an the Prophet
+  zone Swamp of Sorrows
+  tip Kill the six troll guardians on the balconies first. That opens the way down to him.
+  collect 6212 quest 1446.1 @69.9,53.5         -- Head of Jammal'an
+
+step Hunters: Morphaz
+  only Hunter
+  when onquest 8232
+  zone Swamp of Sorrows
+  tip After Jammal'an, kill the drakes Weaver and Dreamscythe one at a time. Then Morphaz and Hazzas come as a pair.
+  collect 20019 quest 8232.1 @69.9,53.5        -- Tooth of Morphaz
+
+step Rogues: Morphaz
+  only Rogue
+  when onquest 8236
+  zone Swamp of Sorrows
+  tip After Jammal'an, kill the drakes Weaver and Dreamscythe one at a time. Then Morphaz and Hazzas come as a pair.
+  collect 20022 quest 8236.1 @69.9,53.5        -- Azure Key
+
+step Mages: Morphaz
+  only Mage
+  when onquest 8253
+  zone Swamp of Sorrows
+  tip After Jammal'an, kill the drakes Weaver and Dreamscythe one at a time. Then Morphaz and Hazzas come as a pair.
+  collect 20085 quest 8253.1 @69.9,53.5        -- Arcane Shard
+
+step Priests: Morphaz
+  only Priest
+  when onquest 8257
+  zone Swamp of Sorrows
+  tip After Jammal'an, kill the drakes Weaver and Dreamscythe one at a time. Then Morphaz and Hazzas come as a pair.
+  collect 20025 quest 8257.1 @69.9,53.5        -- Blood of Morphaz
+
+step The God Hakkar
+  when onquest 3528
+  zone Swamp of Sorrows
+  tip In the room of the Avatar of Hakkar, use the egg to start the fight. The Bloodkeepers drop blood that puts out the flames. When the Avatar is dead, loot his essence and use it to fill the egg.
+  use 10465 quest 3528.1 @69.9,53.5           -- Egg of Hakkar
+  collect 10662 quest 3528.1 @69.9,53.5       -- Filled Egg of Hakkar
+
+step Shade of Eranikus
+  zone Swamp of Sorrows
+  tip The last boss. He drops an essence that starts a quest. Put it in the Essence Font in the same room.
+  accept 3373 item 10454 @69.9,53.5
+  turnin 3373 object 148512 @69.9,53.5
+
+step Before you leave
+  zone Swamp of Sorrows
+  tip The worms, oozes and Deep Lurkers drop the haze. The trolls drop the fetishes. The group shares them, so you may need a second run.
+  collect 11318 x5 quest 4146.1 @69.9,53.5 optional -- Atal'ai Haze
+  collect 6181 x20 quest 1445.1 @76.6,51.0 optional -- Fetish of Hakkar
+  task "I have them, or I'll finish them on another run"
+
+# ---------------------------------------------------------------- After the run
+
+step Itharius
+  when has 10455
+  when !turnedin 3374
+  zone Swamp of Sorrows
+  tip Only if you got the Chained Essence of Eranikus. He is in a cave in the west of the swamp. Talk to him, and he gives you a stone that starts the next quest.
+  accept 3374 item 10589 @13.7,71.7
+
+step Itharius: the essence
+  when onquest 3374
+  zone Swamp of Sorrows
+  tip This quest takes the essence, which is a trinket. Skip it if you want to keep the trinket.
+  turnin 3374 npc 5353 @13.7,71.7 optional
+  task "I handed it in, or I am keeping the trinket"
+
+step Itharius: In Eranikus' Own Words
+  when turnedin 3374
+  when !turnedin 3512
+  zone Swamp of Sorrows
+  accept 3512 npc 5353 @13.7,71.7
+
+step Fel'zerul: the fetishes
+  when complete 1445
+  zone Swamp of Sorrows
+  turnin 1445 npc 1443 @47.9,54.8 reward 1490
+
+step Atal'ai Exile: the head
+  when complete 1446
+  zone The Hinterlands
+  tip Look at the reward window before you choose, because the sources disagree on the rewards in Forever.
+  turnin 1446 npc 5598 @33.8,75.2
+
+step Yeh'kinya: the filled egg
+  when complete 3528
+  zone Tanaris
+  tip Look at the reward window before you choose.
+  turnin 3528
+
+step Prospector Ironboot
+  when turnedin 3528
+  when !turnedin 5065
+  zone Tanaris
+  tip Optional: he stands near Yeh'kinya and wants two tablets from the Eastern Plaguelands, for about level 58.
+  accept 5065 optional
+  task "I took it, or I am skipping it"
+
+step Larion: the haze
+  when complete 4146
+  zone Un'Goro Crater
+  turnin 4146
+
+step Bloodpetal Sprouts
+  when turnedin 4146
+  when !turnedin 4148
+  zone Un'Goro Crater
+  tip Collect 1 sprout from the beasts and small plants of the crater. The next quest is taken and handed in at once.
+  collect 11315 @35.9,78.7           -- Bloodpetal Sprout
+
+step Larion: the sprouts
+  when turnedin 4146
+  when !turnedin 4148
+  zone Un'Goro Crater
+  accept 4148
+  turnin 4148 reward 11320
+
+step Umbranse the Spiritspeaker
+  when onquest 3512
+  zone Winterspring
+  turnin 3512
+
+step The Lost Tablets of Mosh'aru
+  when onquest 5065
+  zone Eastern Plaguelands
+  tip Both tablets are in Zul'Mashar, the troll town in the far north. Bring a friend.
+  collect 12411 quest 5065.1 @63.4,7.8  -- Third Mosh'aru Tablet
+  collect 12412 quest 5065.2 @63.8,10.2 -- Fourth Mosh'aru Tablet
+
+step Prospector Ironboot: the tablets
+  when complete 5065
+  zone Tanaris
+  tip His next quest needs Lower Blackrock Spire, so it belongs to that dungeon.
+  turnin 5065
+
+# ---------------------------------------------------------------- Class hand-ins
+
+step Hunters: back to Ogtinc
+  only Hunter
+  when complete 8232
+  zone Azshara
+  tip Look at the reward window before you choose, because the sources disagree on the rewards in Forever.
+  turnin 8232
+
+step Rogues: back to Lord Ravenholdt
+  only Rogue
+  when complete 8236
+  zone Alterac Mountains
+  tip Look at the reward window before you choose, because the sources disagree on the rewards in Forever.
+  turnin 8236
+
+step Mages: back to Archmage Xylem
+  only Mage
+  when complete 8253
+  zone Azshara
+  tip Look at the reward window before you choose, because the sources disagree on the rewards in Forever.
+  goto 28.1,50.1 "Sanath Lim-yo"
+  turnin 8253
+
+step Priests: Greta Mosshoof
+  only Priest
+  when complete 8257
+  zone Felwood
+  tip Look at the reward window before you choose, because the sources disagree on the rewards in Forever.
+  turnin 8257
+
+step Shamans: back to Bath'rah
+  only Shaman
+  when complete 8413
+  zone Alterac Mountains
+  tip Look at the reward window before you choose, because the sources disagree on the rewards in Forever.
+  turnin 8413
+
+step Warlocks: back to Impsy
+  only Warlock
+  when complete 8422
+  zone Felwood
+  tip Look at the reward window before you choose, because the sources disagree on the rewards in Forever.
+  turnin 8422
+
+step Warriors: back to the Fallen Hero
+  only Warrior
+  when complete 8425
+  zone Swamp of Sorrows
+  tip Look at the reward window before you choose, because the sources disagree on the rewards in Forever.
+  turnin 8425
+
+step Druids: back to Torwa
+  only Druid
+  when complete 9053
+  zone Un'Goro Crater
+  tip Look at the reward window before you choose, because the sources disagree on the rewards in Forever.
+  turnin 9053

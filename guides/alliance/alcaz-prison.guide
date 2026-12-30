@@ -1,0 +1,176 @@
+guide dungeon-quests/alliance/alcaz-prison
+title Alcaz Prison
+category Dungeons
+folder Alliance · 50-60
+faction Alliance
+levels 48-53
+zone Stormwind City
+coords live
+keywords Alcaz Prison, Alcaz Island, Alcaz Island Prison, Dustwallow Marsh, The Man in the Iron Chains, Mason Connery, More Valuable Than Gold, State Secrets, Document Box, Fractured Insignia, The Questioner, Tidemistress Ca'zass, Overseer Wrex, Katerina the Cleaner, Zarla Ober, Blazeroar, Perfumed Note, A Bit of Wet Work, The Secret Prison, Somber News, Shaw Needs To Know, Our Man in Theramore, Watch Yer Back, The Return of the King?, Sully McCleary, Master Mathias Shaw, The Dragon's Journal, Archmage Lan'dalock, Zarla's Journal, Varian Wrynn
+reward item 279825 279826 279829
+reward item 279831 279833 279474
+why All Alliance quests of this new Forever dungeon, from Stormwind to the last hand-ins.
+
+# The new Forever dungeon on Alcaz Island, level 48-53. All its quests are new in Forever.
+# Nothing is bought: everything the quests ask for is killed or looted, so there is no purchase step.
+# In the dungeon: A Bit of Wet Work (96381) and The Secret Prison (95262), after 95194, 95196 and 95198; The Dragon's Journal
+#   (96772); The Man in the Iron Chains (96335), found inside.
+# After it: 95263 and 95264 for the prison, 96337 and State Secrets (96377) for the treasure.
+# The sources list no class quest here.
+# Sources: https://www.icy-veins.com/wow-forever/alcaz-prison-quests (quests, levels, rewards)
+#          https://www.wowhead.com/forever/guide/dungeons/every-dungeon-quest-location, and its pages and comments for
+#          quests 95262, 95263, 96337 and 96369 (the note, the floorboard)
+#          https://www.warcrafttavern.com/forever/guides/alcaz-island-prison-quests/ and /alcaz-island-prison/ (the way in,
+#          the bosses, the prisoners)
+#          https://www.method.gg/wow-forever/full-quest-guide-for-alcaz-prison-in-wow-forever-how-to-get-and-complete-all-quests
+#          Polestar's forever-db (quest, giver and item ids), data/codex/entrances.json (the entrance)
+# Things inside have no map position, so the arrow leads to the entrance for them.
+
+# ---------------------------------------------------------------- Minimum level
+# 48: the highest level a main quest here asks for.
+
+step Minimum level
+  zone Stormwind City
+  tip You need level 48 to take the main quests, and the guide goes on by itself once you reach it. The dungeon itself is for levels 48 to 53.
+  level 48
+
+# ---------------------------------------------------------------- Pick-ups
+
+step Master Mathias Shaw
+  zone Stormwind City
+  tip He is in the SI:7 building in Old Town.
+  accept 95194
+
+step Archmage Lan'dalock
+  zone Alterac Mountains
+  tip He is in Dalaran. Southshore is the closest flight path.
+  accept 96772
+
+step Sully McCleary
+  zone Dustwallow Marsh
+  tip He is in the inn of Theramore. The boat from Menethil Harbor goes there.
+  getfp "Theramore" optional
+  talk 260146 quest 95194.1             -- Sully McCleary
+  turnin 95194
+  accept 95196
+
+step Sully McCleary at the graveyard
+  zone Dustwallow Marsh
+  tip He waits at the graveyard outside the town.
+  talk 260271 quest 95196.1             -- Sully McCleary
+  turnin 95196
+  accept 95198
+
+step The Return of the King?
+  zone Dustwallow Marsh
+  tip Sully gives you a disguise kit. Use it, go to the mage tower in Theramore, take the place of the guard beside Jaina and listen.
+  complete 95198 @66.3,49.0
+
+step Sully McCleary: the prison
+  zone Dustwallow Marsh
+  turnin 95198
+  accept 95262
+  accept 96381
+
+# ---------------------------------------------------------------- The dungeon
+
+step Alcaz Prison
+  zone Dustwallow Marsh
+  tip A new Forever dungeon for a group of five, on Alcaz Island off the north-east coast of the marsh. From the dock, take the path up the hill on the left. The portal is in the basement of the large building.
+  tip Don't fight The Questioner yet, behind the barred door on the right near the entrance. You need him for a quest after the last boss.
+  enter "Alcaz Prison" @75.4,13.9
+
+step Naga and Tidemistress Ca'zass
+  zone Dustwallow Marsh
+  tip She is the first boss, straight ahead from the entrance. Some groups need a second run for all the soldiers and enchantresses.
+  collect 273883 quest 96381.3 @75.4,13.9        -- Ca'zass's Head
+  kill 255995 x15 quest 96381.1 @75.4,13.9 optional -- Strashaz Soldier
+  kill 255373 x8 quest 96381.2 @75.4,13.9 optional -- Strashaz Enchantress
+  task "I have the kills, or I'll finish them later"
+
+step Overseer Wrex
+  zone Dustwallow Marsh
+  tip He is to the left from the entrance. Pull him away from the others. He drops the Overseer's Keyring, which opens the way to the last two bosses.
+  kill 255391 @75.4,13.9
+  task "Someone in the group has the keyring"
+
+step Katerina the Cleaner
+  zone Dustwallow Marsh
+  tip She is on the right side, behind the Maximum Security door. Kill her two priests first.
+  kill 257016 @75.4,13.9
+
+step Blazeroar
+  zone Dustwallow Marsh
+  tip Zarla Ober is the boss of the largest room and turns into the dragon Blazeroar.
+  kill 255702 quest 95262.1 @75.4,13.9
+  collect 276890 quest 96772.1 @75.4,13.9      -- Zarla's Journal
+
+step Mason Connery
+  zone Dustwallow Marsh
+  tip A prisoner in one of the cells in the room of the last boss.
+  kill 264770 quest 95262.2 "Find Mason Connery" @75.4,13.9
+  accept 96335 npc 264770 @75.4,13.9
+
+step The Perfumed Note
+  zone Dustwallow Marsh
+  tip It lies on the floor beside Blazeroar's body. Click it: it ends one quest and gives the next.
+  turnin 95262 @75.4,13.9
+  accept 95263 @75.4,13.9
+
+step The Questioner
+  zone Dustwallow Marsh
+  tip Now go back to the barred door near the entrance. He drops the key to Mason's chains.
+  collect 274029 quest 96335.1 @75.4,13.9       -- Ornate Shackle Key
+
+step Mason Connery: the key
+  zone Dustwallow Marsh
+  tip Take the next quest right away, because he leaves less than a minute after the first hand-in.
+  turnin 96335 npc 264770 @75.4,13.9
+  accept 96337 npc 264770 @75.4,13.9
+
+# ---------------------------------------------------------------- After the run
+
+step Sully McCleary: Somber News
+  when onquest 95263
+  zone Dustwallow Marsh
+  turnin 95263
+
+step Sully McCleary: Shaw Needs To Know
+  when turnedin 95263
+  when !turnedin 95264
+  zone Dustwallow Marsh
+  accept 95264
+
+step Sully McCleary: A Bit of Wet Work
+  when complete 96381
+  zone Dustwallow Marsh
+  tip You choose one of three rewards.
+  turnin 96381
+
+step Archmage Lan'dalock: the journal
+  when complete 96772
+  zone Alterac Mountains
+  tip In Dalaran again.
+  turnin 96772
+
+step Master Mathias Shaw: the news
+  when onquest 95264
+  zone Stormwind City
+  tip You choose one of three rewards.
+  turnin 95264
+
+step Connery's Trunk
+  when onquest 96337
+  zone Westfall
+  tip In the inn of Moonbrook, in the middle room upstairs. Click the loose floorboard behind the trunk first, then open the trunk. You get the Document Box.
+  complete 96337 @43.4,67.9
+  turnin 96337 object 611086
+
+step Renzik: State Secrets
+  when turnedin 96337
+  when !turnedin 96377
+  when has 274041
+  zone Stormwind City
+  tip Optional: Renzik, beside Mathias Shaw, takes the Document Box for experience and a Fractured Insignia, and six of those make a toy. A vendor pays 25 gold for the box instead, so choose what you prefer. If you sell it, this step goes away.
+  accept 96377
+  turnin 96377

@@ -42,6 +42,14 @@ group of their own.
 | Scarlet Monastery | Horde | 30-46 |
 | Uldaman | Alliance | 41-51 |
 | Uldaman | Horde | 41-51 |
+| Zul'Farrak | Alliance | 44-54 |
+| Zul'Farrak | Horde | 44-54 |
+| Alcaz Prison | Alliance | 48-53 |
+| Alcaz Prison | Horde | 48-53 |
+| Maraudon | Alliance | 46-55 |
+| Maraudon | Horde | 46-55 |
+| Sunken Temple | Alliance | 50-60 |
+| Sunken Temple | Horde | 50-60 |
 | Onyxia's Lair Attunement (raid) | Alliance | 50-60 |
 | Onyxia's Lair Attunement (raid) | Horde | 55-60 |
 
