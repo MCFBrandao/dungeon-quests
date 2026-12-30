@@ -1,0 +1,121 @@
+guide dungeon-quests/alliance/the-shapers-terrace
+title The Shaper's Terrace
+category Dungeons
+folder Alliance · 50-60
+faction Alliance
+levels 55-60
+zone Un'Goro Crater
+coords live
+keywords The Shaper's Terrace, Shapers Terrace, Un'Goro Crater, Marshal's Refuge, Power Crystals, Archival Panel, Pillar of Assimilation, Nanaya, Cinder, Snowtalon, Vitrix, Bolt, Titanosaur, Venomridge, Curator Thorius, Panic at the Digsite, Mapping the Way Forward, Digestible Research, Partially Digested Journal Page, Explorers' League Cartographer's Kit, Achromatic Crystal, Western Gates, Regrowth Vestibule, Unearthed Stone Watcher
+reward item 279908 279910 279912
+reward item 279903 279905
+reward item 279931 279901
+why All three Alliance quests of this new Forever dungeon, from Ironforge to the hand-ins, with where to find each thing inside.
+
+# The new Forever dungeon in Un'Goro Crater, level 58-60. Its quests open at 55. No key and no attunement.
+# Nothing to buy, no chains and no class quests: the sources list none.
+# Quests: 95924 and 95925 from Ironforge, and 95790 from a journal inside.
+# Sources: https://www.icy-veins.com/wow-forever/shapers-terrace-quests (quests, places inside, rewards)
+#          https://www.warcrafttavern.com/forever/guides/shapers-terrace-quests/ and /shapers-terrace/ (places, bosses)
+#          https://conquestcapped.com/guides/wow-forever/wow-forever-shapers-terrace-guide/ (bosses, panels, rewards)
+#          Polestar's forever-db (quests, givers) and data/codex/entrances.json (entrance)
+# Polestar's data has no giver for Digestible Research (95790). The sources say it is a torn journal in the camp inside.
+# Things inside have no map position, so the arrow leads to the entrance.
+
+# ---------------------------------------------------------------- Minimum level
+# 55: the level all the quests here ask for.
+
+step Minimum level
+  zone Ironforge
+  tip You need level 55 to take the main quests, and the guide goes on by itself once you reach it. The dungeon itself is for levels 58 to 60.
+  level 55
+
+# ---------------------------------------------------------------- Pick-ups
+
+step Curator Thorius
+  zone Ironforge
+  tip He is in the Hall of Explorers. He gives you the Cartographer's Kit for the map quest. That quest can't be shared, so each Alliance player has to come here.
+  accept 95924                         -- Panic at the Digsite
+  accept 95925                         -- Mapping the Way Forward
+
+# ---------------------------------------------------------------- The dungeon
+
+step The Shaper's Terrace
+  zone Un'Goro Crater
+  tip A dungeon for a group of five, on the northern edge of the crater. The nearest flight master is in Marshal's Refuge: go up the stairs from there.
+  getfp "Marshal's Refuge" optional
+  enter "The Shaper's Terrace" @48.2,5.5
+
+step The torn field journal
+  when !turnedin 95790
+  zone Un'Goro Crater
+  tip Jump from the balcony at the start into the pool below. The journal lies in the abandoned camp on the shore. It can't be shared, so everyone clicks it. The raptors only drop the pages while you have the quest.
+  accept 95790 @48.2,5.5
+
+step Raptors and landmarks
+  zone Un'Goro Crater
+  tip Kill every raptor on your way: they drop the journal pages and count for Thorius. The small Juveniles drop pages too. Mobs also drop Power Crystals in four colours, and fifteen of one colour start the boss at the panel of that colour.
+  task "Understood"
+
+step The Western Gates and the Stone Watcher
+  when onquest 95925
+  zone Un'Goro Crater
+  tip The gates are at the end of the road behind the Titanosaur. The Unearthed Stone Watcher is east of them. Use the Cartographer's Kit at each.
+  task "Both are on the map"
+
+step The Regrowth Vestibule
+  when onquest 95925
+  zone Un'Goro Crater
+  tip The titan temple in the north, where Vitrix and the green panel are. Use the kit there.
+  task "It is on the map"
+
+step Venomridge
+  zone Un'Goro Crater
+  tip One of the big beasts of the plains. You need this kill for Thorius.
+  kill 261813 quest 95924.1 @48.2,5.5
+
+step The Achromatic Crystal
+  when onquest 95925
+  zone Un'Goro Crater
+  tip In the middle of the tar pit, in the south. Use the kit there.
+  task "It is on the map"
+
+step Nanaya
+  zone Un'Goro Crater
+  tip The last boss. When all four panels are done, use the panel at the Pillar of Assimilation in the middle to call her. The pillar is also the last landmark for the map: use the kit there.
+  kill 261809 @48.2,5.5
+
+step Before you leave: the map
+  when onquest 95925
+  zone Un'Goro Crater
+  tip You need all five landmarks: the Pillar of Assimilation, the Achromatic Crystal, the Western Gates, the Regrowth Vestibule and the Unearthed Stone Watcher.
+  complete 95925 @48.2,5.5 optional
+  task "The map is full, or I will come back"
+
+step Before you leave: raptors
+  zone Un'Goro Crater
+  tip Clear more raptors if you are short. You may need a second run for the pages.
+  kill 253215 x6 quest 95924.2 @48.2,5.5 optional -- Ravasaur Matriarch
+  kill 261786 x9 quest 95924.3 @48.2,5.5 optional -- Ironhide Ravasaur
+  collect 271972 x15 quest 95790.1 @48.2,5.5 optional -- Partially Digested Journal Page
+  task "I have everything, or I will come back"
+
+# ---------------------------------------------------------------- Hand-ins
+
+step Curator Thorius: Panic at the Digsite
+  when complete 95924
+  zone Ironforge
+  tip You choose one of two armor pieces.
+  turnin 95924
+
+step Curator Thorius: Mapping the Way Forward
+  when complete 95925
+  zone Ironforge
+  tip You choose one of three weapons and off-hands.
+  turnin 95925
+
+step Curator Thorius: Digestible Research
+  when complete 95790
+  zone Ironforge
+  tip You choose a hood or legplates.
+  turnin 95790

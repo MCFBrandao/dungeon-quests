@@ -62,6 +62,8 @@ group of their own.
 | Scholomance | Horde | 55-60 |
 | Stratholme | Alliance | 55-60 |
 | Stratholme | Horde | 56-60 |
+| The Shaper's Terrace | Alliance | 55-60 |
+| The Shaper's Terrace | Horde | 55-60 |
 | Onyxia's Lair Attunement (raid) | Alliance | 50-60 |
 | Onyxia's Lair Attunement (raid) | Horde | 55-60 |
 
