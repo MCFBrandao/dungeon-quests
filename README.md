@@ -23,6 +23,8 @@ group of their own.
 | Blackfathom Deeps | Alliance | 24-32 |
 | Blackfathom Deeps | Horde | 24-32 |
 | The Stockade | Alliance | 24-32 |
+| Excavation Site: Wetlands | Alliance | 26-33 |
+| Excavation Site: Wetlands | Horde | 26-33 |
 
 More dungeons follow, one per release. The main sources are the WoW Forever pages of
 [Wowhead](https://www.wowhead.com/forever) and [Icy Veins](https://www.icy-veins.com/wow-forever/).
