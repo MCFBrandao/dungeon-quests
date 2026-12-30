@@ -50,6 +50,8 @@ group of their own.
 | Maraudon | Horde | 46-55 |
 | Sunken Temple | Alliance | 50-60 |
 | Sunken Temple | Horde | 50-60 |
+| Blackrock Depths | Alliance | 52-60 |
+| Blackrock Depths | Horde | 52-60 |
 | Onyxia's Lair Attunement (raid) | Alliance | 50-60 |
 | Onyxia's Lair Attunement (raid) | Horde | 55-60 |
 
