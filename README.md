@@ -25,6 +25,8 @@ group of their own.
 | The Stockade | Alliance | 24-32 |
 | Excavation Site: Wetlands | Alliance | 26-33 |
 | Excavation Site: Wetlands | Horde | 26-33 |
+| City of Dalaran | Alliance | 28-35 |
+| City of Dalaran | Horde | 28-35 |
 
 More dungeons follow, one per release. The main sources are the WoW Forever pages of
 [Wowhead](https://www.wowhead.com/forever) and [Icy Veins](https://www.icy-veins.com/wow-forever/).
