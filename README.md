@@ -56,6 +56,8 @@ group of their own.
 | Dire Maul | Horde | 54-60 |
 | Blackmaw Hold | Alliance | 55-60 |
 | Blackmaw Hold | Horde | 55-60 |
+| Lower Blackrock Spire | Alliance | 55-60 |
+| Lower Blackrock Spire | Horde | 55-60 |
 | Onyxia's Lair Attunement (raid) | Alliance | 50-60 |
 | Onyxia's Lair Attunement (raid) | Horde | 55-60 |
 

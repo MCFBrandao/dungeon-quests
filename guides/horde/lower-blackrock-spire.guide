@@ -1,0 +1,363 @@
+guide dungeon-quests/horde/lower-blackrock-spire
+title Lower Blackrock Spire
+category Dungeons
+folder Horde · 50-60
+faction Horde
+levels 55-60
+zone Burning Steppes
+coords live
+keywords Lower Blackrock Spire, LBRS, Blackrock Spire, Blackrock Mountain, Kibler, Kibler's Exotic Pets, En-Ay-Es-Tee-Why, Mother's Milk, Ragged John, Mother Smolderweb, Urok Doomhowl, Warosh, Bijou, Bijou's Belongings, Halycon, Highlord Omokk, War Master Voone, Overlord Wyrmthalak, The Final Tablets, Prospector Ironboot, Yeh'kinya, Mosh'aru, Confront Yeh'kinya, The Pack Mistress, Galamav the Marksman, Operative Bijou, Lexlort, Bijou's Reconnaissance Report, Blood and Thunder, Warlord's Command, Warlord Goretooth, Important Blackrock Documents, Eitrigg's Wisdom, Kargath, Flame Crest
+reward item 13958 13959 13961 13962 13963
+reward item 15824 15825 15827
+reward item 15867
+reward item 12264
+reward item 12529
+reward item 15873
+reward item 20218 20219
+why All Horde quests of Lower Blackrock Spire in one run, with the Bijou chain and the tablets of Mosh'aru.
+
+# The level 55-60 five-player half of Blackrock Spire. It shares its portal with Upper Blackrock Spire.
+# Nothing to buy and no class quests.
+# Dungeon quests: 4729, 4862, 4866, 4867, 4788 (optional, after 3520, 3527, 4787, 3528, 5065), 4724, 4981, 4982, 4983 and 4903 (after 98325, new in Forever).
+# Sources: https://www.icy-veins.com/wow-forever/lower-blackrock-spire-quests (quests, givers, rewards)
+#          https://www.warcrafttavern.com/forever/guides/lower-blackrock-spire-quests/ (places inside, from Classic)
+#          https://leprestore.com/guides/world-of-warcraft-forever/wow-forever-lower-blackrock-spire-guide/ (boss order)
+#          Polestar's forever-db (corrections, players' recordings) and its pet guides worg-carrier and smolderweb-carrier (GPL-3.0)
+# Left out: the Seal of Ascension (4742, 4743), a key that was not found in Forever, the Dungeon Set 2 quests,
+#   and the weekly quests that change. For The Horde! (4974) belongs to Upper Blackrock Spire.
+# Things inside have no map position, so the arrow leads to the entrance.
+
+# ---------------------------------------------------------------- Minimum level
+# 55: the highest level a main quest here asks for.
+
+step Minimum level
+  zone Orgrimmar
+  tip You need level 55 to take the main quests, and the guide goes on by itself once you reach it. The dungeon itself is for levels 55 to 60.
+  level 55
+
+# ---------------------------------------------------------------- Optional: the tablets of Mosh'aru
+
+step Yeh'kinya: do you want his chain?
+  when !turnedin 3520
+  when !onquest 3520
+  zone Tanaris
+  tip Optional and long: six tablets, with a Zul'Farrak run and a Sunken Temple run before this dungeon. The rewards are a weapon, a helm or a circlet, and later a cloak. He is in Steamwheedle Port.
+  accept 3520 optional
+  task "I took it, or I am skipping this chain"
+
+step Vale Screechers
+  when onquest 3520
+  zone Feralas
+  tip They fly around the ruins in the south-west of Feralas. Kill one, use Yeh'kinya's Bramble on its body, then talk to the spirit that appears. Do this three times.
+  use 10699 quest 3520.1 @60.2,62.2    -- Yeh'kinya's Bramble
+  talk 8612 quest 3520.1               -- Screecher Spirit
+
+step Yeh'kinya: the spirits
+  when complete 3520
+  zone Tanaris
+  turnin 3520
+
+step Yeh'kinya: The Prophecy of Mosh'aru
+  when turnedin 3520
+  when !turnedin 3527
+  zone Tanaris
+  accept 3527
+
+step The Prophecy of Mosh'aru: Zul'Farrak
+  when onquest 3527
+  zone Tanaris
+  tip You need a group for Zul'Farrak, in the north-west of the desert. Theka the Martyr drops the first tablet and Hydromancer Velratha the second.
+  collect 10660 quest 3527.1 @38.7,20.1       -- First Mosh'aru Tablet
+  collect 10661 quest 3527.2 @38.7,20.1       -- Second Mosh'aru Tablet
+
+step Yeh'kinya: the first two tablets
+  when complete 3527
+  zone Tanaris
+  turnin 3527
+
+step Yeh'kinya: The Ancient Egg
+  when turnedin 3527
+  when !turnedin 4787
+  zone Tanaris
+  accept 4787
+
+step The Ancient Egg
+  when onquest 4787
+  zone The Hinterlands
+  tip The egg lies in a cave in Jintha'Alor, the big troll city in the south-east. The city is full of elites, so bring your group.
+  collect 12402 quest 4787.1 @57.6,86.8 -- Ancient Egg
+
+step Yeh'kinya: the egg
+  when complete 4787
+  zone Tanaris
+  turnin 4787
+
+step Yeh'kinya: The God Hakkar
+  when turnedin 4787
+  when !turnedin 3528
+  zone Tanaris
+  tip He gives you the Egg of Hakkar. Keep it in your bags for the Sunken Temple.
+  accept 3528
+
+step The God Hakkar: Sunken Temple
+  when onquest 3528
+  zone Swamp of Sorrows
+  tip You need a group for the Sunken Temple. In the room of the Avatar of Hakkar, use the egg to start the fight. The Bloodkeepers drop blood that puts out the flames. When the Avatar is dead, loot his essence and use it to fill the egg.
+  use 10465 quest 3528.1 @69.9,53.5           -- Egg of Hakkar
+  collect 10662 quest 3528.1 @69.9,53.5       -- Filled Egg of Hakkar
+
+step Yeh'kinya: the filled egg
+  when complete 3528
+  zone Tanaris
+  tip Look at the reward window before you choose.
+  turnin 3528
+
+step Prospector Ironboot: The Lost Tablets of Mosh'aru
+  when turnedin 3528
+  when !turnedin 5065
+  zone Tanaris
+  tip He stands near Yeh'kinya.
+  accept 5065
+
+step The Lost Tablets of Mosh'aru
+  when onquest 5065
+  zone Eastern Plaguelands
+  tip Both tablets are in Zul'Mashar, the troll town in the far north. Bring a friend.
+  collect 12411 quest 5065.1 @63.4,7.8  -- Third Mosh'aru Tablet
+  collect 12412 quest 5065.2 @63.8,10.2 -- Fourth Mosh'aru Tablet
+
+step Prospector Ironboot: the third and fourth tablets
+  when complete 5065
+  zone Tanaris
+  turnin 5065
+
+step Prospector Ironboot: The Final Tablets
+  when turnedin 5065
+  when !turnedin 4788
+  zone Tanaris
+  tip The last two tablets are in Lower Blackrock Spire.
+  accept 4788
+
+# ---------------------------------------------------------------- Pick-ups in Kargath and the Burning Steppes
+
+step Kargath: Warlord Goretooth
+  zone Badlands
+  tip After his first quest you may get a letter in your bags. Right-click it if he doesn't offer Warlord's Command himself.
+  getfp "Kargath" optional
+  accept 98325
+  turnin 98325
+  accept 4903 npc 9077
+
+step Kargath: Lexlort
+  zone Badlands
+  accept 4981
+
+step Kargath: Galamav the Marksman
+  zone Badlands
+  accept 4724
+
+step Flame Crest: Ragged John
+  zone Burning Steppes
+  tip He is in a small cave near Flame Crest, in the north.
+  getfp "Flame Crest" optional
+  accept 4866
+
+step Flame Crest: Kibler
+  zone Burning Steppes
+  tip He is in the same cave. He gives you a cage for the worg pup.
+  accept 4729
+  accept 4862
+
+# ---------------------------------------------------------------- The dungeon
+
+step Lower Blackrock Spire
+  zone Burning Steppes
+  tip A dungeon for a group of five. Take the high portal inside Blackrock Mountain and go down.
+  enter "Blackrock Spire" @32.9,25.3
+
+step The Roughshod Pike
+  zone Burning Steppes
+  tip Cross the bridge after the entrance. The pike leans against the wall behind the Scarshield orcs. You need it later for Urok Doomhowl.
+  collect 12533 @32.9,25.3                    -- Roughshod Pike
+
+step Warosh
+  zone Burning Steppes
+  tip He is an ogre who walks around at the start of Hordemar City, the lower part of the dungeon. Take his quest before you kill Highlord Omokk, because you need Omokk's head for it.
+  accept 4867 npc 10799 @32.9,25.3
+
+step Bijou
+  zone Burning Steppes
+  tip She stands on a ledge above Hordemar City. A ramp in the big purple hall leads up to her.
+  turnin 4981 npc 10257 @32.9,25.3
+  accept 4982 npc 10257 @32.9,25.3
+
+step Bijou's Belongings
+  zone Burning Steppes
+  tip A box in a corner of Hordemar City, the big cave below Bijou. It is not always in the same corner.
+  collect 12345 quest 4982.1 @32.9,25.3       -- Bijou's Belongings
+
+step Bijou: the box
+  zone Burning Steppes
+  turnin 4982 npc 10257 @32.9,25.3
+  accept 4983 npc 10257 @32.9,25.3
+
+step Highlord Omokk
+  zone Burning Steppes
+  tip He leads the ogres. Everyone on Warosh's quest should loot his head.
+  kill 9196 quest 4903.2 @32.9,25.3
+
+step Omokk's Head
+  when onquest 4867
+  zone Burning Steppes
+  collect 12534 @32.9,25.3                    -- Omokk's Head
+
+step The Fifth Mosh'aru Tablet
+  when onquest 4788
+  zone Burning Steppes
+  tip On the altar behind Shadow Hunter Vosh'gajin, in the troll halls.
+  collect 12740 quest 4788.1 @32.9,25.3       -- Fifth Mosh'aru Tablet
+
+step War Master Voone
+  zone Burning Steppes
+  tip He is in the troll halls too.
+  kill 9237 quest 4903.3 @32.9,25.3
+
+step The Sixth Mosh'aru Tablet
+  when onquest 4788
+  zone Burning Steppes
+  tip On the wall behind War Master Voone.
+  collect 12741 quest 4788.2 @32.9,25.3       -- Sixth Mosh'aru Tablet
+
+step The Skitterweb Tunnels: spider eggs
+  when onquest 4862
+  zone Burning Steppes
+  tip You need 15 eggs. Each sac gives one to three, and small spiders may come out. There may not be enough for the whole group in one run.
+  collect 12530 x15 quest 4862.1 @32.9,25.3 optional -- Spire Spider Egg
+  task "I have 15 eggs, or there are none left"
+
+step Mother Smolderweb
+  when onquest 4866
+  zone Burning Steppes
+  tip Let her poison you before she dies, and tell your group not to cure it. You must still be poisoned when you get back to Ragged John.
+  task "I have her poison, or I am leaving this quest for another run"
+
+step Urok Doomhowl
+  when onquest 4867
+  zone Burning Steppes
+  tip Go up the ramp after the spider tunnels to Urok's Tribute Pile, a heap of skulls. Use Omokk's Head there, with the pike in your bags. Several waves of ogres come first, then Urok.
+  use 12534 quest 4867.1 @32.9,25.3           -- Omokk's Head
+  collect 12712 quest 4867.1 @32.9,25.3       -- Warosh's Mojo
+
+step Halycon's lair: a worg pup
+  when onquest 4729
+  zone Burning Steppes
+  tip Use the cage on a living pup before your group kills them all. Damage interrupts it, so clear the other worgs first.
+  use 12262 quest 4729.1 @32.9,25.3           -- Empty Worg Pup Cage
+  collect 12263 quest 4729.1 @32.9,25.3       -- Caged Worg Pup
+
+step Halycon
+  zone Burning Steppes
+  tip Another boss, Gizrul the Slavener, comes when Halycon dies.
+  kill 10220 quest 4724.1 @32.9,25.3
+
+step Overlord Wyrmthalak
+  zone Burning Steppes
+  tip The last boss. More orcs join him during the fight.
+  kill 9568 quest 4903.1 @32.9,25.3
+
+step Important Blackrock Documents
+  zone Burning Steppes
+  tip They are not always in the same place. Look beside Omokk, Voone, Wyrmthalak and Urok's Tribute Pile.
+  complete 4903 @32.9,25.3
+
+step Warosh: the mojo
+  when complete 4867
+  zone Burning Steppes
+  tip Go back to him before you leave the dungeon.
+  turnin 4867 npc 10799 @32.9,25.3
+
+# ---------------------------------------------------------------- Hand-ins
+
+step Ragged John: Mother's Milk
+  when onquest 4866
+  zone Burning Steppes
+  tip Go to him right after the run, while the poison is still on you, and talk to him. If it has worn off, you need another run.
+  complete 4866 @65.1,23.7
+  turnin 4866
+
+step Kibler: the worg pup
+  when complete 4729
+  zone Burning Steppes
+  turnin 4729
+
+step Kibler: the spider eggs
+  when complete 4862
+  zone Burning Steppes
+  turnin 4862
+
+step Kargath: Lexlort: the report
+  zone Badlands
+  turnin 4983
+
+step Kargath: Galamav: Halycon
+  when complete 4724
+  zone Badlands
+  tip You choose one of three chest pieces.
+  turnin 4724
+
+step Kargath: Warlord Goretooth: the bosses
+  when complete 4903
+  zone Badlands
+  tip You choose one of five rewards. Then he sends you to Orgrimmar.
+  turnin 4903
+
+step Kargath: Eitrigg's Wisdom
+  when turnedin 4903
+  when !turnedin 4941
+  zone Badlands
+  accept 4941
+
+step Eitrigg
+  when onquest 4941
+  zone Orgrimmar
+  tip He is in Thrall's room in the Valley of Wisdom. Talk to him until he has told you everything.
+  complete 4941 @34.3,39.1
+
+step Thrall
+  when onquest 4941
+  zone Orgrimmar
+  tip His next quest needs Upper Blackrock Spire. The guide Onyxia's Lair Attunement goes on from here.
+  turnin 4941
+
+# ---------------------------------------------------------------- The tablets: hand-in
+
+step Prospector Ironboot: the final tablets
+  when complete 4788
+  zone Tanaris
+  turnin 4788
+
+step Prospector Ironboot: Confront Yeh'kinya
+  when turnedin 4788
+  when !turnedin 8181
+  zone Tanaris
+  accept 8181
+
+step Yeh'kinya: the cloak
+  when onquest 8181
+  zone Tanaris
+  tip You choose one of two cloaks.
+  turnin 8181
+
+step Prospector Ironboot: The Hand of Rastakhan
+  when turnedin 8181
+  when !turnedin 8182
+  zone Tanaris
+  tip Optional: a message for the trolls in the north of Stranglethorn Vale.
+  accept 8182 optional
+  task "I took it, or I am skipping it"
+
+step Molthor
+  when onquest 8182
+  zone Stranglethorn Vale
+  tip He is on Yojamba Isle, off the north-west coast.
+  turnin 8182
