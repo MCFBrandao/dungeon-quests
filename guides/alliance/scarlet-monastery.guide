@@ -1,0 +1,464 @@
+guide dungeon-quests/alliance/scarlet-monastery
+title Scarlet Monastery
+category Dungeons
+folder Alliance · 40-50
+faction Alliance
+levels 34-46
+zone Stormwind City
+coords live
+keywords Scarlet Monastery, SM, Graveyard, Library, Armory, Cathedral, Tirisfal Glades, In the Name of the Light, Raleigh the Devout, Down the Scarlet Path, Brother Anton, Brother Crowley, Mythology of the Titans, Librarian Mae Paledust, Past Due, Magus Olvek, Arcanist Doan, The Lost Magic of the Runemasters, Houndmaster Loksey, Herod, Scarlet Commander Mograine, High Inquisitor Whitemane, The Scarlet Key, Aeonas the Vindicated, Pauldrons of Vindication, The Broken Hammer, Cloak of the Divine Storm, Rituals of Power, Mage's Wand, The Eye of Bhossca, Ruby-Adorned Blade
+reward item 6829 6830 6831 11262
+reward item 7746
+reward item 276898 276899
+reward item 277236
+reward item 7514 11263 7513
+reward item 277246
+why All Alliance quests of the four Scarlet Monastery wings, with the wing on each quest and the Paladin, Mage and Rogue chains.
+
+# The level 30-46 dungeon in Tirisfal Glades, with four wings: Graveyard, Library, Armory and Cathedral.
+# Purchases: 1 Jade for Mages and Flash Powder for Rogues, both only for their optional chains.
+# Wing of each quest:
+#   Library: Mythology of the Titans (1050), Past Due (96800, new in Forever), Rituals of Power (1951, Mages).
+#   Library, Armory and Cathedral: In the Name of the Light (1053). Before it: 6141, 261, 1052.
+#   Cathedral: A Brother In Need (79946), By The Light's Grace (79963), Aeonas the Vindicated (79970), all for Paladins.
+#   Graveyard and Library: The Eye of Bhossca (78676, Rogues, alone).
+#   The Graveyard has no Alliance quest for a group.
+# Class chains (optional):
+#   Paladins, from 35: A Strange Artifact (78088 to 78093, from 22), then 96438, 79939, 79940, 96449, 79945 and the three in the
+#   Cathedral. Some Good News (81762) follows at level 45 and doesn't need the dungeon, so the guide stops before it.
+#   Mages: 1947, 1949, 1950, 1951, 1948 and 1952. Rogues: 78261, 78270, 78307, then 78676 and 78699.
+# Sources: https://www.warcrafttavern.com/forever/guides/scarlet-monastery-quests/ (quests, where the books are)
+#          https://www.destructoid.com/whats-new-in-wow-forevers-scarlet-monastery-quests-and-order-guide/ (what is new, the wings)
+#          https://www.icy-veins.com/wow-forever/scarlet-monastery-cathedral-quests and scarlet-monastery-graveyard-quests
+#          https://www.wowhead.com/forever/guide/dungeons/every-dungeon-quest-location (quests)
+#          https://dailyrespawn.com/article/how-to-get-the-pauldrons-of-vindication-as-a-paladin-in-wow-forever-aeonas-quest,
+#          https://talentsforever.com/quests/broken-hammer and Wowhead's comments on quest 79945 (the Paladin chain)
+#          Polestar's forever-db (quest, giver and item ids), data/codex/entrances.json and attunements.json (the four doors, the
+#          key), and its own guides for the class chains
+# Things inside have no map position, so the arrow leads to the door of their wing.
+
+# ---------------------------------------------------------------- Minimum level
+# 34: the highest level a main quest here asks for (In the Name of the Light).
+
+step Minimum level
+  zone Stormwind City
+  tip You need level 34 to take the main quests, and the guide goes on by itself once you reach it. The wings are for different levels: Graveyard 30 to 38, Library 33 to 41, Armory 36 to 44 and Cathedral 38 to 46.
+  level 34
+
+# ---------------------------------------------------------------- Purchases
+
+step Mages: Auction House
+  only Mage
+  when !turnedin 1952
+  zone Stormwind City
+  tip Only for the optional Mage's Wand chain. Skip this step if you don't want the wand.
+  auction 1529 x1                     -- Jade
+
+step Rogues: vendor
+  only Rogue
+  when !turnedin 78261
+  zone Stormwind City
+  tip Optional: Vanish uses Flash Powder and helps in the solo jobs at the end of this guide.
+  buy 5140 x5 npc 1326 optional       -- Flash Powder, from Sloan McCoy
+  task "I have Flash Powder, or I don't need it"
+
+# ---------------------------------------------------------------- Pick-ups
+
+step Paladins: The Strange Orb
+  only Paladin
+  when !turnedin 78088
+  zone Darkshore
+  tip Optional: this long chain leads to the Pauldrons of Vindication and ends in the Cathedral. It also gives a cloak on the way. Skip this step if you don't want it. The orb is at the top of the Tower of Althalaxx: right-click what it gives you.
+  accept 78088 @56.2,26.5
+
+step Paladins: Delgren the Purifier
+  only Paladin
+  when onquest 78088
+  zone Ashenvale
+  tip He is at Maestra's Post, just south of Darkshore.
+  turnin 78088
+  accept 78089
+
+step Paladins: Katherine the Pure
+  only Paladin
+  when onquest 78089
+  zone Stormwind City
+  tip She is in the Cathedral of Light.
+  turnin 78089
+  accept 78090
+
+step Paladins: Ursula Deline
+  only Paladin
+  when onquest 78090
+  zone Stormwind City
+  tip In the cellar of the Slaughtered Lamb, in the Mage Quarter.
+  turnin 78090
+  accept 78091
+
+step Paladins: Summoner's Salt
+  only Paladin
+  when onquest 78091
+  zone Redridge Mountains
+  tip The Blackrock orcs in the north-west of Redridge drop it. The camps east of Lakeshire have elites.
+  collect 209778 quest 78091.1 @23.5,12.0
+
+step Paladins: Ursula Deline: the salt
+  only Paladin
+  when onquest 78091
+  zone Stormwind City
+  turnin 78091
+  accept 78092
+
+step Paladins: Motes of Mannoroth
+  only Paladin
+  when onquest 78092
+  zone Ashenvale
+  tip The demons in Demon Fall Canyon drop them, in the south-east of Ashenvale.
+  collect 209779 quest 78092.1
+
+step Paladins: The Spear of Mannoroth
+  only Paladin
+  when onquest 78092
+  zone Ashenvale
+  tip At the east end of the canyon. The Shattered Orb beside the spear gives the next quest.
+  turnin 78092
+  accept 78093
+
+step Paladins: Return to Delgren
+  only Paladin
+  when onquest 78093
+  zone Ashenvale
+  tip At Maestra's Post again. You get the Cloak of the Divine Storm.
+  turnin 78093
+
+step Paladins: Battle at the Mannoroc Coven
+  only Paladin
+  when level>=35
+  when turnedin 78093
+  when !turnedin 96438
+  zone Stormwind City
+  tip Optional: Katherine the Pure, in the Cathedral of Light, has the next part from level 35.
+  accept 96438
+
+step Brother Crowley
+  when !turnedin 6141
+  zone Stormwind City
+  tip He is below the Cathedral of Light. He sends you to Brother Anton in Desolace.
+  accept 6141
+
+step Mages: Journey to the Marsh
+  only Mage
+  when !turnedin 1947
+  zone Stormwind City
+  tip Optional: this chain gives you a wand and needs a book from the Library. Skip this step if you don't want it. Jennea Cannon is at the top of the Wizard's Sanctum, in the Mage Quarter.
+  accept 1947 npc 5497
+
+step Mages: Tabetha
+  only Mage
+  when onquest 1947
+  zone Dustwallow Marsh
+  tip She lives in a cottage in the marsh, west of Theramore. Come from the west, because elites walk on the east side of her farm.
+  turnin 1947
+  accept 1949
+  accept 1948
+
+step Mages: Magus Tirth
+  only Mage
+  when onquest 1949
+  zone Thousand Needles
+  tip He is at the race track in the Shimmering Flats.
+  turnin 1949
+  accept 1950
+
+step Mages: "Plucky" Johnson
+  only Mage
+  when onquest 1950
+  zone Thousand Needles
+  tip A small chicken at the foot of the lookout tower. Target him and type /beckon. He turns human for a moment: talk to him and ask for the phrase.
+  talk 6626 quest 1950.1 @79.6,75.6
+
+step Mages: Rituals of Power
+  only Mage
+  when onquest 1950
+  zone Thousand Needles
+  tip The book for this quest is in the Library.
+  turnin 1950
+  accept 1951
+
+step Mages: the Bolt Charged Bramble
+  only Mage
+  when onquest 1948
+  when !complete 1948
+  zone Arathi Highlands
+  tip Get 10 Witherbark Totem Sticks from the Witherbark trolls in the south-east. Then clear the three elementals at the Circle of Outer Binding, use a stick at the middle stone, wait ten seconds and click the bramble. If you die first, you need ten more sticks.
+  collect 7273 x10                    -- Witherbark Totem Stick
+  use 7273 quest 1948.2 @52.04,50.74
+
+step Librarian Mae Paledust
+  zone Ironforge
+  tip She is in the Hall of Explorers. Her book is in the Library.
+  accept 1050
+
+step Brother Anton
+  when !turnedin 261
+  zone Desolace
+  tip He is at Nijel's Point.
+  getfp "Nijel's Point" optional
+  turnin 6141
+  accept 261
+
+step Paladins: The Broken Warhammer
+  only Paladin
+  when onquest 96438
+  zone Desolace
+  tip It lies on the ground at the Mannoroc Coven, in the south of Desolace.
+  turnin 96438 object 423703 @52.7,84.8
+  accept 79939 object 423703 @52.7,84.8
+
+step Paladins: The Torn Letter
+  only Paladin
+  when onquest 79939
+  zone Desolace
+  tip The Burning Blade Summoners around the coven drop it. It can take a while.
+  collect 216956 npc 4668 @52.7,84.8  -- Torn Letter
+
+step Undead Ravagers
+  when !turnedin 261
+  zone Desolace
+  tip They roam the Valley of Bones, in the south of Desolace. Stay on its western edge, because there are elites further east.
+  kill 11561 x30 quest 261.1 @58.3,90.2
+
+step Brother Anton: the letter
+  when !turnedin 1052
+  when !onquest 1052
+  zone Desolace
+  turnin 261
+  accept 1052
+
+step Paladins: Katherine and the hammer
+  only Paladin
+  when onquest 79939,79940
+  zone Stormwind City
+  tip Hear her whole story: A Lost Brother starts and ends with her.
+  turnin 79939
+  accept 79940
+  turnin 79940
+
+step Paladins: Harold Riggs
+  only Paladin
+  when turnedin 79940
+  when !turnedin 96449
+  zone Wetlands
+  tip The fishing trainer in Menethil Harbor. He may not have a quest mark above him, so talk to him anyway.
+  accept 96449
+
+step Paladins: Newman's Landing
+  only Paladin
+  when onquest 96449
+  zone Wetlands
+  tip Click Harold's Old Dinghy by the docks. It takes you to Newman's Landing, where a dead crusader lies on the dock. An elite assassin of level 40 attacks you there, so heal up first. The assassin drops the orders: right-click them.
+  turnin 96449 npc 217957 @9.6,62.3
+  accept 79945 item 216610 @9.6,62.3
+
+step Paladins: A Brother In Need
+  only Paladin
+  when onquest 79945
+  zone Stormwind City
+  tip Another boat under the dock takes you back to Menethil Harbor. This quest is in the Cathedral.
+  turnin 79945
+  accept 79946
+
+step Raleigh the Devout
+  zone Hillsbrad Foothills
+  tip He is upstairs in the inn in Southshore. His targets are in the Library, the Armory and the Cathedral.
+  getfp "Southshore" optional
+  turnin 1052
+  accept 1053
+
+step Magus Olvek
+  zone Alterac Mountains
+  tip He is at the Silver Enclave camp, on the west side of Dalaran. His book is in the Library.
+  accept 96800
+
+# ---------------------------------------------------------------- The dungeon, wing by wing
+
+step To Tirisfal Glades
+  when !zone "Tirisfal Glades"
+  zone Tirisfal Glades
+  tip From Dalaran, swim north across Lordamere Lake into Tirisfal Glades. Keep away from the Undercity and its guards.
+  enter "Tirisfal Glades" @63.2,67.5
+
+step Scarlet Monastery
+  zone Tirisfal Glades
+  tip A dungeon for a group of five, in the north-east of Tirisfal Glades. The four wings have their own doors in the courtyard. The Graveyard has no Alliance quest for a group, so start with the Library.
+  enter "Scarlet Monastery" @85.3,32.1
+
+step Library: Houndmaster Loksey
+  zone Tirisfal Glades
+  tip Wing: Library. The first boss, with his dogs. This is for In the Name of the Light.
+  kill 3974 quest 1053.4 @85.3,32.1
+
+step Library: Mythology of the Titans
+  zone Tirisfal Glades
+  tip Wing: Library. The book lies on the floor of a hallway, under a window. It comes back after someone takes it, so everyone can have it.
+  collect 5536 quest 1050.1 @85.3,32.1
+
+step Library: Rituals of Power
+  only Mage
+  when onquest 1951
+  zone Tirisfal Glades
+  tip Wing: Library. A thick blue book on the left shelf at the end of the last long hallway, just before Doan's room.
+  collect 7274 quest 1951.1 @85.3,32.1
+
+step Library: Arcanist Doan
+  zone Tirisfal Glades
+  tip Wing: Library. The last boss of the wing. He drops the book for Past Due. Run away from him when he shields himself, because he explodes.
+  collect 273169 quest 96800.1 @85.3,32.1
+
+step The Scarlet Key
+  when !has 7146
+  zone Tirisfal Glades
+  tip Wing: Library. The key is in the chest in Doan's room. It opens the doors of the Armory and the Cathedral, and one key is enough for the group.
+  collect 7146 @85.3,32.1 optional
+  task "I have the key, or someone in my group has it"
+
+step Armory: Herod
+  zone Tirisfal Glades
+  tip Wing: Armory. The last boss of the wing. Run away from him while he whirls, and be ready for the trainees who come when he dies.
+  kill 3975 quest 1053.3 @85.6,31.6
+
+step Cathedral: Mograine and Whitemane
+  zone Tirisfal Glades
+  tip Wing: Cathedral. When Mograine falls, Whitemane comes out and brings him back to life. You need both kills.
+  kill 3976 quest 1053.2 @85.3,30.7    -- Scarlet Commander Mograine
+  kill 3977 quest 1053.1 @85.3,30.7    -- High Inquisitor Whitemane
+
+step Cathedral: Aeonas
+  only Paladin
+  when onquest 79946,79963
+  zone Tirisfal Glades
+  tip Wing: Cathedral. He is in the room behind Whitemane. Take his quest, heal him to full health with your own spells, then talk to him again.
+  turnin 79946 npc 217996 @85.3,30.7
+  accept 79963 npc 217996 @85.3,30.7
+  turnin 79963 npc 217996 @85.3,30.7
+  accept 79970 npc 217996 @85.3,30.7
+
+# ---------------------------------------------------------------- Hand-ins
+
+step Magus Olvek: Past Due
+  when complete 96800
+  zone Alterac Mountains
+  tip You choose one of two rewards.
+  turnin 96800
+
+step Raleigh the Devout: In the Name of the Light
+  when complete 1053
+  zone Hillsbrad Foothills
+  tip You choose one of four rewards.
+  turnin 1053
+
+step Librarian Mae Paledust: the book
+  when complete 1050
+  zone Ironforge
+  turnin 1050
+
+step Paladins: Aeonas the Vindicated
+  only Paladin
+  when onquest 79970
+  zone Stormwind City
+  tip He is now in the Cathedral of Light. You get the Pauldrons of Vindication. He has another quest at level 45, which doesn't need this dungeon.
+  turnin 79970
+
+step Mages: Tabetha's wand
+  only Mage
+  when complete 1951
+  zone Dustwallow Marsh
+  tip Hand in both quests, wait a few seconds for her ritual, then talk to her again and choose your wand.
+  turnin 1951
+  turnin 1948
+  accept 1952
+  turnin 1952
+
+# ---------------------------------------------------------------- Rogues, alone
+
+step Rogues: C's dead drop
+  only Rogue
+  when !turnedin 78261
+  zone Silverpine Forest
+  tip Optional, and done alone. Skip this step if you don't want it. The Dead Drop is a chest in a house just outside Pyrewood Village, south of Shadowfang Keep. This first job is in the keep, and it opens the one in the Scarlet Monastery.
+  accept 78261 object 410369
+
+step Rogues: Veenix
+  only Rogue
+  when onquest 78261
+  when !complete 78261
+  when !turnedin 78270
+  zone Stonetalon Mountains
+  tip Veenix is among the Venture Co. in Windshear Crag, in the east of Stonetalon, and is friendly to both factions. Pick Pocket the Loggers around him for the order: killing them doesn't give it. He gives you a charge that opens the gate to the courtyard.
+  collect 210187 x1 "Pick Pocket a Venture Co. Logger for a Venture Co. Work Order"
+  talk 4086
+  turnin 78270 direct reward 210186 "Breaching Charge"
+
+step Rogues: The Horn of Xelthos
+  only Rogue
+  when onquest 78261
+  zone Silverpine Forest
+  tip Go into Shadowfang Keep alone and stealthed, with a free bag slot. Use the charge on the gate. Pick Pocket the sister in the dining hall, then the brother in the room to the right at the top of the stairs. Combine their half-keys in a safe spot, because that breaks stealth. The key opens the chest in the stables.
+  use 210186 quest 78261.1 optional @44.8,67.8
+  use 210213 quest 78261.1 optional @44.8,67.8
+  collect 210183 quest 78261.1 @44.8,67.8 -- Horn of Xelthos
+
+step Rogues: Back to the dead drop
+  only Rogue
+  when complete 78261
+  zone Silverpine Forest
+  tip Hand in the horn at the same chest.
+  turnin 78261 object 410369
+
+step Rogues: C's payment
+  only Rogue
+  when turnedin 78261
+  when !turnedin 78307
+  zone Silverpine Forest
+  tip The payment is a second hand-in at the same chest. It can take from 15 minutes to 2 hours to appear, so don't repeat the dungeon.
+  turnin 78307 object 410369 direct reward 277210 -- Pyrewood Signet Ring
+
+step Rogues: C's next job
+  only Rogue
+  when turnedin 78307
+  when !turnedin 78676
+  zone Silverpine Forest
+  tip Optional: visit a capital city first and read C's letter in your mailbox. After that, the Dead Drop offers the job. Skip this step if you don't want it.
+  accept 78676 object 410369
+
+step Rogues: The disguise
+  only Rogue
+  when onquest 78676
+  when !complete 78676
+  zone Tirisfal Glades
+  tip Leave your group. The Scarlet Initiate's Uniform is in the Supply Locker in the stables behind the monastery. Stealth and suspicious actions take it off, so you need it again each time you change wings.
+  collect 210955 @82.6,33.8           -- Scarlet Initiate's Uniform
+  equip 210955
+
+step Rogues: The Eye of Bhossca
+  only Rogue
+  when onquest 78676
+  zone Tirisfal Glades
+  tip Wings: Graveyard and Library. In the first big room of the Graveyard, Pick Pocket a Scarlet Scryer or Crier for the Scryer's Key. In the Library, it opens the Personal Letterbox in the Athenaeum: read the message.
+  tip Go back to the Graveyard and sit on both benches between the two statues. Take the Reliquary Key from the stone coffer, which an elite guards. It opens the locked reliquary in the Library, where the eye is.
+  collect 210953 quest 78676.1 @85.3,32.1
+
+step Rogues: hand in the eye
+  only Rogue
+  when complete 78676
+  zone Silverpine Forest
+  turnin 78676 object 410369
+
+step Rogues: C's second payment
+  only Rogue
+  when turnedin 78676
+  when !turnedin 78699
+  zone Silverpine Forest
+  tip The payment comes later, after another letter in a capital city's mailbox. You get the Ruby-Adorned Blade.
+  accept 78699 object 410369
+  turnin 78699 object 410369 reward 277246

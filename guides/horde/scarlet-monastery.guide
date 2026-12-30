@@ -1,0 +1,415 @@
+guide dungeon-quests/horde/scarlet-monastery
+title Scarlet Monastery
+category Dungeons
+folder Horde · 40-50
+faction Horde
+levels 33-46
+zone Undercity
+coords live
+keywords Scarlet Monastery, SM, Graveyard, Library, Armory, Cathedral, Tirisfal Glades, Into The Scarlet Monastery, Varimathras, Hearts of Zeal, Master Apothecary Faranell, Kraul Guano, Compendium of the Fallen, Sage Truthseeker, Vorrel's Revenge, Vorrel Sengutz, Monika Sengutz, Nancy Vishas, Test of Lore, Test of Faith, Test of Endurance, Test of Strength, Dorn Plainstalker, Braug Dimspirit, Parqual Fintallas, Beginnings of the Undead Threat, Final Passage, Houndmaster Loksey, Arcanist Doan, Herod, Scarlet Commander Mograine, High Inquisitor Whitemane, The Scarlet Key, Rituals of Power, Mage's Wand, The Eye of Bhossca, Ruby-Adorned Blade
+reward item 6802 6803 10711
+reward item 7747 17508 7749
+reward item 7750 4643
+reward item 7751
+reward item 6804 6806
+reward item 7514 11263 7513
+reward item 277246
+why All Horde quests of the four Scarlet Monastery wings, with the wing on each quest and the Mage and Rogue chains.
+
+# The level 30-46 dungeon in Tirisfal Glades, with four wings: Graveyard, Library, Armory and Cathedral.
+# Purchases: 1 Jade for Mages and Flash Powder for Rogues, both only for their optional chains.
+# Wing of each quest:
+#   Graveyard: Vorrel's Revenge (1051), taken inside and finished in the Alterac Mountains.
+#   Library: Compendium of the Fallen (1049, not for Undead), Test of Lore (1160), Rituals of Power (1951, Mages).
+#   Library, Armory and Cathedral: Into The Scarlet Monastery (1048).
+#   Any wing: Hearts of Zeal (1113). Before it: Going, Going, Guano! (1109), which needs Razorfen Kraul.
+#   Graveyard and Library: The Eye of Bhossca (78676, Rogues, alone).
+# Before Test of Lore: 1149, 1150, 1151, 1152, 1154, 6627, 1159. After it: 6628 and Final Passage (1394), which gives the reward.
+# Class chains (optional): Mages: 1947, 1949, 1950, 1951, 1948 and 1952. Rogues: 78261, 78270, 78307, then 78676 and 78699.
+# The sources list no new Forever quest for the Horde here.
+# Sources: https://www.warcrafttavern.com/forever/guides/scarlet-monastery-quests/ (quests, where the books are)
+#          https://www.destructoid.com/whats-new-in-wow-forevers-scarlet-monastery-quests-and-order-guide/ (what is new, the wings)
+#          https://www.icy-veins.com/wow-forever/scarlet-monastery-cathedral-quests and scarlet-monastery-graveyard-quests
+#          https://www.wowhead.com/forever/guide/dungeons/every-dungeon-quest-location (quests)
+#          Polestar's forever-db (quest, giver and item ids), data/codex/entrances.json and attunements.json (the four doors, the
+#          key), and its own guides for the class chains
+# Things inside have no map position, so the arrow leads to the door of their wing.
+
+# ---------------------------------------------------------------- Minimum level
+# 33: the highest level a main quest here asks for (Into The Scarlet Monastery).
+
+step Minimum level
+  zone Undercity
+  tip You need level 33 to take the main quests, and the guide goes on by itself once you reach it. The wings are for different levels: Graveyard 30 to 38, Library 33 to 41, Armory 36 to 44 and Cathedral 38 to 46.
+  level 33
+
+# ---------------------------------------------------------------- Purchases
+
+step Mages: Auction House
+  only Mage
+  when !turnedin 1952
+  zone Undercity
+  tip Only for the optional Mage's Wand chain. Skip this step if you don't want the wand.
+  auction 1529 x1                     -- Jade
+
+step Rogues: vendor
+  only Rogue
+  when !turnedin 78261
+  zone Undercity
+  tip Optional: Vanish uses Flash Powder and helps in the solo jobs at the end of this guide.
+  buy 5140 x5 npc 4585 optional       -- Flash Powder, from Ezekiel Graves
+  task "I have Flash Powder, or I don't need it"
+
+# ---------------------------------------------------------------- Pick-ups
+
+step Varimathras
+  zone Undercity
+  tip He is in the Royal Quarter. His targets are in the Library, the Armory and the Cathedral.
+  accept 1048
+
+step Master Apothecary Faranell
+  when !turnedin 1109
+  zone Undercity
+  tip He is in the Apothecarium. This quest needs a run of Razorfen Kraul, and it opens Hearts of Zeal. Skip this step if you don't want to go there.
+  accept 1109
+
+step Mages: Journey to the Marsh
+  only Mage
+  when !turnedin 1947
+  zone Undercity
+  tip Optional: this chain gives you a wand and needs a book from the Library. Skip this step if you don't want it. Anastasia Hartwell is in the Magic Quarter.
+  accept 1947 npc 4568
+
+step Mages: Tabetha
+  only Mage
+  when onquest 1947
+  zone Dustwallow Marsh
+  tip She lives in a cottage in the marsh, west of Theramore. Come from the west, because elites walk on the east side of her farm.
+  turnin 1947
+  accept 1949
+  accept 1948
+
+step Mages: Magus Tirth
+  only Mage
+  when onquest 1949
+  zone Thousand Needles
+  tip He is at the race track in the Shimmering Flats.
+  turnin 1949
+  accept 1950
+
+step Mages: "Plucky" Johnson
+  only Mage
+  when onquest 1950
+  zone Thousand Needles
+  tip A small chicken at the foot of the lookout tower. Target him and type /beckon. He turns human for a moment: talk to him and ask for the phrase.
+  talk 6626 quest 1950.1 @79.6,75.6
+
+step Mages: Rituals of Power
+  only Mage
+  when onquest 1950
+  zone Thousand Needles
+  tip The book for this quest is in the Library.
+  turnin 1950
+  accept 1951
+
+step Mages: the Bolt Charged Bramble
+  only Mage
+  when onquest 1948
+  when !complete 1948
+  zone Arathi Highlands
+  tip Get 10 Witherbark Totem Sticks from the Witherbark trolls in the south-east. Then clear the three elementals at the Circle of Outer Binding, use a stick at the middle stone, wait ten seconds and click the bramble. If you die first, you need ten more sticks.
+  collect 7273 x10                    -- Witherbark Totem Stick
+  use 7273 quest 1948.2 @52.04,50.74
+
+step Sage Truthseeker
+  only !Undead
+  zone Thunder Bluff
+  tip He is not for Undead players. His book is in the Library.
+  accept 1049
+
+step Dorn Plainstalker: Test of Faith
+  when !turnedin 1149
+  zone Thousand Needles
+  tip He is on the mesa just north-east of Freewind Post, across the rope bridges. His chain leads to the Library and ends with a reward. The quest puts you on a high cliff: walk to the end of the wooden planks and step off there. You land safely.
+  accept 1149
+  complete 1149 @26.43,32.93 era
+  turnin 1149
+
+step Dorn Plainstalker: Test of Endurance
+  when !turnedin 1150
+  zone Thousand Needles
+  accept 1150
+
+step Grenka Bloodscreech
+  when !turnedin 1150
+  zone Thousand Needles
+  tip She is in Roguefeather Den, west of Freewind Post.
+  collect 5843 quest 1150.1           -- Grenka's Claw
+
+step Dorn Plainstalker: Test of Strength
+  when !turnedin 1151
+  zone Thousand Needles
+  turnin 1150
+  accept 1151
+
+step Rok'Alim the Pounder
+  when !turnedin 1151
+  zone Thousand Needles
+  tip An elite in the west of the canyon. Bring a friend.
+  collect 5844 quest 1151.1           -- Fragments of Rok'Alim
+
+step Dorn Plainstalker: Test of Lore
+  when !turnedin 1152
+  zone Thousand Needles
+  turnin 1151
+  accept 1152
+
+step Going, Going, Guano!
+  when onquest 1109
+  zone The Barrens
+  tip The bats in Razorfen Kraul drop it. Our Razorfen Kraul guide has the other quests there.
+  collect 5801 quest 1109.1 @42.9,90.2
+
+step Braug Dimspirit
+  when !turnedin 1152
+  zone Stonetalon Mountains
+  tip He is in a cave in Windshear Crag, in the east of the zone.
+  turnin 1152
+  accept 1154
+
+step The Legacy of the Aspects
+  when !turnedin 1154
+  zone Ashenvale
+  tip The book is on a podium inside the Dor'Danil Barrow Den, in the south-east of Ashenvale.
+  collect 5860 quest 1154.1 @75.6,74.4
+
+step Braug Dimspirit: his question
+  when !turnedin 1159
+  when !onquest 1159
+  zone Stonetalon Mountains
+  tip The right answer is Neltharion. A wrong answer sends you to the Barrens.
+  turnin 1154
+  accept 6627
+  talk 4489 quest 6627.1
+  turnin 6627
+  accept 1159
+
+step Parqual Fintallas
+  zone Undercity
+  tip He is in the Apothecarium. His book is in the Library.
+  turnin 1159
+  accept 1160
+
+step Master Apothecary Faranell: Hearts of Zeal
+  when complete 1109
+  zone Undercity
+  turnin 1109
+
+step Hearts of Zeal
+  when turnedin 1109
+  when !turnedin 1113
+  zone Undercity
+  tip Master Apothecary Faranell wants 20 hearts. The Scarlet mobs of any wing drop them.
+  accept 1113
+
+# ---------------------------------------------------------------- The dungeon, wing by wing
+
+step Scarlet Monastery
+  zone Tirisfal Glades
+  tip A dungeon for a group of five, in the north-east of Tirisfal Glades. The four wings have their own doors in the courtyard. Start with the Graveyard.
+  enter "Scarlet Monastery" @84.9,30.7
+
+step Graveyard: Vorrel Sengutz
+  zone Tirisfal Glades
+  tip Wing: Graveyard. He is on a torture rack in the room of the first boss, Interrogator Vishas. You finish his quest outside, after the dungeon.
+  accept 1051 npc 3981 @84.9,30.7
+
+step Library: Houndmaster Loksey
+  zone Tirisfal Glades
+  tip Wing: Library. The first boss, with his dogs. This is for Into The Scarlet Monastery.
+  kill 3974 quest 1048.4 @85.3,32.1
+
+step Library: Test of Lore
+  zone Tirisfal Glades
+  tip Wing: Library. Beginnings of the Undead Threat is on a table in a small room beside a hallway with a red carpet, past the courtyard.
+  collect 5861 quest 1160.1 @85.3,32.1
+
+step Library: Compendium of the Fallen
+  only !Undead
+  zone Tirisfal Glades
+  tip Wing: Library. The book is on a shelf in the corner room between the last two hallways.
+  collect 5535 quest 1049.1 @85.3,32.1
+
+step Library: Rituals of Power
+  only Mage
+  when onquest 1951
+  zone Tirisfal Glades
+  tip Wing: Library. A thick blue book on the left shelf at the end of the last long hallway, just before Doan's room.
+  collect 7274 quest 1951.1 @85.3,32.1
+
+step The Scarlet Key
+  when !has 7146
+  zone Tirisfal Glades
+  tip Wing: Library. The key is in the chest in the room of Arcanist Doan, the last boss. Run away from him when he shields himself, because he explodes. It opens the doors of the Armory and the Cathedral, and one key is enough for the group.
+  collect 7146 @85.3,32.1 optional
+  task "I have the key, or someone in my group has it"
+
+step Armory: Herod
+  zone Tirisfal Glades
+  tip Wing: Armory. The last boss of the wing. Run away from him while he whirls, and be ready for the trainees who come when he dies.
+  kill 3975 quest 1048.3 @85.6,31.6
+
+step Cathedral: Mograine and Whitemane
+  zone Tirisfal Glades
+  tip Wing: Cathedral. When Mograine falls, Whitemane comes out and brings him back to life. You need both kills.
+  kill 3976 quest 1048.2 @85.3,30.7    -- Scarlet Commander Mograine
+  kill 3977 quest 1048.1 @85.3,30.7    -- High Inquisitor Whitemane
+
+step Before you leave: Hearts of Zeal
+  when onquest 1113
+  zone Tirisfal Glades
+  tip Wings: all four. The Scarlet mobs drop the hearts, and so do the ones outside the monastery. Kill more if you are short of 20.
+  collect 5805 x20 quest 1113.1 @84.9,30.7 optional
+  task "I have 20 hearts, or I am leaving without them"
+
+# ---------------------------------------------------------------- Hand-ins
+
+step Varimathras: hand in
+  when complete 1048
+  zone Undercity
+  tip You choose one of three rewards.
+  turnin 1048
+
+step Master Apothecary Faranell: the hearts
+  when complete 1113
+  zone Undercity
+  turnin 1113
+
+step Parqual Fintallas: the book
+  when onquest 1160,6628
+  zone Undercity
+  tip Talk to him and hear his whole story.
+  turnin 1160
+  accept 6628
+  talk 4488 quest 6628.1
+  turnin 6628
+  accept 1394
+
+step Nancy Vishas
+  when onquest 1051
+  zone Alterac Mountains
+  tip An elite of level 33, in a house on the shore of Lordamere Lake. She drops Vorrel's Wedding Ring.
+  collect 5538 quest 1051.1
+
+step Monika Sengutz
+  when onquest 1051
+  zone Hillsbrad Foothills
+  tip She is in Tarren Mill. You get boots, and you choose a cape or shoulders.
+  turnin 1051
+
+step Sage Truthseeker: the compendium
+  only !Undead
+  when complete 1049
+  zone Thunder Bluff
+  tip You choose one of three rewards.
+  turnin 1049
+
+step Dorn Plainstalker: Final Passage
+  when onquest 1394
+  zone Thousand Needles
+  tip You choose one of two rewards.
+  turnin 1394
+
+step Mages: Tabetha's wand
+  only Mage
+  when complete 1951
+  zone Dustwallow Marsh
+  tip Hand in both quests, wait a few seconds for her ritual, then talk to her again and choose your wand.
+  turnin 1951
+  turnin 1948
+  accept 1952
+  turnin 1952
+
+# ---------------------------------------------------------------- Rogues, alone
+
+step Rogues: C's dead drop
+  only Rogue
+  when !turnedin 78261
+  zone Silverpine Forest
+  tip Optional, and done alone. Skip this step if you don't want it. The Dead Drop is a chest in a house just outside Pyrewood Village, south of Shadowfang Keep. This first job is in the keep, and it opens the one in the Scarlet Monastery.
+  accept 78261 object 410369
+
+step Rogues: Veenix
+  only Rogue
+  when onquest 78261
+  when !complete 78261
+  when !turnedin 78270
+  zone Stonetalon Mountains
+  tip Veenix is among the Venture Co. in Windshear Crag, in the east of Stonetalon, and is friendly to both factions. Pick Pocket the Loggers around him for the order: killing them doesn't give it. He gives you a charge that opens the gate to the courtyard.
+  collect 210187 x1 "Pick Pocket a Venture Co. Logger for a Venture Co. Work Order"
+  talk 4086
+  turnin 78270 direct reward 210186 "Breaching Charge"
+
+step Rogues: The Horn of Xelthos
+  only Rogue
+  when onquest 78261
+  zone Silverpine Forest
+  tip Go into Shadowfang Keep alone and stealthed, with a free bag slot. Use the charge on the gate. Pick Pocket the sister in the dining hall, then the brother in the room to the right at the top of the stairs. Combine their half-keys in a safe spot, because that breaks stealth. The key opens the chest in the stables.
+  use 210186 quest 78261.1 optional @44.8,67.8
+  use 210213 quest 78261.1 optional @44.8,67.8
+  collect 210183 quest 78261.1 @44.8,67.8 -- Horn of Xelthos
+
+step Rogues: Back to the dead drop
+  only Rogue
+  when complete 78261
+  zone Silverpine Forest
+  tip Hand in the horn at the same chest.
+  turnin 78261 object 410369
+
+step Rogues: C's payment
+  only Rogue
+  when turnedin 78261
+  when !turnedin 78307
+  zone Silverpine Forest
+  tip The payment is a second hand-in at the same chest. It can take from 15 minutes to 2 hours to appear, so don't repeat the dungeon.
+  turnin 78307 object 410369 direct reward 277210 -- Pyrewood Signet Ring
+
+step Rogues: C's next job
+  only Rogue
+  when turnedin 78307
+  when !turnedin 78676
+  zone Silverpine Forest
+  tip Optional: visit a capital city first and read C's letter in your mailbox. After that, the Dead Drop offers the job. Skip this step if you don't want it.
+  accept 78676 object 410369
+
+step Rogues: The disguise
+  only Rogue
+  when onquest 78676
+  when !complete 78676
+  zone Tirisfal Glades
+  tip Leave your group. The Scarlet Initiate's Uniform is in the Supply Locker in the stables behind the monastery. Stealth and suspicious actions take it off, so you need it again each time you change wings.
+  collect 210955 @82.6,33.8           -- Scarlet Initiate's Uniform
+  equip 210955
+
+step Rogues: The Eye of Bhossca
+  only Rogue
+  when onquest 78676
+  zone Tirisfal Glades
+  tip Wings: Graveyard and Library. In the first big room of the Graveyard, Pick Pocket a Scarlet Scryer or Crier for the Scryer's Key. In the Library, it opens the Personal Letterbox in the Athenaeum: read the message.
+  tip Go back to the Graveyard and sit on both benches between the two statues. Take the Reliquary Key from the stone coffer, which an elite guards. It opens the locked reliquary in the Library, where the eye is.
+  collect 210953 quest 78676.1 @85.3,32.1
+
+step Rogues: hand in the eye
+  only Rogue
+  when complete 78676
+  zone Silverpine Forest
+  turnin 78676 object 410369
+
+step Rogues: C's second payment
+  only Rogue
+  when turnedin 78676
+  when !turnedin 78699
+  zone Silverpine Forest
+  tip The payment comes later, after another letter in a capital city's mailbox. You get the Ruby-Adorned Blade.
+  accept 78699 object 410369
+  turnin 78699 object 410369 reward 277246
