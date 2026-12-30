@@ -1,0 +1,316 @@
+guide dungeon-quests/alliance/blackmaw-hold
+title Blackmaw Hold
+category Dungeons
+folder Alliance · 50-60
+faction Alliance
+levels 55-60
+zone Azshara
+coords live
+keywords Blackmaw Hold, Ursolan, Timbermaw Hold, furbolg, Blackmaw Reclamation, Varrox Bleakhoof, Gatekeeper Rageroar, Ekkal, Korsa, The Legashi Threat, Report to Rageroar, Missing Blackmaw Scouts, Master Feardred, Thinning Their Forces, Timbermaw Reinforcements, Chieftain Bloodmaw, Blackmaw Counter-Offensive, Prince Halanox, The Twin Bears, Totem of Ursoc, Totem of Ursol, Lorekeeper Nok, Ogtinc, Withermaw, Bonesnout the Unbroken, Elder Shaman Bloodmane, A Lost Memento, Unele, Blackmaw Pouches, Beneath Nordrassil, Get to the Roots of It, Nordrassil Root Cap, Blackmaw Magic, Blackmaw Ritual Totem, Mathrengyl Bearwalker, Commander Truesong, Archmage Timear
+reward item 260216 260217 260218 260219
+reward item 260213 260214 260215
+reward item 279891 279892
+reward item 279893
+why All Alliance quests of the new Blackmaw Hold dungeon, with the furbolg chain that leads to its last boss.
+
+# The level 55-60 dungeon in Azshara, new in Forever, and so are its quests.
+# Nothing you have to buy. The Blackmaw Pouches drop inside, and the Auction House may have them too.
+# Dungeon quests: 92344 (after 92345), 97173, 92066, 92069, 92070 (its necklace drops inside), 97327, and 92065 after the furbolg
+#   chain 86746, 86752, 86791, 86777 and 86792, 86797, 86798, 87346, 86814.
+# 86752 and on, 92065, 92066 and 92070 need Neutral with Timbermaw Hold. The way there is optional: 8460, 8462, 8461, 8465, then kills.
+# Sources: https://www.icy-veins.com/wow-forever/blackmaw-hold-quests (quests, rewards)
+#          https://www.warcrafttavern.com/forever/guides/blackmaw-hold-quests/ (givers, places)
+#          https://www.destructoid.com/blackmaw-hold-route-in-wow-forever-and-how-not-to-miss-a-boss/ (the way inside)
+#          Polestar's forever-db, data/codex (entrances, players' recordings) and its guide reputation/timbermaw-hold (GPL-3.0)
+# Left out: the repeatable hand-ins 96246 (more pouches) and 92067 (Feeding Time!, a plant inside that takes Fel-Tainted Flesh).
+# Things inside have no map position, so the arrow leads to the entrance.
+
+# ---------------------------------------------------------------- Minimum level
+# 55: the highest level a main quest here asks for.
+
+step Minimum level
+  zone Ironforge
+  tip You need level 55 to take the main quests, and the guide goes on by itself once you reach it. The dungeon itself is for levels 55 to 60.
+  level 55
+
+# ---------------------------------------------------------------- Far pick-ups
+
+step Archmage Timear
+  zone Alterac Mountains
+  tip He is outside the City of Dalaran.
+  accept 97173
+
+step Commander Truesong
+  zone Azshara
+  tip At Talrendis Point, in the west of the zone.
+  getfp "Talrendis Point" optional
+  accept 92345
+
+step Mathrengyl Bearwalker
+  zone Darnassus
+  tip He is in the Cenarion Enclave.
+  turnin 92345
+  accept 92344
+
+# ---------------------------------------------------------------- Timbermaw Hold: Neutral
+
+step Timbermaw Hold: do you want Neutral?
+  when !rep "Timbermaw Hold" Neutral
+  zone Felwood
+  tip Three quests with good rewards need Neutral with Timbermaw Hold, and everyone starts at Hostile. The next steps take you there with four quests and a few hundred kills. Skip them if you only want the other quests.
+  accept 8460 optional
+  task "I took it, or I am skipping these quests"
+
+step Deadwood Village
+  when onquest 8460
+  zone Felwood
+  kill 7153 quest 8460.1
+  kill 7155 quest 8460.2
+  kill 7154 quest 8460.3
+
+step Grazle
+  when onquest 8460
+  zone Felwood
+  turnin 8460
+  accept 8462
+
+step Nafien
+  when onquest 8462
+  zone Felwood
+  tip At the end of the road in the north, by the furbolg tunnel.
+  turnin 8462
+  accept 8461
+
+step Felpaw Village
+  when onquest 8461
+  zone Felwood
+  kill 7156 quest 8461.1
+  kill 7157 quest 8461.2
+  kill 7158 quest 8461.3
+
+step Nafien: the hand-in
+  when onquest 8461
+  zone Felwood
+  turnin 8461
+  accept 8465
+
+step Salfa
+  when onquest 8465
+  zone Winterspring
+  tip From Unfriendly the furbolgs in the tunnel leave you alone. Walk through. Salfa is at the other end. Never attack a Timbermaw.
+  rep 576 Unfriendly
+  turnin 8465
+
+step Unfriendly to Neutral
+  when !rep "Timbermaw Hold" Neutral
+  when turnedin 8465
+  zone Winterspring
+  tip Every Deadwood and Winterfall furbolg gives 5 reputation. The Winterfall camps are just south of Salfa.
+  kill 7442 optional                   -- Winterfall Pathfinder
+  rep 576 Neutral optional
+  task "I am Neutral, or I am skipping these quests"
+
+# ---------------------------------------------------------------- Azshara: pick-ups and the furbolg chain
+
+step Ekkal
+  zone Azshara
+  tip He camps by the road in the middle of the zone.
+  accept 97327
+  accept 86746
+
+step Ogtinc
+  zone Azshara
+  accept 92069
+
+step The Legashi Threat
+  when onquest 86746
+  zone Azshara
+  kill 6200 quest 86746.1              -- Legashi Satyr
+  kill 6201 quest 86746.2              -- Legashi Rogue
+  kill 6202 quest 86746.3              -- Legashi Hellcaller
+
+step Ekkal: the satyrs
+  when onquest 86746
+  zone Azshara
+  turnin 86746
+
+step Ekkal: Report to Rageroar
+  when rep "Timbermaw Hold" Neutral
+  when !turnedin 86752
+  zone Azshara
+  accept 86752
+
+step Ursolan: Lorekeeper Nok
+  when rep "Timbermaw Hold" Neutral
+  zone Azshara
+  tip The furbolg camp in the north. Below Neutral they attack you.
+  accept 92066
+
+step Ursolan: Gatekeeper Rageroar
+  when onquest 86752
+  zone Azshara
+  turnin 86752
+  accept 86791
+
+step Korsa
+  when onquest 86791
+  zone Azshara
+  tip Outside the Legashi Stronghold in the east.
+  turnin 86791
+  accept 86777
+  accept 86792
+
+step The Legashi Stronghold
+  when onquest 86792
+  zone Azshara
+  tip Feardred walks on the south side. Stay away from Prince Halanox in the north-east for now, because he is elite.
+  kill 236874 quest 86792.1            -- Legashi Hellraiser
+  kill 236867 quest 86792.2            -- Legashi Soulstealer
+  kill 236876 quest 86792.3            -- Legashi Blackguard
+  collect 235334 quest 86777.1         -- Feardred's Amulet
+
+step Korsa: both hand-ins
+  when onquest 86777
+  zone Azshara
+  turnin 86777
+  turnin 86792
+  accept 86797
+
+step Gatekeeper Rageroar: Korsa's news
+  when onquest 86797
+  zone Azshara
+  turnin 86797
+  accept 86798
+
+step Gorn One Eye
+  when onquest 86798
+  zone Felwood
+  tip He stands just inside the furbolg tunnel in the north of Felwood.
+  turnin 86798
+  accept 87346
+
+step Chieftain Bloodmaw
+  when onquest 87346
+  zone Felwood
+  tip He leads Felpaw Village, just west of the tunnel.
+  collect 236631 quest 87346.1         -- Bloodmaw's Basher
+
+step Gorn One Eye: the counter-offensive
+  when onquest 87346
+  zone Felwood
+  turnin 87346
+  accept 86814
+
+step Prince Halanox
+  when onquest 86814
+  zone Azshara
+  tip He is a level 55 elite in the Legashi Stronghold, so bring your group. Use the war banner beside him, then kill him.
+  use 235518 quest 86814.1 @66.6,18.6
+  kill 235892 quest 86814.1
+
+step Gatekeeper Rageroar: Blackmaw Reclamation
+  when onquest 86814
+  zone Azshara
+  turnin 86814
+  accept 92065
+
+# ---------------------------------------------------------------- The dungeon
+
+step The Blackmaw cave
+  when !zone "Blackmaw Hold"
+  zone Azshara
+  tip The dungeon is at the end of this cave, in the hills west of Ursolan.
+  goto 39.0,33.7 "The mouth of the cave"
+
+step Blackmaw Hold
+  zone Azshara
+  tip A dungeon for a group of five. Pick up the Nordrassil Root Caps everywhere on the way. They grow back during the run.
+  enter "Blackmaw Hold" @35.0,23.5
+
+step Withermaw
+  zone Azshara
+  tip Go east from the entrance and into the cave, the Festering Grotto. He drops the claws.
+  collect 249697 quest 92069.1 @35.0,23.5       -- Claws of the Great Bear
+
+step Bonesnout the Unbroken
+  zone Azshara
+  tip Drop down into the thicket south-east of the grotto. Kill the ritualists around him first, because they protect him. He drops the tusks.
+  collect 249696 quest 92069.2 @35.0,23.5       -- Tusks of the Unbroken
+
+step Elder Shaman Bloodmane
+  zone Azshara
+  tip Cross the hanging bridge, then go east and down with the wall on your right. Don't jump off the ledge on the way, because it skips him. Kill his devotees first.
+  collect 276893 quest 97173.1 @35.0,23.5       -- Blackmaw Ritual Totem
+
+step The Totem of Ursol
+  when onquest 92066
+  zone Azshara
+  tip On a pedestal in Bloodmane's room, across from where he stood.
+  collect 249693 quest 92066.2 @35.0,23.5       -- Totem of Ursol
+
+step The Totem of Ursoc
+  when onquest 92066
+  zone Azshara
+  tip Go north past the big plant and down the ramp. The totem is just before the room of the Blackmaw Behemoth.
+  collect 249694 quest 92066.1 @35.0,23.5       -- Totem of Ursoc
+
+step Varrox Bleakhoof
+  when onquest 92065
+  zone Azshara
+  tip Go south past the Behemoth's room and jump into the sparkling hole. He is the last boss.
+  collect 249692 @35.0,23.5                    -- Head of Varrox Bleakhoof
+
+step Before you leave
+  zone Azshara
+  tip The furbolgs drop the pouches, and you can also buy them at the Auction House. Satyrs and imps may drop a Feathered Charm Necklace if you are Neutral with Timbermaw Hold. It starts a quest.
+  collect 250773 x10 quest 92344.1 @35.0,23.5 optional -- Nordrassil Root Cap
+  collect 273050 x5 quest 97327.1 @35.0,23.5 optional -- Blackmaw Pouch
+  collect 249698 @35.0,23.5 optional   -- Feathered Charm Necklace
+  task "I have what I need, or I'll come back for the rest"
+
+step A Lost Memento
+  when has 249698
+  when !turnedin 92070
+  zone Azshara
+  tip Use the necklace to start the quest.
+  accept 92070 item 249698
+
+# ---------------------------------------------------------------- Hand-ins
+
+step Ursolan: Unele
+  when onquest 92070
+  zone Azshara
+  turnin 92070 reward 279893
+
+step Ursolan: Gatekeeper Rageroar: the head
+  when has 249692
+  zone Azshara
+  tip You choose one of four rings.
+  turnin 92065
+
+step Ursolan: Lorekeeper Nok: the totems
+  when complete 92066
+  zone Azshara
+  tip You choose one of two cloaks.
+  turnin 92066
+
+step Ogtinc: the claws and tusks
+  when complete 92069
+  zone Azshara
+  tip You choose one of three weapons.
+  turnin 92069
+
+step Ekkal: the pouches
+  when complete 97327
+  zone Azshara
+  turnin 97327
+
+step Mathrengyl Bearwalker: the root caps
+  when complete 92344
+  zone Darnassus
+  turnin 92344
+
+step Archmage Timear: the totem
+  when complete 97173
+  zone Alterac Mountains
+  turnin 97173
