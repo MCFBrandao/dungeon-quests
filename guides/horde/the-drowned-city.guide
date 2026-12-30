@@ -1,0 +1,185 @@
+guide dungeon-quests/horde/the-drowned-city
+title The Drowned City
+category Dungeons
+folder Horde · 30-40
+faction Horde
+levels 35-40
+zone Thunder Bluff
+coords live
+keywords The Drowned City, Drowned City, Stranglethorn Vale, Sunken Hollow, The Vile Reef, Grom'gol, Kin'weelay, The Gurubashi Legends of Old, Locating the Lost City, Tablet of I'lalai, Commander Aggro'gosh, Enemies in the Water, Brinescale Trident, The Only Good Brinescale, Var'Taka, Mazu'kon, Skywatcher Plateau, Ancient Gurubashi Idol, Deathless Marrow, Shady Saltseers, The Saltseer Captain, Krazek, Captain Dreadrise, Zul'Alai, Min'loth the Serpent, A Tale Spun Around the Fire, Master Gadrin
+reward item 279885 279887 279886
+reward item 279889 279888
+reward item 279930 279882
+reward item 279883 279884
+why All five Horde quests of this new Forever dungeon, with the Grom'gol chains that open two of them.
+
+# The new Forever dungeon off the coast of Stranglethorn Vale, level 35-40.
+# Nothing is bought: everything the quests ask for is looted, so there is no purchase step.
+# Before the run: The Vile Reef (629) and The Gurubashi Legends of Old (95748) open Locating the Lost City (95770) and
+#   Enemies in the Water (95773). They open The Drowned City (95775) and The Only Good Brinescale... (95776).
+# In the dungeon: 95775, 95776, Ancient Gurubashi Idol (96774), Shady Saltseers (95789), The Saltseer Captain (95791).
+# After the run: A Tale Spun Around the Fire (96078), which holds the weapon reward.
+# The sources list no class quest here.
+# Sources: https://www.icy-veins.com/wow-forever/drowned-city-quests (quests, places inside, rewards)
+#          https://www.wowhead.com/forever/guide/dungeons/every-dungeon-quest-location
+#          https://www.warcrafttavern.com/forever/guides/the-drowned-city-quests/ and the-drowned-city/ (bosses, pearls)
+#          Polestar's forever-db (quest, giver and item ids), data/codex/entrances.json (the entrance)
+# Things inside have no map position, so the arrow leads to the entrance for them.
+
+# ---------------------------------------------------------------- Minimum level
+# 34: the highest level a main quest here asks for (Krazek's two quests, per Wowhead and Icy Veins).
+
+step Minimum level
+  zone Thunder Bluff
+  tip You need level 34 to take the main quests, and the guide goes on by itself once you reach it. The dungeon itself is for levels 35 to 40.
+  level 34
+
+# ---------------------------------------------------------------- Pick-ups and chains
+
+step The path to Skywatcher Plateau
+  when !turnedin 96774
+  when !onquest 96774
+  zone Mulgore
+  tip Take a lift down from Thunder Bluff. The mountain path up to the plateau starts north of the city.
+  goto 40.3,17.6 "The path to Skywatcher Plateau"
+
+step Mazu'kon
+  zone Mulgore
+  tip He is in the Earthen Ring camp on the plateau.
+  accept 96774
+
+step Grom'gol
+  when !turnedin 95748
+  zone Stranglethorn Vale
+  tip Take the zeppelin from Orgrimmar to Grom'gol.
+  getfp "Grom'gol" optional
+  accept 629                          -- Kin'weelay
+
+step The Vile Reef
+  when onquest 629
+  zone Stranglethorn Vale
+  tip The tablet is underwater, west of Grom'gol. The Saltscale murlocs nearby are elite, so swim to it from the open water.
+  collect 4094 quest 629.1            -- Tablet Shard
+
+step Kin'weelay
+  when !turnedin 95748
+  zone Stranglethorn Vale
+  turnin 629
+  accept 95748 npc 2519
+
+step The Gurubashi Legends of Old
+  when onquest 95748
+  zone Stranglethorn Vale
+  tip The tablet is in the ruins of Zul'Kunda, north of Grom'gol. Go in from the south edge, away from the deeper temple.
+  collect 2007 quest 95748.1          -- The Third Troll Legend
+
+step Kin'weelay and Commander Aggro'gosh
+  when !turnedin 95775
+  zone Stranglethorn Vale
+  turnin 95748 npc 2519               -- Kin'weelay
+  accept 95770 npc 2519               -- Kin'weelay
+  accept 95773                        -- Commander Aggro'gosh
+
+step Brinescale Tridents
+  when onquest 95773
+  zone Stranglethorn Vale
+  tip The Brinescale Skirmishers in the water off Grom'gol, level 36-38, drop them.
+  collect 270305 x10 quest 95773.1 npc 262397
+
+step Locating the Lost City
+  when onquest 95770
+  zone Stranglethorn Vale
+  tip Swim past the Vile Reef and dive to the cavern at the Sunken Hollow, which has a large tablet beside it. The quest completes when you find it. Don't go in yet.
+  complete 95770 @21.8,27.6
+
+step Back to Grom'gol
+  when !turnedin 95775
+  zone Stranglethorn Vale
+  turnin 95770 npc 2519               -- Kin'weelay
+  turnin 95773                        -- Commander Aggro'gosh
+  accept 95775 npc 2519               -- Kin'weelay
+  accept 95776                        -- Commander Aggro'gosh
+
+step Krazek
+  zone Stranglethorn Vale
+  tip He is on the top floor of the inn in Booty Bay.
+  getfp "Booty Bay" optional
+  accept 95789
+  accept 95791
+
+# ---------------------------------------------------------------- The dungeon
+
+step The Drowned City
+  zone Stranglethorn Vale
+  tip A dungeon for a group of five. Go west from Grom'gol. The way in is underwater at the Sunken Hollow, past the Vile Reef: look for a cavern with a large tablet beside it.
+  enter "The Drowned City" @21.6,27.7
+
+step The first tablet
+  zone Stranglethorn Vale
+  tip Zul'Alai, the first boss, is at the top of the hill. After him, look near the big troll skull, by the stairs down to the pool in the south. Don't fall into the pool, because the shark there kills you.
+  collect 270308 quest 95775.1 @21.6,27.7
+
+step Var'Taka
+  zone Stranglethorn Vale
+  tip The naga boss, on the platform. The second tablet is behind him. Then click the Glowing Pearl: this one and the pirates' one together open the west side.
+  complete 95776 @21.6,27.7
+  collect 270309 quest 95775.2 @21.6,27.7
+
+step The pirates
+  zone Stranglethorn Vale
+  tip They are in the north. Captain Dreadrise walks around, and the Coroners stand by the beached ship. The third tablet is opposite the ship, inside a snake's mouth on the wall. Click the second Glowing Pearl, under the ship.
+  complete 95791 @21.6,27.7           -- Captain Dreadrise and 3 Saltseer Coroners
+  collect 270310 quest 95775.3 @21.6,27.7
+
+step Deathless Marrow
+  zone Stranglethorn Vale
+  tip He is in the west, behind the barrier that the two pearls open. Kill several of his adds before you focus him.
+  collect 276894 quest 96774.1 @21.6,27.7 -- Ancient Gurubashi Idol
+
+step Min'loth the Serpent
+  zone Stranglethorn Vale
+  tip The last boss. The fourth tablet is right behind him. He poisons the whole group in his serpent phase.
+  collect 270311 quest 95775.4 @21.6,27.7
+
+step Before you leave
+  zone Stranglethorn Vale
+  tip The Saltseer pirates in the north drop the artifacts, and you may need more than one run for all 10.
+  complete 95789 @21.6,27.7 optional  -- 10 Voodoo-Infused Artifacts
+  task "I have what I need, or I am leaving without it"
+
+# ---------------------------------------------------------------- Hand-ins
+
+step Kin'weelay: the tablets
+  when complete 95775
+  zone Stranglethorn Vale
+  tip In Grom'gol. The next quest gives the item reward.
+  turnin 95775 npc 2519
+  accept 96078 npc 2519
+
+step Commander Aggro'gosh: Var'Taka
+  when complete 95776
+  zone Stranglethorn Vale
+  turnin 95776
+
+step Krazek: the captain
+  when complete 95791
+  zone Stranglethorn Vale
+  tip Back in the inn in Booty Bay.
+  turnin 95791
+
+step Krazek: the artifacts
+  when complete 95789
+  zone Stranglethorn Vale
+  turnin 95789
+
+step Master Gadrin
+  when onquest 96078
+  zone Durotar
+  tip He is in Sen'jin Village.
+  turnin 96078
+
+step Mazu'kon: the idol
+  when complete 96774
+  zone Mulgore
+  tip On Skywatcher Plateau again.
+  turnin 96774
