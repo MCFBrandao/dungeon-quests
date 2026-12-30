@@ -1,0 +1,414 @@
+guide dungeon-quests/alliance/the-barrow-deeps
+title The Barrow Deeps
+category Dungeons
+folder Alliance · Raids
+faction Alliance
+levels 60-60
+zone Winterspring
+coords live
+keywords The Barrow Deeps, Barrow Deeps, BD, raid, Brooch of the Wardens, Vord'anaar Prison, Corrupted Gemstone, Corrupted Shard, Secret of the Barrow Deeps, Thera Duskwhisper, Nelanna Keeneye, Intricate Filigree, The Watchers, A Ring of Gems, Initiate's Signet, First One's Free, Unsullied Owl Statuette, Chillhowl, Elder Tangleclaw, Khalith the Dreadspinner, Well of Sorrow, Amethrax, Del'lynar Songwood, Ravus and Darlissa, Sonya Darkhallow, Umbrinoth, The Darkened Glaive, Quel'Shalla, Maerion Thaelemaches, Lorekeeper Lydros, Loren Ravenlock, Blood Pact, A Kingly Tribute, tier 1, tier token
+reward item 277136
+reward item 275968 275969 275970 275971
+why All quests of the Barrow Deeps raid, with the Brooch of the Wardens that opens the last bosses, the tier 1 gloves and leggings, and the secret Quel'Shalla quest.
+
+# The level 60 raid for ten players beneath Mount Hyjal, new in Forever. No attunement. Both factions have the same quests.
+# To buy: 8 Enchanted Thorium Bars for A Ring of Gems. Only the player who makes the brooch: 2 Arcanite Bars, 1 Greater Eternal
+#   Essence, and an Intricate Filigree for about 200 gold. The filigree needs Honored, so it can't be bought at the start.
+# Key: the Brooch of the Wardens (277136), from 96265 and 96266 (and 97252, which Icy Veins lists with the brooch as its reward).
+#   One player's brooch opens the Vord'anaar Prison for the whole raid.
+# Quests of The Watchers: 97267 (from a drop), 97235 (Friendly), 97266 (Honored).
+# Tier 1, one quest per group of classes: gloves 99008, 99010, 99015 and leggings 99033, 99030, 99027.
+#   Which leggings quest belongs to Paladin, Priest and Rogue (99030) was worked out from the other two.
+# Secret quest: 97269, 96769, 97272, 97273 (The Darkened Glaive). Only one source says who gives 97269 (Maerion), and none confirms how the last part ends.
+# Entrances: Winterspring 49.79,47.16 (Chillhowl first); Mount Hyjal 68.87,62.47 (Well of Sorrow first); behind the last boss of Blackmaw Hold.
+# Sources: https://www.icy-veins.com/wow-forever/barrow-deeps-overview (entrances, bosses)
+#          https://www.icy-veins.com/wow-forever/the-watchers-reputation-guide (reputation, ring, brooch)
+#          https://www.icy-veins.com/wow-forever/news/only-one-raider-needs-the-key-to-open-all-of-barrow-deeps-in-wow-forever/
+#          https://www.wowhead.com/forever/quest=96266 , quest=97267 , quest=99010 , quest=99015 , quest=99027 , quest=97269 , quest=96769 , quest=97272
+#          https://outof.games/realms/forever/npc/268606-thera-duskwhisper/ and .../npc/268044-loren-ravenlock/ (quest numbers)
+#          https://conquestcapped.com/guides/wow-forever/tier-tokens/ (tokens)
+#          https://www.icy-veins.com/wow-forever/news/this-warglaive-drop-in-wow-forever-hides-a-secret-quest/ (Quel'Shalla)
+#          https://overgear.com/guides/how-to-get/wow-forever/how-to-get-quelshalla/ (order of the Quel'Shalla quests)
+#          Polestar's forever-db (positions of the quest givers, items)
+# Polestar's data has none of these quests yet, so their names are written here.
+# Tier pieces for the other slots come from Hyjal Summit and Onyxia's Lair, so they are not in this guide.
+# Things inside have no map position, so the arrow leads to the entrance.
+
+# ---------------------------------------------------------------- Minimum level
+# 60: every quest here asks for it.
+
+step Minimum level
+  zone Ironforge
+  tip You need level 60 for the raid and its quests, and the guide goes on by itself once you reach it.
+  level 60
+
+# ---------------------------------------------------------------- Purchases: Auction House
+
+step Auction House: A Ring of Gems
+  when !turnedin 97235
+  zone Ironforge
+  tip For your first ring from The Watchers. You need it once you are Friendly with them, after a few hours of raid.
+  auction 12655 x8                     -- Enchanted Thorium Bar
+
+step Auction House: the Brooch of the Wardens
+  when !has 277136
+  when !turnedin 96266
+  zone Ironforge
+  tip Only for the one player who makes the key for your raid. That player also needs about 200 gold later, for an Intricate Filigree that The Watchers sell at Honored. Skip this step if it isn't you.
+  auction 12360 x2                     -- Arcanite Bar
+  auction 16203 x1                     -- Greater Eternal Essence
+
+# ---------------------------------------------------------------- The raid: the first five bosses
+
+step The Barrow Deeps
+  zone Winterspring
+  tip A raid for ten players, with no attunement. This door is in a ruin south of Lake Kel'Theril and leads to Chillhowl first. There are two more ways in: from the Tainted Foothills in Mount Hyjal, and behind the last boss of Blackmaw Hold.
+  getfp "Everlook" optional
+  enter "The Barrow Deeps" @49.8,47.2
+
+step Chillhowl
+  zone Winterspring
+  tip Each of the first five bosses drops one shard a week for the whole raid. Give all five to the same player, who makes the key. Your raid can kill the bosses in another order.
+  kill "Chillhowl" @49.8,47.2
+  collect 277172 @49.8,47.2 optional          -- Corrupted Chillhowl Shard
+
+step Elder Tangleclaw
+  zone Winterspring
+  tip One of the first five bosses. The player who makes the key loots the shard.
+  kill "Elder Tangleclaw" @49.8,47.2
+  collect 277175 @49.8,47.2 optional          -- Corrupted Tangleclaw Shard
+
+step Khalith the Dreadspinner
+  zone Winterspring
+  tip One of the first five bosses. The player who makes the key loots the shard.
+  kill "Khalith the Dreadspinner" @49.8,47.2
+  collect 277174 @49.8,47.2 optional          -- Corrupted Dreadspinner Shard
+
+step Well of Sorrow
+  zone Winterspring
+  tip One of the first five bosses. The player who makes the key loots the shard.
+  kill "Well of Sorrow" @49.8,47.2
+  collect 277178 @49.8,47.2 optional          -- Corrupted Sorrowful Shard
+
+step Amethrax
+  zone Winterspring
+  tip One of the first five bosses. The player who makes the key loots the shard.
+  kill "Amethrax" @49.8,47.2
+  collect 277179 @49.8,47.2 optional          -- Corrupted Amethrax Shard
+
+step Unsullied Owl Statuette
+  when has 275985
+  when !turnedin 97267
+  zone Winterspring
+  tip A rare drop from the enemies between the bosses. Right-click it to start its quest. You can do it only once.
+  accept 97267 "Unsullied Owl Statuette" item 275985
+
+step The Corrupted Gemstone
+  when has 277172
+  when has 277175
+  when has 277174
+  when has 277178
+  when has 277179
+  zone Winterspring
+  tip You have all five shards. Right-click one of them to join them.
+  use 277172 anywhere optional
+  collect 277154                       -- Corrupted Gemstone
+
+step Secret of the Barrow Deeps
+  when has 277154
+  when !turnedin 96265
+  zone Winterspring
+  tip Right-click the gemstone to start the quest.
+  accept 96265 "Secret of the Barrow Deeps" item 277154
+
+# ---------------------------------------------------------------- The Watchers in Winterspring
+
+step Thera Duskwhisper: the gemstone
+  when onquest 96265
+  zone Winterspring
+  tip She is in the camp of The Watchers, by Lake Kel'Theril.
+  turnin 96265 "Secret of the Barrow Deeps" npc 268606 @52.9,40.4
+
+step Friendly with The Watchers
+  when !turnedin 97235
+  zone Winterspring
+  tip The enemies between the bosses give reputation until you are Friendly. After that it comes from the bosses. Tick the box if you want to go on before you are Friendly.
+  rep 2819 "The Watchers" Friendly optional
+  task "I am Friendly, or I will come back later"
+
+step Thera Duskwhisper: the statuette
+  when onquest 97267
+  zone Winterspring
+  tip It gives 1,500 reputation. Hand it in after you are Friendly, because until then the enemies in the raid give reputation too.
+  turnin 97267 "Unsullied Owl Statuette" npc 268606 @52.9,40.4
+
+step Nelanna Keeneye: A Ring of Gems
+  when rep 2819 Friendly
+  when !turnedin 97235
+  zone Winterspring
+  tip She is the quartermaster, next to Thera. Give her the 8 Enchanted Thorium Bars and choose one ring: Ferocity for physical damage, Brilliance for spells, Resolve for healing or Vigilance for tanks. You can wear only one of them.
+  accept 97235 "A Ring of Gems" npc 266861 @52.9,40.4
+  turnin 97235 "A Ring of Gems" npc 266861 @52.9,40.4
+
+step Nelanna Keeneye: First One's Free
+  when rep 2819 Honored
+  when !turnedin 97266
+  zone Winterspring
+  tip At Honored she gives you one Enchanted Jewel for free. It upgrades your ring.
+  accept 97266 "First One's Free" npc 266861 @52.9,40.4
+  turnin 97266 "First One's Free" npc 266861 @52.9,40.4
+
+# ---------------------------------------------------------------- The key: the Brooch of the Wardens
+
+step Honored with The Watchers
+  when turnedin 96265
+  when !turnedin 96266
+  zone Winterspring
+  tip Only for the player who makes the key. The bosses and the statuette give the reputation, so this takes more than one week.
+  rep 2819 "The Watchers" Honored
+
+step Nelanna Keeneye: Intricate Filigree
+  when turnedin 96265
+  when !turnedin 96266
+  zone Winterspring
+  tip It costs about 200 gold. She sells it only at Honored.
+  buy 277153 x1 npc 266861 @52.9,40.4
+
+step Thera Duskwhisper: the brooch
+  when turnedin 96265
+  when !turnedin 96266
+  zone Winterspring
+  tip Give her the filigree, 2 Arcanite Bars and 1 Greater Eternal Essence.
+  accept 96266 "Secret of the Barrow Deeps" npc 268606 @52.9,40.4
+  turnin 96266 "Secret of the Barrow Deeps" npc 268606 @52.9,40.4
+
+step Thera Duskwhisper: take the brooch
+  when turnedin 96266
+  when !has 277136
+  zone Winterspring
+  tip If the brooch is not in your bags yet, talk to her again. She may have one more quest with the same name. Keep the brooch: it works every week.
+  accept 97252 "Secret of the Barrow Deeps" npc 268606 @52.9,40.4 optional
+  turnin 97252 "Secret of the Barrow Deeps" npc 268606 @52.9,40.4 optional
+  task "I have the Brooch of the Wardens"
+
+# ---------------------------------------------------------------- The raid: Vord'anaar Prison
+
+step Vord'anaar Prison
+  zone Winterspring
+  tip The locked gate is behind Chillhowl. One player with the Brooch of the Wardens opens it for everyone, so you don't need your own.
+  enter "The Barrow Deeps" @49.8,47.2
+  task "The gate is open"
+
+step Del'lynar Songwood
+  zone Winterspring
+  tip Place: Vord'anaar Prison. To the left after the gate.
+  kill "Del'lynar Songwood" @49.8,47.2
+
+step Ravus and Darlissa
+  zone Winterspring
+  tip Place: Vord'anaar Prison. To the right after the gate. They drop the gloves of the tier 1 set, as Corrupted Gloves that need a quest.
+  task "Ravus and Darlissa are dead"
+
+step Sonya Darkhallow
+  zone Winterspring
+  tip Place: Vord'anaar Prison. In the round hall at the end. Open the Cache of the Warden after the fight. It can hold the Corrupted Leggings of the tier 1 set and Sonya's Darkened Glaive, which starts a secret quest.
+  kill "Sonya Darkhallow" @49.8,47.2
+
+step Umbrinoth
+  when !onquest 97273
+  zone Winterspring
+  tip Place: Vord'anaar Prison. Optional, a hidden boss. Cast a resurrection spell on Sonya's body, and listen until she opens a passage with green light.
+  kill "Umbrinoth" @49.8,47.2 optional
+  task "Umbrinoth is dead, or we are skipping him"
+
+# ---------------------------------------------------------------- Tier 1: gloves and leggings
+
+step Loren Ravenlock: Blood Pact (Warden)
+  only Druid, Hunter, Mage
+  when has 279034
+  when !turnedin 99008
+  zone Mount Hyjal
+  tip He is by the tower near the Summit of Eternity. The way into Mount Hyjal is Darkwhisper Gorge, in the south of Winterspring, with elites along the road. Keep the Corrupted Gloves in your bags.
+  getfp "Summit of Eternity" optional
+  accept 99008 "Blood Pact" npc 268044 @68.6,47.8
+
+step Loren Ravenlock: A Kingly Tribute (Warden)
+  only Druid, Hunter, Mage
+  when has 279037
+  when !turnedin 99033
+  zone Mount Hyjal
+  tip He is by the tower near the Summit of Eternity. Keep the Corrupted Leggings in your bags.
+  accept 99033 "A Kingly Tribute" npc 268044 @68.6,47.8
+
+step Dire Maul West: Immol'thar (Warden)
+  only Druid, Hunter, Mage
+  when onquest 99008
+  zone Feralas
+  tip Wing: West. You need a group of five and the Crescent Key. Kill the guardians of the five pylons to open his prison, then kill him and loot the blood.
+  collect 285949 @60.3,30.1              -- Blood of Immol'thar
+
+step Dire Maul North: the tribute (Warden)
+  only Druid, Hunter, Mage
+  when onquest 99033
+  zone Feralas
+  tip Wing: North. You need a group of five and the Crescent Key. Kill King Gordok and leave Cho'Rush the Observer alive. The jewels are in the Gordok Tribute chest.
+  collect 285953 @62.7,24.9              -- Crown Jewels of Eldre'Thalas
+
+step Loren Ravenlock: the gloves (Warden)
+  only Druid, Hunter, Mage
+  when onquest 99008
+  zone Mount Hyjal
+  tip You choose one pair of gloves of your class.
+  turnin 99008 "Blood Pact" npc 268044 @68.6,47.8
+
+step Loren Ravenlock: the leggings (Warden)
+  only Druid, Hunter, Mage
+  when onquest 99033
+  zone Mount Hyjal
+  tip You choose one pair of leggings of your class.
+  turnin 99033 "A Kingly Tribute" npc 268044 @68.6,47.8
+
+step Loren Ravenlock: Blood Pact (Sentinel)
+  only Paladin, Priest, Rogue
+  when has 279035
+  when !turnedin 99010
+  zone Mount Hyjal
+  tip He is by the tower near the Summit of Eternity. The way into Mount Hyjal is Darkwhisper Gorge, in the south of Winterspring, with elites along the road. Keep the Corrupted Gloves in your bags.
+  getfp "Summit of Eternity" optional
+  accept 99010 "Blood Pact" npc 268044 @68.6,47.8
+
+step Loren Ravenlock: A Kingly Tribute (Sentinel)
+  only Paladin, Priest, Rogue
+  when has 279038
+  when !turnedin 99030
+  zone Mount Hyjal
+  tip He is by the tower near the Summit of Eternity. Keep the Corrupted Leggings in your bags.
+  accept 99030 "A Kingly Tribute" npc 268044 @68.6,47.8
+
+step Dire Maul West: Immol'thar (Sentinel)
+  only Paladin, Priest, Rogue
+  when onquest 99010
+  zone Feralas
+  tip Wing: West. You need a group of five and the Crescent Key. Kill the guardians of the five pylons to open his prison, then kill him and loot the blood.
+  collect 285949 @60.3,30.1              -- Blood of Immol'thar
+
+step Dire Maul North: the tribute (Sentinel)
+  only Paladin, Priest, Rogue
+  when onquest 99030
+  zone Feralas
+  tip Wing: North. You need a group of five and the Crescent Key. Kill King Gordok and leave Cho'Rush the Observer alive. The jewels are in the Gordok Tribute chest.
+  collect 285953 @62.7,24.9              -- Crown Jewels of Eldre'Thalas
+
+step Loren Ravenlock: the gloves (Sentinel)
+  only Paladin, Priest, Rogue
+  when onquest 99010
+  zone Mount Hyjal
+  tip You choose one pair of gloves of your class.
+  turnin 99010 "Blood Pact" npc 268044 @68.6,47.8
+
+step Loren Ravenlock: the leggings (Sentinel)
+  only Paladin, Priest, Rogue
+  when onquest 99030
+  zone Mount Hyjal
+  tip You choose one pair of leggings of your class.
+  turnin 99030 "A Kingly Tribute" npc 268044 @68.6,47.8
+
+step Loren Ravenlock: Blood Pact (Harbinger)
+  only Shaman, Warlock, Warrior
+  when has 279036
+  when !turnedin 99015
+  zone Mount Hyjal
+  tip He is by the tower near the Summit of Eternity. The way into Mount Hyjal is Darkwhisper Gorge, in the south of Winterspring, with elites along the road. Keep the Corrupted Gloves in your bags.
+  getfp "Summit of Eternity" optional
+  accept 99015 "Blood Pact" npc 268044 @68.6,47.8
+
+step Loren Ravenlock: A Kingly Tribute (Harbinger)
+  only Shaman, Warlock, Warrior
+  when has 279039
+  when !turnedin 99027
+  zone Mount Hyjal
+  tip He is by the tower near the Summit of Eternity. Keep the Corrupted Leggings in your bags.
+  accept 99027 "A Kingly Tribute" npc 268044 @68.6,47.8
+
+step Dire Maul West: Immol'thar (Harbinger)
+  only Shaman, Warlock, Warrior
+  when onquest 99015
+  zone Feralas
+  tip Wing: West. You need a group of five and the Crescent Key. Kill the guardians of the five pylons to open his prison, then kill him and loot the blood.
+  collect 285949 @60.3,30.1              -- Blood of Immol'thar
+
+step Dire Maul North: the tribute (Harbinger)
+  only Shaman, Warlock, Warrior
+  when onquest 99027
+  zone Feralas
+  tip Wing: North. You need a group of five and the Crescent Key. Kill King Gordok and leave Cho'Rush the Observer alive. The jewels are in the Gordok Tribute chest.
+  collect 285953 @62.7,24.9              -- Crown Jewels of Eldre'Thalas
+
+step Loren Ravenlock: the gloves (Harbinger)
+  only Shaman, Warlock, Warrior
+  when onquest 99015
+  zone Mount Hyjal
+  tip You choose one pair of gloves of your class.
+  turnin 99015 "Blood Pact" npc 268044 @68.6,47.8
+
+step Loren Ravenlock: the leggings (Harbinger)
+  only Shaman, Warlock, Warrior
+  when onquest 99027
+  zone Mount Hyjal
+  tip You choose one pair of leggings of your class.
+  turnin 99027 "A Kingly Tribute" npc 268044 @68.6,47.8
+
+# ---------------------------------------------------------------- Secret quest: Quel'Shalla
+
+step Maerion Thaelemaches: the glaive
+  when has 269027
+  when !onquest 97269
+  when !turnedin 97269
+  zone Mount Hyjal
+  tip Only if you have Sonya's Darkened Glaive. Wear it, then talk to him. He is in the north of Mount Hyjal, near Dae'gun. He sends you to a scholar in Dire Maul.
+  accept 97269 "The Darkened Glaive" npc 267097 @63.4,26.1 optional
+  task "He sent me to Dire Maul"
+
+step Lorekeeper Lydros: the glaive
+  when has 269027
+  when !turnedin 97269
+  zone Feralas
+  tip He is in the library of Dire Maul. Go in through the northern wing, and take the Crescent Key and your group. Wear the glaive when you talk to him. If Maerion gave you no quest, Lydros may offer it.
+  turnin 97269 "The Darkened Glaive" npc 14368 @62.7,24.9
+
+step Lorekeeper Lydros: what he learned
+  when turnedin 97269
+  when !turnedin 96769
+  zone Feralas
+  accept 96769 "The Darkened Glaive" npc 14368 @62.7,24.9
+
+step Maerion Thaelemaches: the answer
+  when onquest 96769
+  zone Mount Hyjal
+  turnin 96769 "The Darkened Glaive" npc 267097 @63.4,26.1
+
+step Maerion Thaelemaches: his plan
+  when turnedin 96769
+  when !turnedin 97272
+  zone Mount Hyjal
+  tip Listen to him until he has finished.
+  accept 97272 "The Darkened Glaive" npc 267097 @63.4,26.1
+  turnin 97272 "The Darkened Glaive" npc 267097 @63.4,26.1
+
+step Maerion Thaelemaches: the raid quest
+  when turnedin 97272
+  when !turnedin 97273
+  zone Mount Hyjal
+  accept 97273 "The Darkened Glaive" npc 267097 @63.4,26.1
+
+step Umbrinoth: the glaive
+  when onquest 97273
+  zone Winterspring
+  tip Back in the raid, kill Sonya, resurrect her and follow the passage. Wear the glaive during the whole fight, and kill the demons he calls with it. Nobody has confirmed how many you need, so check your quest log before he dies.
+  task "The quest is complete"
+
+step Maerion Thaelemaches: Quel'Shalla
+  when onquest 97273
+  zone Mount Hyjal
+  tip The glaive becomes Quel'Shalla, the Perfect Darkness. The sources aren't sure that he takes the quest, so read your quest log if he doesn't.
+  turnin 97273 "The Darkened Glaive" npc 267097 @63.4,26.1
