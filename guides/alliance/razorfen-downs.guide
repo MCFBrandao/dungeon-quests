@@ -1,0 +1,297 @@
+guide dungeon-quests/alliance/razorfen-downs
+title Razorfen Downs
+category Dungeons
+folder Alliance · 40-50
+faction Alliance
+levels 37-46
+zone Stormwind City
+coords live
+keywords Razorfen Downs, RFD, The Barrens, Bring the Light, Archbishop Benedictus, Archmage Lan'dalock, Belnistrasz, Scourge of the Downs, Extinguishing the Idol, Oathstone, A Host of Evil, Myriam Moonsinger, The Coldbringer's Eye, Amnennar the Coldbringer, Shen'dralas, Agamaggan's Blood, Virulent Blood of Agamaggan, Kog'thug the Brave, Strange Pylons, Word of the Woods, Rot and Regret, Woodwyrd, Passing the Blame, Not on Squealing Terms, Quolga the Wise, Forlorn Necklace, Mithera
+reward item 10823
+reward item 10824
+reward item 10710
+reward item 272186 272187
+reward item 272184 272185
+why All Alliance quests of Razorfen Downs, with the new Forever quests and the long Shen'dralas chain as an option.
+
+# The level 37-46 dungeon in the south of the Barrens, played as Alliance.
+# Nothing is bought: everything the quests ask for is killed or looted, so there is no purchase step.
+# Outside the portal: A Host of Evil (6626).
+# In the dungeon: Bring the Light (3636), The Coldbringer's Eye (96773, new in Forever), and Belnistrasz's Scourge of the
+#   Downs (3523) and Extinguishing the Idol (3525), found inside.
+#   Agamaggan's Blood (93604), new in Forever and optional, at the end of the guide. Its blood comes from a cauldron outside
+#   the dungeon since the November 17 hotfix. Before it: 92914, 96010, 96018, 93016, 93394, 93341, 93594, then Rot and Regret
+#   (93404), which needs a Maraudon run, and 93601. After it: 93606 and 93609, which gives an amulet.
+# The sources list no class quest here.
+# Sources: https://www.icy-veins.com/wow-forever/razorfen-downs-quests and razorfen-downs-guide (quests, bosses)
+#          https://www.wowhead.com/forever/guide/dungeons/every-dungeon-quest-location, and its pages and comments for
+#          quests 93404, 93604, 93606 and 93609 (the water in Maraudon, the cauldron, the flowers, the necklace)
+#          https://www.warcrafttavern.com/forever/guides/razorfen-downs-quests/ (the escort)
+#          https://www.destructoid.com/wow-forever-razorfen-downs-quests-guide-after-agamaggan/ (the Shen'dralas chain)
+#          Polestar's forever-db (quest, giver and item ids), data/codex/entrances.json (the entrance),
+#          data/crossings.json (the ways between zones), and its own Shen'dralas guide (the pylons)
+# Things inside have no map position, so the arrow leads to the entrance for them.
+
+# ---------------------------------------------------------------- Minimum level
+# 39: the highest level a main quest here asks for (Bring the Light).
+
+step Minimum level
+  zone Stormwind City
+  tip You need level 39 to take the main quests, and the guide goes on by itself once you reach it. The dungeon itself is for levels 37 to 46.
+  level 39
+
+# ---------------------------------------------------------------- Pick-ups
+
+step Archbishop Benedictus
+  zone Stormwind City
+  tip He is in the Cathedral of Light.
+  accept 3636
+
+step Archmage Lan'dalock
+  zone Alterac Mountains
+  tip He is in Dalaran. Southshore is the closest flight path.
+  accept 96773
+
+# ---------------------------------------------------------------- The way there
+
+step Boat to Theramore
+  when !zone "Dustwallow Marsh"
+  when !zone "The Barrens"
+  when !zone "Thousand Needles"
+  zone Wetlands
+  tip The dungeon is in Horde land, so travel with your group. Take the boat from Menethil Harbor to Theramore. Know the Ratchet flight path already? Go there instead.
+  enter "Dustwallow Marsh" @5.1,63.6
+
+step Theramore
+  when !zone "The Barrens"
+  when !zone "Thousand Needles"
+  zone Dustwallow Marsh
+  tip Learn the flight path, then follow the road north through the marsh into the Barrens. From there, ride south on the main road and keep away from Camp Taurajo, a Horde camp.
+  getfp "Theramore" optional
+  enter "The Barrens" @55.4,4.9
+
+# ---------------------------------------------------------------- Outside the dungeon
+
+step Myriam Moonsinger
+  zone The Barrens
+  tip She stands on a hill just outside the dungeon, east of the top of the Great Lift. Her quest is done out here, so do it before you go in.
+  accept 6626
+
+step A Host of Evil
+  zone The Barrens
+  tip All three kinds are in the camps between the hill and the portal. Many are elites, so go with your group.
+  kill 7873 x8 quest 6626.1           -- Razorfen Battleguard
+  kill 7874 x8 quest 6626.2           -- Razorfen Thornweaver
+  kill 7872 x8 quest 6626.3           -- Death's Head Cultist
+
+step Myriam Moonsinger: hand in
+  when complete 6626
+  zone The Barrens
+  turnin 6626
+
+# ---------------------------------------------------------------- The dungeon
+
+step Razorfen Downs
+  zone The Barrens
+  tip A dungeon for a group of five, at the south end of the Barrens. It is just east of the top of the Great Lift. If two entrances confuse you, this is the east one.
+  enter "Razorfen Downs" @49,93.9
+
+step Belnistrasz
+  zone The Barrens
+  tip He is in a cell in the Murder Pens, before the boss Mordresh Fire Eye. Everyone in the group should hand in his first quest before anyone takes the second one, because the second starts the escort.
+  accept 3523 npc 8516 @49,93.9
+  turnin 3523 npc 8516 @49,93.9
+  accept 3525 npc 8516 @49,93.9
+
+step Extinguishing the Idol
+  when onquest 3525
+  zone The Barrens
+  tip Follow him to the idol and keep the waves of quilboar off him while he works. Plaguemaw the Rotting comes at the end. If he dies, you need a new run.
+  complete 3525 @49,93.9 optional
+  task "The idol is out, or the escort failed"
+
+step Belnistrasz's Brazier
+  when complete 3525
+  zone The Barrens
+  tip Click the brazier that appears by the idol to hand in the quest. It gives a ring.
+  turnin 3525 object 152097 @49,93.9
+
+step Amnennar the Coldbringer
+  zone The Barrens
+  tip The last boss, at the top of the spiral. The Coldbringer's Eye is the blue orb behind him: everyone on that quest should click it.
+  kill 7358 quest 3636.1 @49,93.9
+  collect 276916 quest 96773.1 @49,93.9
+
+# ---------------------------------------------------------------- Hand-ins
+
+step Archmage Lan'dalock: the eye
+  when complete 96773
+  zone Alterac Mountains
+  tip In Dalaran again.
+  turnin 96773
+
+step Archbishop Benedictus: Bring the Light
+  when complete 3636
+  zone Stormwind City
+  tip You get a sword and a necklace.
+  turnin 3636
+
+# ---------------------------------------------------------------- Optional: Agamaggan's Blood, from Shen'dralas
+
+step Shen'dralas: the long chain
+  when !turnedin 93609
+  when !onquest 92914
+  when !turnedin 92914
+  zone Shen'dralas
+  tip Optional, new in Forever: a long chain that leads back to Razorfen Downs and ends with an amulet. It needs a Maraudon run in the middle, a dungeon for about level 46 to 52, so you can also come back for it later. Shen'dralas is south of Desolace, through the Valley of Bones. Fly to Nijel's Point and ride south past Magram Village. Click the crystal of the western pylon from the road on its west side, because elites walk around on the east side.
+  accept 92914 object 577959 optional
+  task "I took Strange Pylons, or I am skipping this chain"
+
+step Strange Pylons: the eastern pylon
+  when onquest 92914
+  zone Shen'dralas
+  tip Go east along the valley road to the end of Bristleback Retreat. Keep away from Kog'thug the Brave, an elite, on the south side of the camp.
+  goto 73.2,23.2 "The eastern pylon"
+
+step Strange Pylons: the temple
+  when onquest 92914
+  zone Shen'dralas
+  tip The third pylon is inside the temple of Shen'dralas, in the middle of the zone. The guards there leave you alone.
+  complete 92914 @47.6,76.7
+
+step Mordent Evenshade
+  when onquest 92914
+  zone Shen'dralas
+  tip He is at his camp on Evenshade's Overlook, north-west of the temple.
+  turnin 92914
+  accept 96010
+
+step Fragments of the Pylons
+  when onquest 96010
+  zone Desolace
+  tip The fragment is at the west edge of Magram Village, the shard at the south end of Gelkis Village. Don't kill the centaurs: they leave you alone until you attack one, and then the whole clan is hostile.
+  collect 255656 quest 96010.1 @68.1,79.2
+  collect 255657 quest 96010.2 @36.1,85.6
+
+step Mordent Evenshade: the fragments
+  when onquest 96010
+  zone Shen'dralas
+  turnin 96010
+  accept 96018
+
+step The Mana Sieve
+  when onquest 96018
+  when !complete 96018
+  zone Shen'dralas
+  tip It is in the temple, beside Historian Biraxas. Then walk through the blue sparks along the road north. You need 4 crystals for each of the two pylons.
+  collect 255662 @45.9,78.2
+  collect 255667 x4 npc 264149 @46.3,42.9
+
+step The western pylon
+  when onquest 96018
+  zone Shen'dralas
+  tip Use the Pile of Pylon Parts on the west side of the pylon. Pull the Protectors to the road one at a time.
+  use 271882 quest 96018.2 @44.0,35.6
+
+step Crystals for the eastern pylon
+  when onquest 96018
+  when !complete 96018
+  zone Shen'dralas
+  tip Collect 4 more crystals from the blue sparks along the road east.
+  collect 255667 x4 npc 264149 @51.3,34.9
+
+step The eastern pylon
+  when onquest 96018
+  zone Shen'dralas
+  tip Come from the west and use the Pile of Pylon Parts again.
+  use 271882 quest 96018.3 @73.4,23.9
+
+step Mordent Evenshade: his story
+  when onquest 96018,93016
+  zone Shen'dralas
+  tip Talk to him again and hear the whole story before you hand in the second quest.
+  turnin 96018
+  accept 93016
+  talk 253471 quest 93016.1
+  turnin 93016
+  accept 93394
+
+step Magister Kirandis and Mithera
+  when onquest 93394
+  zone Shen'dralas
+  tip He is inside the temple. Mithera is on its east side.
+  turnin 93394
+  accept 93341
+
+step Forlorn Gardens
+  when onquest 93341
+  zone Shen'dralas
+  tip The gardens are east of the temple. Look at the pedestal at their south end. The plants attack on sight.
+  complete 93341 @70.3,79.7
+
+step Mithera: Word of the Woods
+  when onquest 93341
+  zone Shen'dralas
+  turnin 93341
+  accept 93594
+
+step Woodwyrd
+  when onquest 93594
+  zone Shen'dralas
+  tip A treant in the middle of the gardens.
+  turnin 93594
+  accept 93404
+
+step Rot and Regret: Maraudon
+  when onquest 93404
+  zone Desolace
+  tip Go to Maraudon with a group and kill Princess Theradras, the last boss. Jump into the pool below her room. Under the stone bridge in the east of the pool, water shoots up: click it for the vial. The boss Rotgrip swims there too.
+  collect 258296 @29.1,62.5            -- Vial of Earth Song Water
+
+step Rot and Regret: the burning treant
+  when onquest 93404
+  zone Shen'dralas
+  tip Use the vial on the big burning tree beside Woodwyrd, not on Woodwyrd himself. Then hand in the quest and choose a reward.
+  use 258296 @69.7,71.8
+  turnin 93404
+  accept 93601
+
+step Kog'thug the Brave
+  when onquest 93601
+  zone Shen'dralas
+  tip He is in Bristleback Retreat, on the south side of the camp. The quilboar around him attack on sight, so bring a friend.
+  turnin 93601
+  accept 93604
+
+step Agamaggan's Blood
+  when onquest 93604
+  zone The Barrens
+  tip You don't have to go into Razorfen Downs. Go up the ramp and over the bridge above the portal, and click the cauldron. It calls an elite of level 42, which drops the blood. Blood from Razorfen Kraul doesn't count.
+  collect 260237 quest 93604.1 @49,93
+
+step Kog'thug the Brave: the blood
+  when onquest 93604
+  zone Shen'dralas
+  turnin 93604
+  accept 93606
+
+step Not on Squealing Terms
+  when onquest 93606
+  zone Shen'dralas
+  tip Pick 5 Vibrant Flowers in the Forlorn Gardens. The plants there drop them too. Then use them to make the bouquet.
+  collect 260245 x5 @69.7,71.8         -- Vibrant Flower
+  use 260245
+  collect 260244 quest 93606.1         -- Benevolent Bouquet
+
+step Quolga the Wise
+  when onquest 93606
+  zone Shen'dralas
+  tip She is in the north of the zone. She gives you the Forlorn Necklace: right-click it to start the last quest.
+  turnin 93606
+  accept 93609 item 260247
+
+step Mithera: Forlorn Necklace
+  when onquest 93609
+  zone Shen'dralas
+  tip Back at the temple. You choose one of two amulets, and the chain ends here for now.
+  turnin 93609
