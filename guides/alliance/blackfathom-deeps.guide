@@ -196,7 +196,7 @@ step Before you leave
   zone Ashenvale
   tip The Twilight's Hammer cultists drop the pendants. The naga and satyrs drop the brain stems, outside the portal too. The whole group shares these drops, so you may need another run.
   complete 1199 @14.5,14.2 optional   -- 10 Twilight Pendants
-  complete 1275 optional              -- 8 Corrupted Brain Stems
+  collect 5952 x8 quest 1275.1 optional -- Corrupted Brain Stems
   task "I have what I need, or I am leaving without it"
 
 # ---------------------------------------------------------------- Hand-ins
