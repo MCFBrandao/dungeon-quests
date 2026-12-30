@@ -1,0 +1,808 @@
+guide dungeon-quests/horde/scholomance
+title Scholomance
+category Dungeons
+folder Horde · 50-60
+faction Horde
+levels 55-60
+zone Western Plaguelands
+coords live
+keywords Scholomance, Scholo, Caer Darrow, Skeleton Key, The Key to Scholomance, All Along the Watchtowers, Skeletal Fragments, Mold Rhymes With..., Krinkle Goodsteel, Fire Plume Forged, Araj's Scarab, Araj the Summoner, Barov Family Fortune, The Last Barov, Barov Peasant Caller, Doctor Theolen Krastinov, Krastinov's Bag of Horrors, Jandice Barov, Kirtonos the Herald, Eva Sarkhoff, Spectral Essence, Magistrate Marduke, Ras Frostwhisper, The Human, The Dying, The Lich, Menethil's Gift, Soulbound Keepsake, Leonid Barthalomew, Plagued Hatchlings, Healthy Dragon Scale, Betina Bigglezink, Dawn's Gambit, Vectus, Tinkee Steamboil, Broodling Essence, Felnok Steelspring, Chillwind Horns, Egg Freezing, Egg Collection, Material Assistance, The Darkreaver Menace, Death Knight Darkreaver, Imp Delivery, Dreadsteed of Xoroth, Paladin Charger, Alexi Barov, The Bulwark, Scarlet Diversions, Justice and Retribution
+reward item 13704
+reward item 15805 15806
+reward item 13544
+reward item 13982 13984 13986
+reward item 14002
+reward item 15853 15854
+reward item 14022
+why All Horde quests of Scholomance, with the Skeleton Key, the long Ras Frostwhisper and Dawn's Gambit chains, and the full class chains as options.
+
+# The level 58-60 dungeon under Caer Darrow. Its quests start at level 52 to 57.
+# To buy: 2 Thorium Bars for the key, and the materials of the class chains.
+# Key (optional, one opens the gate for the group): 5096, 5098, 838, 964, 5514, 5802, 5804, 5511.
+# Main quests: 5341 then 5342, 5382, 5515, 5384, 5529, and 5582 (from a rare drop).
+# Optional chains: 5461 to 5466 (Ras Frostwhisper), which goes through Stratholme and needs a second run;
+#   4726, 4808 to 4810, 4734, 4735, 5522, 5531 to 4771 (Dawn's Gambit), which goes through Upper Blackrock Spire.
+# Class chains, optional: Shaman 7667, 8258; Warlock 7563 to 7631 (Dreadsteed); Paladin 97174 to 97185 (the charger).
+# Sources: https://www.icy-veins.com/wow-forever/scholomance-quests (quests, deeds, rewards)
+#          https://www.warcrafttavern.com/forever/guides/scholomance-quests/ (places inside, based on Classic, as it says)
+#          https://www.magicgameworld.com/how-to-get-the-scholomance-skeleton-key-in-wow-forever/ (the key)
+#          Polestar's forever-db and data/codex (entrance, key), its Plaguelands guides and its class guides darkreaver,
+#          warlock-dreadsteed and paladin-charger (GPL-3.0)
+# Polestar's data says the Skyfury Helm of The Darkreaver Menace is gone in Forever.
+# 5383 is an empty copy of Krastinov's Bag of Horrors in the data. Left out: the repeatable hand-ins and the dungeon set quests.
+# Things inside have no map position, so the arrow leads to the entrance.
+
+# ---------------------------------------------------------------- Minimum level
+# 55: the highest level a main quest here asks for.
+
+step Minimum level
+  zone Orgrimmar
+  tip You need level 55 to take the main quests, and the guide goes on by itself once you reach it. The dungeon itself is for levels 58 to 60.
+  level 55
+
+# ---------------------------------------------------------------- Purchases: Auction House
+
+step Auction House: the Skeleton Key
+  when !turnedin 5802
+  zone Orgrimmar
+  tip Only for the key, which also costs 15 gold. Skip this step if a friend has the key or a rogue opens the gate for your group.
+  auction 12359 x2                     -- Thorium Bar
+
+step Shamans: Auction House
+  only Shaman
+  when level>=58
+  when !turnedin 7667
+  zone Orgrimmar
+  tip Only for the optional Shaman quests. The diamonds are rare and can be expensive, and the reward is only experience and reputation. Skip this step if you don't want to do them.
+  auction 12800 x1                     -- Azerothian Diamond
+  auction 18335 x1                     -- Pristine Black Diamond
+
+step Warlocks: Auction House
+  only Warlock
+  when level>=60
+  when !turnedin 7630
+  zone Orgrimmar
+  tip Only for the optional Dreadsteed chain, which also costs about 420 gold in special goods. Skip this step if you don't want to do it, or gather what your professions allow.
+  auction 9264 x10                     -- Elixir of Shadow Power
+  auction 14344 x6                     -- Large Brilliant Shard
+  auction 11370 x25                    -- Dark Iron Ore
+  auction 15416 x35                    -- Black Dragonscale
+  auction 12360 x3                     -- Arcanite Bar
+
+step Paladins: Auction House: the barding
+  only Paladin
+  when level>=60
+  when !turnedin 97179
+  zone Orgrimmar
+  tip Only for the optional charger chain, which also costs 350 gold in donations. Skip this step if you don't want to do it.
+  auction 14047 x40                    -- Runecloth
+  auction 8836 x10                     -- Arthas' Tears
+  auction 12360 x6                     -- Arcanite Bar
+
+step Paladins: Auction House: the diamonds
+  only Paladin
+  when level>=60
+  when !turnedin 97184
+  zone Orgrimmar
+  tip Also only for the charger chain. Skip this step if you don't want to do it.
+  auction 12800 x1                     -- Azerothian Diamond
+  auction 18335 x1                     -- Pristine Black Diamond
+
+# ---------------------------------------------------------------- Purchases: vendors
+
+step Paladins: Enriched Manna Biscuits
+  only Paladin
+  when level>=60
+  when !turnedin 97186
+  zone Tirisfal Glades
+  tip Only for the optional charger chain. The quartermaster at The Bulwark sells five for 60 silver once the Argent Dawn is Friendly with you.
+  buy 13724 x20 npc 10856 optional  -- Enriched Manna Biscuit
+  task "I have 20, or I am skipping the charger"
+
+# ---------------------------------------------------------------- Optional: the Skeleton Key
+
+step High Executor Derrington: the Skeleton Key
+  when !turnedin 5096
+  when !onquest 5096
+  zone Tirisfal Glades
+  tip Optional: this chain gives you the Skeleton Key, which opens the gate of Scholomance for the whole group. Skip it if a friend has the key. He is at The Bulwark, in the east of the zone.
+  accept 5096 optional
+  task "I took it, or I am skipping the key"
+
+step The Box of Incendiaries
+  when onquest 5096
+  zone Tirisfal Glades
+  tip The box is beside him.
+  collect 12814 @83.1,69.1              -- Flame in a Bottle
+
+step Scarlet Diversions
+  when onquest 5096
+  zone Western Plaguelands
+  tip At the Scarlet camp, burn the command tent with the bottle, then plant the Scourge Banner there.
+  use 12814 quest 5096.1 @40.7,51.9 optional
+  use 12807 quest 5096.1 @40.7,51.9 optional
+  complete 5096 @40.7,51.9
+
+step High Executor Derrington: the watchtowers
+  when onquest 5096
+  zone Tirisfal Glades
+  turnin 5096
+  accept 5098
+
+step The Andorhal watchtowers
+  when onquest 5098
+  zone Western Plaguelands
+  tip Use the Beacon Torch at the foot of each of the four towers. Stay at the edge of the town, because elites walk its streets.
+  use 12815 quest 5098.1 @40.1,71.6 optional
+  kill 10902 quest 5098.1 "Mark Andorhal Tower One with the Beacon Torch"
+  use 12815 quest 5098.2 @42.3,66.2 optional
+  kill 10903 quest 5098.2 "Mark Andorhal Tower Two with the Beacon Torch"
+  use 12815 quest 5098.3 @44.3,63.3 optional
+  kill 10904 quest 5098.3 "Mark Andorhal Tower Three with the Beacon Torch"
+  use 12815 quest 5098.4 @46.6,71.0 optional
+  kill 10905 quest 5098.4 "Mark Andorhal Tower Four with the Beacon Torch"
+
+step High Executor Derrington: Scholomance
+  when onquest 5098
+  zone Tirisfal Glades
+  turnin 5098
+  accept 838
+
+step Apothecary Dithers
+  when onquest 838
+  zone Tirisfal Glades
+  turnin 838
+  accept 964
+
+step Skeletal Fragments
+  when onquest 964
+  zone Western Plaguelands
+  tip The skeletons in the fields around Andorhal drop them.
+  collect 14619 x15 quest 964.1       -- Skeletal Fragments
+
+step Apothecary Dithers: the fragments
+  when onquest 964
+  zone Tirisfal Glades
+  turnin 964
+  accept 5514
+
+step Krinkle Goodsteel
+  when onquest 5514
+  zone Tanaris
+  tip He is in Gadgetzan and takes 15 gold at the hand-in.
+  money 15g
+  turnin 5514
+  accept 5802
+
+step Fire Plume Ridge
+  when onquest 5802
+  zone Un'Goro Crater
+  tip The volcano in the middle of the crater. Use the Skeleton Key Mold at the lava lake on top, with the 2 Thorium Bars in your bags. The fire elementals up there are level 54 and 55.
+  use 14644 quest 5802.1 @49.7,45.6   -- Skeleton Key Mold
+  collect 14645 quest 5802.1 @49.7,45.6 -- Unfinished Skeleton Key
+
+step Apothecary Dithers: the unfinished key
+  when onquest 5802
+  zone Tirisfal Glades
+  turnin 5802
+  accept 5804
+
+step Araj the Summoner
+  when onquest 5804
+  zone Western Plaguelands
+  tip He is a level 61 elite in the middle of Andorhal, so bring your group. The scarab is in the phylactery he leaves behind.
+  kill 1852                            -- Araj the Summoner
+  collect 14610 quest 5804.1         -- Araj's Scarab
+
+step Apothecary Dithers: The Key to Scholomance
+  when onquest 5804
+  zone Tirisfal Glades
+  turnin 5804
+  accept 5511
+  turnin 5511
+
+# ---------------------------------------------------------------- Optional: Dawn's Gambit, before the run
+
+step Tinkee Steamboil: do you want Dawn's Gambit?
+  when !turnedin 4726
+  when !onquest 4726
+  zone Burning Steppes
+  tip Optional and long: this chain goes through Winterspring and Upper Blackrock Spire, and ends with a boss in Scholomance. The reward is one of two weapons. She is in the cave by Flame Crest, in the north.
+  accept 4726 optional
+  task "I took it, or I am skipping this chain"
+
+step Broodling Essence
+  when onquest 4726
+  zone Burning Steppes
+  tip Use her device on a living broodling, then kill it and pick up the essence it leaves. The other dragonkin around them are elite.
+  use 12284 quest 4726.1 @87.8,33.5 optional -- Draco-Incarcinatrix 900
+  collect 12283 x8 quest 4726.1        -- Broodling Essence
+
+step Tinkee Steamboil: the essences
+  when onquest 4726
+  zone Burning Steppes
+  turnin 4726
+  accept 4808
+
+step Felnok Steelspring
+  when onquest 4808
+  zone Winterspring
+  tip He is in Everlook.
+  getfp "Everlook" optional
+  turnin 4808
+  accept 4809
+
+step Chillwind Horns
+  when onquest 4809
+  zone Winterspring
+  tip The chimaeras south-west of Everlook drop them, about one in five.
+  collect 12444 x8 quest 4809.1        -- Uncracked Chillwind Horn
+
+step Felnok Steelspring: the horns
+  when onquest 4809
+  zone Winterspring
+  turnin 4809
+  accept 4810
+
+step Tinkee Steamboil: the package
+  when onquest 4810
+  zone Burning Steppes
+  tip You choose one of two weapons.
+  turnin 4810
+
+step Tinkee Steamboil: Egg Freezing
+  when turnedin 4810
+  when !turnedin 4734
+  zone Burning Steppes
+  level 57
+  accept 4734
+
+step Egg Freezing
+  when onquest 4734
+  zone Burning Steppes
+  tip You need a raid group for Upper Blackrock Spire. In original Classic the door needed a key, the Seal of Ascension. We found no such key in Forever. Use the prototype on an egg in the Rookery.
+  use 12286 quest 4734.1 @32.9,25.3 optional  -- Eggscilloscope Prototype
+  complete 4734 @32.9,25.3
+
+step Tinkee Steamboil: Egg Collection
+  when onquest 4734
+  zone Burning Steppes
+  turnin 4734
+  accept 4735
+
+step Egg Collection
+  when onquest 4735
+  zone Burning Steppes
+  tip Back to the Rookery. Freeze eight eggs with the Eggscilloscope, and collect each one with the Collectronic Module.
+  use 12144 quest 4735.1 @32.9,25.3 optional  -- Eggscilloscope
+  use 12287 quest 4735.1 @32.9,25.3 optional  -- Collectronic Module
+  complete 4735 @32.9,25.3
+
+step Tinkee Steamboil: the eggs
+  when onquest 4735
+  zone Burning Steppes
+  turnin 4735
+  accept 5522
+
+step Leonid Barthalomew: the eggs
+  when onquest 5522
+  zone Eastern Plaguelands
+  tip He is at Light's Hope Chapel, in the east of the zone.
+  turnin 5522
+  accept 5531
+
+step Betina Bigglezink: the eggs
+  when onquest 5531
+  zone Eastern Plaguelands
+  turnin 5531
+  accept 4771
+
+# ---------------------------------------------------------------- Optional class chains: before the run
+
+step Shamans: Sagorne Creststrider
+  only Shaman
+  when level>=58
+  when !turnedin 7667
+  when !onquest 7667
+  zone Orgrimmar
+  tip Optional. He is in the Valley of Wisdom. Bring the two diamonds.
+  level 58
+  accept 7667 optional
+  task "I took it, or I am skipping it"
+
+step Shamans: Sagorne Creststrider: the diamonds
+  only Shaman
+  when onquest 7667
+  zone Orgrimmar
+  collect 12800 quest 7667.1     -- Azerothian Diamond
+  collect 18335 quest 7667.2     -- Pristine Black Diamond
+  turnin 7667
+
+step Shamans: Sagorne Creststrider: The Darkreaver Menace
+  only Shaman
+  when turnedin 7667
+  when !turnedin 8258
+  zone Orgrimmar
+  tip He gives you the Divination Scryer.
+  level 60
+  accept 8258
+
+step Warlocks: Mor'zul Bloodbringer
+  only Warlock
+  when level>=60
+  when !turnedin 7631
+  when !onquest 7563
+  when !turnedin 7563
+  zone Burning Steppes
+  tip Optional: the long chain for your epic mount, with a run in the Scholomance and a ritual in Dire Maul. He is in the far north-west, across the road from the Altar of Storms.
+  level 60
+  accept 7563 optional
+  task "I took it, or I am skipping this chain"
+
+step Warlocks: Raging Beast's Blood
+  only Warlock
+  when onquest 7563
+  zone Winterspring
+  tip Every owlbeast drops it, about one in three.
+  collect 18590 x30 quest 7563.1       -- Raging Beast's Blood
+
+step Warlocks: Wildeyes
+  only Warlock
+  when onquest 7563
+  zone Burning Steppes
+  tip Mor'zul and Gorzeeki stand together. Buy three Shadowy Potions, 6 gold each, and bring 150 gold for the stardust in Felwood.
+  turnin 7563
+  accept 7564
+  turnin 7564
+  accept 7626
+  accept 7627
+  accept 7628
+  accept 7623
+  buy 18802 x3 npc 14437               -- Shadowy Potion
+
+step Warlocks: The ritual pieces
+  only Warlock
+  when onquest 7628
+  zone Burning Steppes
+  tip Hand in what you bought. Then he wants the bars.
+  collect 9264 x10 quest 7626.1 @12.4,31.6 -- Elixir of Shadow Power
+  collect 14344 x6 quest 7627.1 @12.4,31.6 -- Large Brilliant Shard
+  collect 11370 x25 quest 7627.2       -- Dark Iron Ore
+  collect 15416 x35 quest 7628.1       -- Black Dragonscale
+  turnin 7626
+  turnin 7627
+  turnin 7628
+  accept 7630
+  collect 12360 x3 quest 7630.1 @12.4,31.6 -- Arcanite Bar
+  turnin 7630
+
+step Warlocks: Lord Banehollow
+  only Warlock
+  when onquest 7623
+  zone Felwood
+  tip Shadow Hold is the northern of Jaedenar's two caves. Drink a Shadowy Potion at its mouth, and the cult leaves you alone for 20 minutes. He is at the very back, past the red pool and two bridges.
+  goto 35.4,58.6 "Shadow Hold"
+  turnin 7623
+  accept 7624
+
+step Warlocks: Ulathek the Traitor
+  only Warlock
+  when onquest 7624
+  zone Felwood
+  tip He is in a small side room of Shadow Hold. Talk to him, and he attacks with four guards. Drink a new potion before you go back to Banehollow.
+  collect 18719 quest 7624.1           -- The Traitor's Heart
+  turnin 7624
+  accept 7625
+
+step Warlocks: Xorothian Stardust
+  only Warlock
+  when onquest 7625
+  zone Felwood
+  tip Ur'dan beside Banehollow sells it for 150 gold, only while a Shadowy Potion is active.
+  buy 18687 npc 14522                  -- Xorothian Stardust
+
+step Warlocks: Gorzeeki Wildeyes: the imp
+  only Warlock
+  when onquest 7625
+  zone Burning Steppes
+  turnin 7625
+  accept 7629
+
+step Paladins: Garen Largo
+  only Paladin
+  when level>=60
+  when !turnedin 97185
+  when !onquest 97174
+  when !turnedin 97174
+  zone Undercity
+  tip Optional: the long chain for your epic mount, new in Forever, with runs in Stratholme, Dire Maul and the Scholomance.
+  level 60
+  accept 97174 npc 260093 optional
+  task "I took it, or I am skipping this chain"
+
+step Paladins: Danitha Morr
+  only Paladin
+  when onquest 97174
+  zone Tirisfal Glades
+  tip She is upstairs in Bandarion Keep, in the west of the zone.
+  turnin 97174
+  accept 97175
+
+step Paladins: Zayus
+  only Paladin
+  when onquest 97175
+  zone Orgrimmar
+  tip He is in the Valley of Spirits and takes 150 gold at the hand-in.
+  money 150g
+  turnin 97175
+  accept 97177
+
+step Paladins: Danitha Morr: the censer
+  only Paladin
+  when onquest 97177
+  zone Tirisfal Glades
+  turnin 97177
+  accept 97176
+
+step Paladins: Exorcising Terrordale
+  only Paladin
+  when onquest 97176
+  zone Eastern Plaguelands
+  tip Stand in a green glowing patch in Terrordale, in the far north-west, and use the censer there. Up to three spirits come at once.
+  use 18752 quest 97176.1 @14.5,25.5
+  kill 14564 x25 quest 97176.1          -- Terrordale Spirit
+
+step Paladins: Danitha Morr: Ott
+  only Paladin
+  when onquest 97176
+  zone Tirisfal Glades
+  turnin 97176
+  accept 97178
+
+step Paladins: Ott
+  only Paladin
+  when onquest 97178
+  zone Hillsbrad Foothills
+  tip He is the smith of Tarren Mill.
+  turnin 97178
+  accept 97179
+
+step Paladins: Stratholme Holy Water
+  only Paladin
+  when onquest 97179
+  zone Eastern Plaguelands
+  tip Stratholme is a dungeon for five. The supply crates along its streets hold the water, and some let out rats. The main gate needs no key.
+  collect 13180 x5 quest 97179.1 @26.6,10.6 -- Stratholme Holy Water
+
+step Paladins: Ott: the barding
+  only Paladin
+  when onquest 97179
+  zone Hillsbrad Foothills
+  tip Bring what you bought and 150 gold.
+  collect 8836 x10 quest 97179.2        -- Arthas' Tears
+  collect 14047 x40 quest 97179.3        -- Runecloth
+  collect 12360 x6 quest 97179.4 @60.4,26.2  -- Arcanite Bar
+  money 150g
+  turnin 97179
+  accept 97180
+
+step Paladins: Danitha Morr: the barding
+  only Paladin
+  when onquest 97180
+  zone Tirisfal Glades
+  turnin 97180
+  accept 97182
+
+step Paladins: Nathanos Blightcaller
+  only Paladin
+  when onquest 97182
+  zone Eastern Plaguelands
+  tip He is at the Marris Stead, in the west of the zone. Bring the 20 biscuits and 50 gold, and you get the horse feed.
+  money 50g
+  accept 97186
+  collect 13724 x20 quest 97186.1 @22.2,63.5  -- Enriched Manna Biscuit
+  turnin 97186
+  collect 18775 quest 97182.1 @22.2,63.5    -- Manna-Enriched Horse Feed
+
+step Paladins: Dire Maul: Tendris Warpwood
+  only Paladin
+  when onquest 97182
+  zone Feralas
+  tip You need a group and the Crescent Key for the western wing of Dire Maul. Our Dire Maul guide tells you where the key is. He is at the far end of the first courtyard. Kill the Ironbark Protectors around him first, because he calls them all. The spirit appears when he dies.
+  kill 11489 @60.3,30.1                       -- Tendris Warpwood
+  turnin 97182 npc 14566 @60.3,30.1
+  accept 97183 npc 14566 @60.3,30.1
+
+step Paladins: Danitha Morr: the diamonds
+  only Paladin
+  when onquest 97183
+  zone Tirisfal Glades
+  turnin 97183
+  accept 97184
+  collect 12800 quest 97184.1           -- Azerothian Diamond
+  collect 18335 quest 97184.2           -- Pristine Black Diamond
+  turnin 97184
+  accept 97185
+
+step Paladins: Danitha Morr: the satchel
+  only Paladin
+  when onquest 97185
+  zone Tirisfal Glades
+  tip Open the satchel and keep the scryer and the barding.
+  use 276785 quest 97185.2 @22.1,44.7
+  collect 18792 quest 97185.2 @22.1,44.7      -- Blessed Arcanite Barding
+
+# ---------------------------------------------------------------- Pick-ups
+
+step Alexi Barov
+  zone Tirisfal Glades
+  tip He is by The Bulwark, in the east of the zone.
+  accept 5341 npc 11022 @83.1,71.6
+
+step Betina Bigglezink
+  zone Eastern Plaguelands
+  tip She is at Light's Hope Chapel, in the east of the zone.
+  getfp "Light's Hope Chapel" optional
+  accept 5529
+
+step Eva Sarkhoff
+  zone Western Plaguelands
+  tip She is a ghost in Caer Darrow, the island town, close to the gate of Scholomance. Talk to her until she offers the quest.
+  accept 5382
+
+# ---------------------------------------------------------------- The dungeon
+
+step Scholomance
+  zone Western Plaguelands
+  tip A dungeon for a group of five. The gate needs the Skeleton Key or a rogue. Tell your group to leave Jandice Barov and Kirtonos the Herald alive at first, because their quests come one after the other from Eva, who stands right outside.
+  enter "Scholomance" @69.7,73.2
+
+step The Deed to Southshore
+  zone Western Plaguelands
+  tip In the first big room, the Reliquary, on the left at the back.
+  collect 13450 quest 5341.3 @69.7,73.2      -- The Deed to Southshore
+
+step The Deed to Tarren Mill
+  zone Western Plaguelands
+  tip Go through the Chamber of Summoning. The deed is on a desk at the back right of the next big room.
+  collect 13451 quest 5341.4 @69.7,73.2      -- The Deed to Tarren Mill
+
+step Plagued Hatchlings
+  zone Western Plaguelands
+  tip They are in the Great Ossuary, on the way to Rattlegore. There are only a few more than 20, so kill them all. They may drop a Healthy Dragon Scale, which starts a small quest.
+  kill 10678 x20 quest 5529.1 @69.7,73.2        -- Plagued Hatchling
+
+step Rattlegore
+  zone Western Plaguelands
+  tip The boss of the Great Ossuary. He drops the Viewing Room Key.
+  collect 13873 @69.7,73.2 optional        -- Viewing Room Key
+  task "Rattlegore is dead"
+
+step Shamans: Death Knight Darkreaver
+  only Shaman
+  when onquest 8258
+  zone Western Plaguelands
+  tip Clear Rattlegore's room and use the Divination Scryer in its centre. Four waves of spirits come, then Darkreaver. He can take control of a player.
+  use 18746 quest 8258.1 @69.7,73.2 optional  -- Divination Scryer
+  collect 18880 quest 8258.1 @69.7,73.2       -- Darkreaver's Head
+
+step Paladins: The Great Ossuary
+  only Paladin
+  when onquest 97185
+  zone Western Plaguelands
+  tip In the Scholomance, clear Rattlegore's room and use the scryer in its centre. Judge the four waves of spirits with Wisdom, Justice, Righteousness and Light, then kill Death Knight Darkreaver. Use the soul inside this room, and talk to his fallen charger.
+  collect 276784 @69.7,73.2               -- Charger's Lost Soul
+  use 276784 quest 97185.1 @69.7,73.2
+  collect 276783 quest 97185.1 @69.7,73.2      -- Spirit of Retribution
+  turnin 97185 npc 14568 @69.7,73.2
+
+step Dawn's Gambit: Vectus
+  when onquest 4771
+  zone Western Plaguelands
+  tip Use Dawn's Gambit in the Viewing Room. The students turn into enemies, and then you can kill Vectus.
+  use 12368 quest 4771.2 @69.7,73.2             -- Dawn's Gambit
+  kill 10432 quest 4771.1 @69.7,73.2
+
+step The Deed to Brill
+  zone Western Plaguelands
+  tip In the laboratory, in the alcove behind Ras Frostwhisper.
+  collect 13471 quest 5341.1 @69.7,73.2      -- The Deed to Brill
+
+step Warlocks: the imp
+  only Warlock
+  when onquest 7629
+  zone Western Plaguelands
+  tip Use the jar at the alchemy tables in Ras Frostwhisper's laboratory, in a party, not in a raid.
+  use 18688 quest 7629.1 @69.7,73.2
+  complete 7629 @69.7,73.2
+
+step Doctor Theolen Krastinov
+  zone Western Plaguelands
+  tip Kill him, then click the two remains in his room.
+  kill 11261 quest 5382.1 @69.7,73.2
+  interact 176544 quest 5382.2 @69.7,73.2       -- Remains of Eva Sarkhoff
+  interact 176545 quest 5382.3 @69.7,73.2       -- Remains of Lucien Sarkhoff
+
+step The Deed to Caer Darrow
+  zone Western Plaguelands
+  tip In the Barov Family Vault, beside Lord Alexei Barov.
+  collect 13448 quest 5341.2 @69.7,73.2      -- The Deed to Caer Darrow
+
+step Eva Sarkhoff: Krastinov
+  when onquest 5382
+  zone Western Plaguelands
+  tip Go out to her while your group waits inside.
+  turnin 5382
+  accept 5515
+
+step Jandice Barov
+  when onquest 5515
+  zone Western Plaguelands
+  tip She makes copies of herself in the fight. She drops the bag.
+  collect 13725 quest 5515.1 @69.7,73.2         -- Krastinov's Bag of Horrors
+
+step Eva Sarkhoff: the bag
+  when onquest 5515
+  zone Western Plaguelands
+  tip She gives you the Blood of Innocents.
+  turnin 5515
+  accept 5384
+
+step Kirtonos the Herald
+  when onquest 5384
+  zone Western Plaguelands
+  tip Use the blood at the brazier on the balcony of the Chamber of Summoning. He flies in and attacks.
+  use 13523 quest 5384.1 @69.7,73.2 optional    -- Blood of Innocents
+  kill 10506 quest 5384.1 @69.7,73.2
+
+# ---------------------------------------------------------------- Hand-ins
+
+step Eva Sarkhoff: Kirtonos
+  when complete 5384
+  zone Western Plaguelands
+  tip You choose one of two rewards and also get the Spectral Essence, a trinket that shows you the other ghosts of the town.
+  turnin 5384
+
+# ---------------------------------------------------------------- Optional: Ras Frostwhisper
+
+step Magistrate Marduke
+  when turnedin 5384
+  when !turnedin 5461
+  when !onquest 5461
+  zone Western Plaguelands
+  tip Optional: a long chain through Stromgarde and Stratholme, and then a second run here. You choose one of three weapons and helms, and also get a shield. He is a ghost near Eva. Wear the Spectral Essence to see him.
+  level 57
+  accept 5461 optional
+  task "I took it, or I am skipping this chain"
+
+step The Keepsake of Remembrance
+  when onquest 5461
+  zone Arathi Highlands
+  tip A book in one of the ruined houses of Stromgarde Keep, in the west. It is not always in the same house. Elites live there.
+  collect 13585 quest 5461.1           -- Keepsake of Remembrance
+
+step Magistrate Marduke: the keepsake
+  when onquest 5461
+  zone Western Plaguelands
+  tip Wear the Spectral Essence.
+  turnin 5461
+  accept 5462
+
+step Leonid Barthalomew
+  when onquest 5462
+  zone Eastern Plaguelands
+  tip He is at Light's Hope Chapel.
+  turnin 5462
+  accept 5463
+
+step Menethil's Gift: Stratholme
+  when onquest 5463
+  zone Eastern Plaguelands
+  tip You need a group for the undead side of Stratholme. The spot is a glowing sign on the floor in front of Baron Rivendare, the last boss.
+  turnin 5463 object 176631 @41.6,16.0
+  accept 5464 object 176631 @41.6,16.0
+
+step Leonid Barthalomew: the gift
+  when onquest 5464
+  zone Eastern Plaguelands
+  turnin 5464
+  accept 5465
+
+step Magistrate Marduke: the Soulbound Keepsake
+  when onquest 5465
+  zone Western Plaguelands
+  turnin 5465
+  accept 5466
+
+step The Lich, Ras Frostwhisper
+  when onquest 5466
+  zone Western Plaguelands
+  tip Back in Scholomance, use the Soulbound Keepsake on him while he is a lich. It takes 10 seconds, so protect the player who uses it. Kill him only after he turns into a human, or he won't drop the head.
+  use 13752 quest 5466.1 @69.7,73.2 optional    -- Soulbound Keepsake
+  collect 13626 quest 5466.1 @69.7,73.2         -- Human Head of Ras Frostwhisper
+
+step Magistrate Marduke: the head
+  when complete 5466
+  zone Western Plaguelands
+  turnin 5466
+
+# ---------------------------------------------------------------- Hand-ins: Light's Hope Chapel and the Barovs
+
+step Betina Bigglezink: the hatchlings
+  when complete 5529
+  zone Eastern Plaguelands
+  turnin 5529
+
+step Healthy Dragon Scale
+  when has 13920
+  when turnedin 5529
+  when !turnedin 5582
+  zone Eastern Plaguelands
+  tip You found the scale. Use it to start the quest.
+  accept 5582 item 13920
+
+step Betina Bigglezink: the scale
+  when onquest 5582
+  zone Eastern Plaguelands
+  turnin 5582
+
+step Betina Bigglezink: Dawn's Gambit
+  when complete 4771
+  zone Eastern Plaguelands
+  tip You choose one of two weapons.
+  turnin 4771
+
+step Alexi Barov: the deeds
+  when complete 5341
+  zone Tirisfal Glades
+  turnin 5341 npc 11022 @83.1,71.6
+
+step Alexi Barov: The Last Barov
+  when turnedin 5341
+  when !turnedin 5342
+  when !onquest 5342
+  zone Tirisfal Glades
+  tip Optional: he wants his brother dead, and the brother stands beside the other faction's camp. The reward is a trinket that calls peasants to fight for you.
+  accept 5342 npc 11022 @83.1,71.6 optional
+  task "I took it, or I am skipping it"
+
+step Weldon Barov
+  when onquest 5342
+  zone Western Plaguelands
+  tip He is by Chillwind Camp, the Alliance camp, so bring your group. The Alliance may fight back.
+  collect 13469 quest 5342.1 @43.4,83.7 -- Head of Weldon Barov
+
+step Alexi Barov: the head
+  when complete 5342
+  zone Tirisfal Glades
+  turnin 5342 npc 11022 @83.1,71.6
+
+# ---------------------------------------------------------------- Optional class chains: after the run
+
+step Shamans: Sagorne Creststrider: the head
+  only Shaman
+  when complete 8258
+  zone Orgrimmar
+  turnin 8258
+
+step Warlocks: Mor'zul Bloodbringer: the ritual
+  only Warlock
+  when onquest 7629
+  zone Burning Steppes
+  tip Buy J'eevee's Jar for 150 gold, the Black Lodestone for 50 and the Xorothian Glyphs for 50, unless a warlock in your group brings theirs. Take 15 Soul Shards.
+  turnin 7629
+  accept 7631
+  buy 18663 npc 14437 optional         -- J'eevee's Jar
+  buy 18629 npc 14437 optional         -- Black Lodestone
+  buy 18670 npc 14437 optional         -- Xorothian Glyphs
+  task "I have the ritual goods, or a friend brings them"
+
+step Warlocks: Dreadsteed of Xoroth
+  only Warlock
+  when onquest 7631
+  zone Feralas
+  tip You need a group for the western wing of Dire Maul, and the Crescent Key. Kill the guardians of the five pylons and Immol'thar first. Then use J'eevee's Jar where he stood. Ignore the imps and kill the Dread Guards. When one of the three ritual objects goes out, use the Black Lodestone on it. After about six minutes the circle is complete: use the glyphs and kill the Dreadsteed. Then talk to its spirit.
+  use 18663 quest 7631.1 @60.3,30.1 optional
+  use 18670 quest 7631.1 @60.3,30.1 optional
+  kill 14502 quest 7631.1 @60.3,30.1
+  turnin 7631 npc 14504 @60.3,30.1
