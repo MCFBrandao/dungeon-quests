@@ -1,0 +1,156 @@
+guide dungeon-quests/horde/city-of-dalaran
+title City of Dalaran
+category Dungeons
+folder Horde · 30-40
+faction Horde
+levels 28-35
+zone Undercity
+coords live
+keywords City of Dalaran, Dalaran, Alterac Mountains, Dalaran Sewer Key, sewers, attunement, Magus Wordeen Voidglare, Tarren Mill, Prison Break In, Bloodstone, Key to the City, Grimy Key, Warden's Footlocker, Dalaran Patrols, Blood in the Streets, Image of Archmage Modera, Heart of Disruption, Arcane Mote, Shrewd Negotiations, The Grave Knight, Melisara, Atrexis the Grave Knight, Opportunistic Education, Rexxie Copperclutch, The Founding of Dalaran, Source of Power, Doctor Martin Felben, Cracked Sentry Core, Shade of the Archmage, Black Tome, Tome of Dalaran, Lyn the Ignored
+reward item 279843 279842 279844
+reward item 279846 279845
+reward item 251963 251965
+reward item 279848 279847
+why All four Horde quests of this new Forever dungeon, with the full Tarren Mill chain for the Dalaran Sewer Key.
+
+# The new Forever dungeon in the Alterac Mountains, level 28-35.
+# Nothing is bought: everything the quests ask for is looted, so there is no purchase step.
+# The key: Prison Break In (544) and Key to the City (93680), then Dalaran Patrols (545), then Blood in the Streets
+#   (92434), all from level 30. That opens Heart of Disruption (96984), which gives the Dalaran Sewer Key when accepted.
+# In the dungeon: 96984, The Grave Knight (96986), Source of Power (96988) and Opportunistic Education (96987, given and
+#   handed in inside). After it: Shrewd Negotiations (97287).
+# Left out: Stone Tokens and Bracers of Binding (556, 557). They are in the same places, but the key doesn't need them.
+# Optional: the Black Tome from Shadowfang Keep becomes the Tome of Dalaran, which calls Lyn the Ignored inside.
+# The sources list no class quest here.
+# Sources: https://www.icy-veins.com/wow-forever/city-of-dalaran-quests and city-of-dalaran-guide (quests, bosses, rewards)
+#          https://warcraft.wiki.gg/wiki/City_of_Dalaran (the order of the key chain)
+#          https://www.warcrafttavern.com/forever/guides/city-of-dalaran-quests/ (the camp, places inside)
+#          Polestar's forever-db (quest, giver and item ids), data/codex/entrances.json and attunements.json (the way
+#          in, the key, the tome), and its own Arathi Highlands guide (the guards around Dalaran)
+# Things inside have no map position, so the arrow leads to the entrance for them.
+
+# ---------------------------------------------------------------- Pick-ups
+
+step Doctor Martin Felben
+  zone Undercity
+  tip He is in the Apothecarium.
+  accept 96988
+
+step Tarren Mill
+  zone Hillsbrad Foothills
+  tip Magus Wordeen Voidglare gives the chain for the Dalaran Sewer Key, from level 30. One key is enough for the whole group, but everyone needs this chain for Heart of Disruption.
+  getfp "Tarren Mill" optional
+  accept 96986                        -- Melisara
+  level 30
+  accept 544                          -- Magus Wordeen Voidglare
+  accept 93680
+
+step The Lordamere Internment Camp
+  zone Alterac Mountains
+  tip The camp is south of Dalaran. The key is in the Warden's Footlocker in Kegan Darkmar's house, and Warden Belamoore guards it. Stay away from the violet dome: its level 55 guards attack the Horde, and one patrols the road into the camp.
+  collect 3691 quest 544.1            -- Bloodstone Wedge, from Dermot
+  collect 3689 quest 544.2            -- Bloodstone Marble, from Ricter
+  collect 3690 quest 544.3            -- Bloodstone Shard, from Alina
+  collect 3688 quest 544.4            -- Bloodstone Oval, from Kegan Darkmar
+  collect 279469 quest 93680.1 @16.4,89.3 -- Grimy Key
+
+step Magus Wordeen Voidglare: Dalaran Patrols
+  zone Hillsbrad Foothills
+  level 30
+  turnin 544
+  turnin 93680
+  accept 545
+
+step The ruins by Dalaran
+  zone Alterac Mountains
+  tip Work the outer edge of the ruins and don't go up to the dome.
+  kill 2358 x6 quest 545.1            -- Dalaran Summoner
+  kill 2359 x8 quest 545.2            -- Elemental Slave
+
+step Magus Wordeen Voidglare: Blood in the Streets
+  zone Hillsbrad Foothills
+  level 30
+  turnin 545
+  accept 92434
+
+step Image of Archmage Modera
+  zone Silverpine Forest
+  tip The image stands on the shore of Lordamere Lake, outside Dalaran's western wall. Heart of Disruption gives you the Dalaran Sewer Key: keep the quest until you are inside.
+  talk 269127 quest 92434.1
+  turnin 92434
+  accept 96984
+
+step The Black Tome
+  when has 276561
+  zone Silverpine Forest
+  tip Optional: use the Black Tome from Shadowfang Keep at the blue crystal beside Archmage Ataeric, in Ambermill's town hall. It becomes the Tome of Dalaran, which calls a hidden boss in this dungeon. The mages there may attack you.
+  goto 63.4,64.3 "Ambermill's town hall"
+  task "I have the Tome of Dalaran, or I am skipping it"
+
+# ---------------------------------------------------------------- The dungeon
+
+step City of Dalaran
+  zone Alterac Mountains
+  tip A dungeon for a group of five. The sewer grate is in the western wall, close to Modera's image, and one key opens it for the group.
+  enter "City of Dalaran" @8.5,59.2
+
+step The sewers
+  zone Alterac Mountains
+  tip Rexxie Copperclutch is near the entrance, on the right. Atrexis, the first boss, is in the middle of the sewers.
+  accept 96987 npc 268743 @8.5,59.2   -- Rexxie Copperclutch, inside
+  complete 96986 @8.5,59.2            -- Atrexis the Grave Knight
+
+step Lyn the Ignored
+  when has 275989
+  zone Alterac Mountains
+  tip Optional: this is the hidden boss. Use the Tome of Dalaran at the summoning circle in the sewers, past Atrexis.
+  task "Lyn is dead, or I am skipping this boss"
+
+step The Founding of Dalaran
+  zone Alterac Mountains
+  tip The book is on a shelf in the Alliance sanctum, up in the city, south of the way to the last boss.
+  complete 96987 @8.5,59.2            -- The Founding of Dalaran
+
+step Shade of the Archmage
+  zone Alterac Mountains
+  tip The last boss. Archmage Modera, at the Violet Citadel, opens a portal to him. Loot the Arcane Mote.
+  complete 96984 @8.5,59.2            -- Arcane Mote
+
+step Before you leave
+  zone Alterac Mountains
+  tip The Fragmented Sentries in the city drop the six cores, and the group shares them, so you may need another run.
+  complete 96988 @8.5,59.2 optional   -- 6 Cracked Sentry Cores
+  task "I have the cores, or I am leaving without them"
+
+step Rexxie Copperclutch
+  when complete 96987
+  zone Alterac Mountains
+  tip Rexxie is still in the sewers, inside the dungeon. Hand in the book before you use your Hearthstone.
+  turnin 96987 npc 268743 @8.5,59.2   -- Rexxie Copperclutch, inside
+
+# ---------------------------------------------------------------- Hand-ins
+
+step Melisara
+  when complete 96986
+  zone Hillsbrad Foothills
+  tip Melisara is in Tarren Mill.
+  turnin 96986
+
+step Magus Wordeen Voidglare: Heart of Disruption
+  when complete 96984
+  zone Hillsbrad Foothills
+  tip He is in Tarren Mill. He gives you the mote again, for Modera.
+  turnin 96984
+  accept 97287
+
+step Doctor Martin Felben: the cores
+  when complete 96988
+  zone Undercity
+  tip Back in the Apothecarium.
+  turnin 96988
+
+step Image of Archmage Modera: Shrewd Negotiations
+  when onquest 97287
+  zone Silverpine Forest
+  tip Back on the lake shore, outside Dalaran.
+  turnin 97287

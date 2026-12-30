@@ -1,0 +1,119 @@
+guide dungeon-quests/alliance/city-of-dalaran
+title City of Dalaran
+category Dungeons
+folder Alliance · 30-40
+faction Alliance
+levels 28-35
+zone Stormwind City
+coords live
+keywords City of Dalaran, Dalaran, Alterac Mountains, Dalaran Sewer Key, sewers, An Alarming Request, Emissary Jacques, Image of Archmage Modera, Heart of Disruption, Arcane Mote, Starving Arcane, Friend of the Kirin Tor, Archmage Celindra, Kirin Tor, A Green Sample, Shylamiir, Fel Infused Blossom, Power Overwhelming, High Sorcerer Andromath, Arcanic Enigma, Shade of the Archmage, Black Tome, Tome of Dalaran, Lyn the Ignored
+reward item 279840 279839 279841
+reward item 279837 279838
+reward item 279836 279835
+reward item 251962 279849
+why All four Alliance quests of this new Forever dungeon, with the Dalaran Sewer Key and the Kirin Tor quests around it.
+
+# The new Forever dungeon in the Alterac Mountains, level 28-35.
+# Nothing is bought: everything the quests ask for is looted inside, so there is no purchase step.
+# Before the run: An Alarming Request (92432, from 30) opens Starving Arcane (92457) and Heart of Disruption (92458).
+#   Accepting 92458 gives the Dalaran Sewer Key. A Green Sample (92456) and Power Overwhelming (92489) need nothing.
+# After the run: Friend of the Kirin Tor (92459) follows Heart of Disruption.
+# Optional: the Black Tome from Shadowfang Keep becomes the Tome of Dalaran, which calls Lyn the Ignored inside.
+# The sources list no class quest here.
+# Sources: https://www.icy-veins.com/wow-forever/city-of-dalaran-quests and city-of-dalaran-guide (quests, bosses, rewards)
+#          https://warcraft.wiki.gg/wiki/City_of_Dalaran (quest list, the key)
+#          https://www.warcrafttavern.com/forever/guides/city-of-dalaran-quests/ (places inside)
+#          Polestar's forever-db (quest, giver and item ids), data/codex/entrances.json and attunements.json (the ways
+#          in, the key, the tome)
+# Things inside have no map position, so the arrow leads to the entrance for them.
+
+# ---------------------------------------------------------------- Pick-ups
+
+step Stormwind
+  zone Stormwind City
+  tip Shylamiir is in the Park. High Sorcerer Andromath is in the Wizard's Sanctum, in the Mage Quarter.
+  accept 92456                        -- Shylamiir
+  accept 92489                        -- High Sorcerer Andromath
+
+step Emissary Jacques
+  zone Hillsbrad Foothills
+  tip He is by the town hall in Southshore. His quest opens at level 30, and it leads to the Dalaran Sewer Key.
+  level 30
+  getfp "Southshore" optional
+  accept 92432
+
+step Image of Archmage Modera
+  zone Silverpine Forest
+  tip The image stands on the shore of Lordamere Lake, outside Dalaran's western wall. Heart of Disruption gives you the Dalaran Sewer Key: keep the quest until you are inside.
+  turnin 92432
+  accept 92457
+  accept 92458
+
+step The Black Tome
+  when has 276561
+  zone Silverpine Forest
+  tip Optional: use the Black Tome from Shadowfang Keep at the blue crystal beside Archmage Ataeric, in Ambermill's town hall. It becomes the Tome of Dalaran, which calls a hidden boss in this dungeon.
+  goto 63.4,64.3 "Ambermill's town hall"
+  task "I have the Tome of Dalaran, or I am skipping it"
+
+# ---------------------------------------------------------------- The dungeon
+
+step City of Dalaran
+  zone Alterac Mountains
+  tip A dungeon for a group of five. The sewer grate is in the western wall, close to Modera's image, and one key opens it for the group. Without a key, use the sewer pipe in Cantrips & Crows, inside the city at 14.7,63.0.
+  enter "City of Dalaran" @8.5,59.2
+
+step Lyn the Ignored
+  when has 275989
+  zone Alterac Mountains
+  tip Optional: this is the hidden boss. Use the Tome of Dalaran at the summoning circle in the sewers, past the first boss, Atrexis the Grave Knight.
+  task "Lyn is dead, or I am skipping this boss"
+
+step The streets of Dalaran
+  zone Alterac Mountains
+  tip The Fel Ancient guards the square in the middle of the city, and the blossom grows in the grass near him. Magus Fansy Goodbringer, on the east side, lowers the shield. The Arcanic Enigma patrols the north-east.
+  complete 92456 @8.5,59.2            -- Fel Infused Blossom
+  complete 92489 @8.5,59.2            -- Arcanic Enigma
+
+step Shade of the Archmage
+  zone Alterac Mountains
+  tip The last boss. Archmage Modera, at the Violet Citadel, opens a portal to him. Loot the Arcane Mote.
+  complete 92458 @8.5,59.2            -- Arcane Mote
+
+step Before you leave
+  zone Alterac Mountains
+  tip Starving Arcane wants 8 Seeking Remnants, 8 Saturated Remnants and 8 Mana Echoes from the streets. Icy Veins says one run doesn't have enough, so you may need another.
+  complete 92457 @8.5,59.2 optional
+  task "I have all the kills, or I am leaving without them"
+
+# ---------------------------------------------------------------- Hand-ins
+
+step Image of Archmage Modera: Heart of Disruption
+  when complete 92458
+  zone Silverpine Forest
+  tip Back at the camp on the lake shore. The image gives you the mote again for Archmage Celindra.
+  turnin 92458
+  accept 92459
+
+step Image of Archmage Modera: Starving Arcane
+  when complete 92457
+  zone Silverpine Forest
+  turnin 92457
+
+step Archmage Celindra
+  when onquest 92459
+  zone Alterac Mountains
+  tip Archmage Celindra is in the Violet Citadel, in the open city of Dalaran, not in the dungeon.
+  turnin 92459
+
+step Shylamiir
+  when complete 92456
+  zone Stormwind City
+  tip Back in the Park.
+  turnin 92456
+
+step High Sorcerer Andromath
+  when complete 92489
+  zone Stormwind City
+  tip Back in the Wizard's Sanctum.
+  turnin 92489
