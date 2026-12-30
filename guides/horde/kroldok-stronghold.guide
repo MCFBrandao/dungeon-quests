@@ -1,0 +1,299 @@
+guide dungeon-quests/horde/kroldok-stronghold
+title Krol'dok Stronghold
+category Dungeons
+folder Horde · 40-50
+faction Horde
+levels 40-45
+zone Orgrimmar
+coords live
+keywords Krol'dok Stronghold, Riverglades, Eye of Mugg, Overlord Mugg, Krom'rosh, Rog'mar, Tome of Twilight, Nar'gurk, Tran'gul, A Token of Vengeance, Cultist Ear, Da'grosh, Krol'dok Moulding, Key Ingredients, Krol'dok Compound Key, Kreza Darkthorn, Tunk, A Message in Blood, Food for the Taking, Show Them How It's Done, Encroaching Twilight, Twilight Missives, Digging for Answers, Clubtoe, The Purple Ones, Sickening Lights, Twilight No More!, Chogg'Zac, Land of Giants, Clugfist, Bolder'ok, The Wayward Warrior, Bring Me His Head, Overlord Kilgar
+reward item 279852 279480 279853
+reward item 279859 279860
+reward item 267090
+reward item 267089
+why All Horde quests of Krol'dok Stronghold, with the long Riverglades chain that opens them and the Compound Key.
+
+# The level 40-45 dungeon in the north of the Riverglades, new in Forever.
+# Purchases: 12 Iron Bars and 4 Thick Leather, only for the optional Krol'dok Compound Key (94974).
+# Before it, in order: 93786 and 93787, 94483, 94672 and 94680, 94727, 95417, 95601 and 95602, 95427, 95418, 95420, 95424 and
+#   95425, 95428, 94744, then 94745 and 94748, 95431 and 95432, 94768, 95278. Polestar's data ties all of them to Tome of Twilight.
+# In the dungeon: Eye of Mugg (94968), Tome of Twilight (94972), A Token of Vengeance (94975), and Krol'dok Moulding (94973),
+#   which starts from an item inside.
+# After it: Key Ingredients (94974) for the key.
+# Left out: Krol'dok No More! (95056). No source says who gives it or who takes it.
+# The sources list no class quest here.
+# Sources: https://www.warcrafttavern.com/forever/guides/kroldok-stronghold-quests/ and kroldok-stronghold/ (quests, bosses)
+#          https://www.wowhead.com/forever/guide/dungeons/every-dungeon-quest-location (quests)
+#          https://www.method.gg/wow-forever/full-quest-guide-for-kroldok-stronghold-in-wow-forever-how-to-get-and-complete-all-quests
+#          https://www.destructoid.com/how-to-get-the-compound-key-in-wow-forever-and-kroldok-stronghold-quests-order/ (the key)
+#          Polestar's forever-db (quest, giver and item ids), data/codex/entrances.json and attunements.json (the entrance and
+#          the key), data/crossings.json (the ways between zones), and its own Riverglades guides (the places of the chain)
+# Things inside have no map position, so the arrow leads to the entrance for them.
+
+# ---------------------------------------------------------------- Minimum level
+# 40: the highest level a main quest here asks for (Eye of Mugg).
+
+step Minimum level
+  zone Orgrimmar
+  tip You need level 40 to take the main quests, and the guide goes on by itself once you reach it. The dungeon itself is for levels 40 to 45, and the last quests before it are against enemies of level 43 to 46.
+  level 40
+
+# ---------------------------------------------------------------- Purchases
+
+step Purchases: Auction House
+  when !turnedin 94974
+  zone Orgrimmar
+  tip Only for the optional Krol'dok Compound Key, which opens a shortcut to the last boss on later runs. Skip this step if you don't want the key.
+  auction 3575 x12                    -- Iron Bar
+  auction 4304 x4                     -- Thick Leather
+
+# ---------------------------------------------------------------- The way there
+
+step Into the Riverglades: from Kargath
+  when !zone "Riverglades"
+  when !onquest 93786
+  when !turnedin 93786
+  when taxi "Kargath"
+  zone Badlands
+  tip Fly to Kargath and ride south-east across the Badlands to the pass at the southern edge. If you know the flight path to Rog'mar, fly there instead.
+  goto 55.0,93.0 "The pass into the Riverglades"
+
+step Into the Riverglades: the goblin boat
+  when !zone "Riverglades"
+  when !onquest 93786
+  when !turnedin 93786
+  when !taxi "Kargath"
+  zone Tanaris
+  tip Without Kargath's flight path, take the goblin boat from Steamwheedle Port, north-east of Gadgetzan, to Powderfuse Port. Then ride west to Rog'mar.
+  goto 67.57,23.1 "The boat to Powderfuse Port"
+
+# ---------------------------------------------------------------- The chain before the dungeon
+
+step Krom'rosh
+  zone Riverglades
+  tip Rog'mar is the Horde's fort in the middle of the zone. He is in the middle of it.
+  getfp "Rog'mar" npc 255993 optional
+  accept 93786
+  accept 93787
+
+step Meadowsbrook
+  zone Riverglades
+  tip The Alliance farm by the river, south-west of Rog'mar. Pass south of Southern Watch, because it has guards. Ghostmaw, an elite of level 42, hunts along the river.
+  kill 256383 x12 quest 93786.1       -- Meadowsbrook Farmhand
+  collect 262640 x6 quest 93787.1     -- Feed Satchel
+
+step Krom'rosh: the farm is done
+  zone Riverglades
+  turnin 93786
+  turnin 93787
+  accept 94483
+
+step The Farholde training camp
+  zone Riverglades
+  tip On the far bank of the river, south-west of Rog'mar. An Alliance elite rides the road just east of the camp, so pull away from it.
+  kill 270667 x8 quest 94483.1        -- Farholde Priest
+  kill 257926 x12 quest 94483.2       -- Farholde Scout
+
+step Rog'mar: Tran'gul's quests
+  zone Riverglades
+  tip Tran'gul stands beside Krom'rosh.
+  turnin 94483
+  accept 94672 npc 256710
+  accept 94680 npc 256710
+
+step Sunnyglade
+  zone Riverglades
+  tip The Twilight cult holds this town west of Rog'mar. The Shadowmancers on its north side drop the missives. Chogg'Zac, an elite of level 41, walks the western streets, so let him pass for now.
+  kill 256952 x8 quest 94672.1        -- Twilight Raider
+  kill 254560 x8 quest 94672.2        -- Twilight Shadowmancer
+  kill 256798 x8 quest 94672.3        -- Twilight Neophyte
+  collect 265745 x3 quest 94680.1     -- Twilight Missive
+
+step Tran'gul: Digging for Answers
+  zone Riverglades
+  turnin 94672
+  turnin 94680
+  accept 94727 npc 256710
+
+step Clubtoe
+  zone Riverglades
+  tip He is in the cave under Sunnyglade's eastern edge, one floor below the street. Talk to him first. The Twilight Brute who takes the next quest is a few steps west.
+  talk 260931 quest 94727.1 @49.9,46.9
+  turnin 94727 npc 260931
+  accept 95417 npc 260931
+  accept 95602 npc 260931
+  turnin 95417 npc 261710 @49.6,46.9
+  accept 95601 npc 261710 @49.6,46.9
+
+step The ritual circles
+  zone Riverglades
+  tip They are in the caves under the middle of Sunnyglade, with the ritualists around them.
+  kill 261711 x5 quest 95601.1        -- Empowered Brute
+  kill 262169 x10 quest 95601.2       -- Twilight Ritualist
+  complete 95602 @47.7,49.9
+
+step Clubtoe: Twilight No More!
+  zone Riverglades
+  turnin 95601
+  turnin 95602 npc 260931
+  accept 95427 npc 260931
+
+step Chogg'Zac
+  zone Riverglades
+  tip A two-headed ogre at the western edge of Sunnyglade, elite, level 41. Bring a friend or two. The rest of the chain needs him.
+  collect 265750 quest 95427.2 @44.9,51.0  -- Chogg's Head
+  collect 265751 quest 95427.1 @44.9,51.0  -- Zac's Head
+
+step Clubtoe: Spread the Word
+  zone Riverglades
+  turnin 95427
+  accept 95418 npc 260931
+
+step Tran'gul: Land of Giants
+  zone Riverglades
+  turnin 95418
+  accept 95420 npc 256710
+
+step Clugfist
+  zone Riverglades
+  tip He sits on the hill in Bolder'ok, the ogres' town in the north-east. The ogres are friendly as long as you leave them alone.
+  turnin 95420 npc 255829
+  accept 95424 npc 255829
+  accept 95425 npc 255829
+
+step The Twilight ogres' camp
+  zone Riverglades
+  tip It is on the ridge south-east of Bolder'ok. Klunk, in the camp, drops the Skullbasher. Stay north of the Alliance scouts, because their leader is an elite.
+  kill 260968 x7 quest 95424.1        -- Twilight Mauler
+  kill 261497 x7 quest 95424.2        -- Twilight Firecaller
+  collect 269257 quest 95425.1        -- Skullbasher
+
+step Clugfist: his decree
+  zone Riverglades
+  turnin 95424
+  turnin 95425
+  accept 95428
+
+step Krom'rosh: The Wayward Warrior
+  zone Riverglades
+  turnin 95428
+  accept 94744 npc 256418
+
+step Da'grosh
+  zone Riverglades
+  tip His camp is in the hills west of Sunnyglade, below the cult's fortress.
+  turnin 94744
+  accept 95431 npc 258570
+  accept 94745 npc 258570
+  accept 94748 npc 258570
+
+step Crag'rog
+  zone Riverglades
+  tip An ogre in the cave just west of Da'grosh's camp.
+  turnin 95431 npc 260993
+  accept 95432 npc 260993
+
+step The Twilight camps
+  zone Riverglades
+  tip Twilight Champions drop the keys that free the captive scouts. Elite Enforcers of level 45 patrol here, so watch them before each pull.
+  kill 256795 x8 quest 94745.1        -- Twilight Fanatic
+  kill 256797 x8 quest 94745.2        -- Twilight Corrupter
+  kill 256799 x8 quest 94745.3        -- Twilight Champion
+  complete 94748 @29.4,40.5
+
+step The ogre mine
+  zone Riverglades
+  tip North of the camps. Talk to 5 Ogre Miners inside, and wait for the Enforcers to pass before you go in.
+  talk 260995 quest 95432.1 @26.9,34.9
+
+step Crag'rog: Rise Up!
+  zone Riverglades
+  turnin 95432 npc 260993
+
+step Da'grosh: Bring Me His Head
+  zone Riverglades
+  turnin 94745
+  turnin 94748
+  accept 94768 npc 258570
+
+step Overlord Kilgar
+  zone Riverglades
+  tip An elite of level 46 in the fortress, with Enforcers around him. Bring your dungeon group.
+  collect 265837 quest 94768.1 @26.1,43.9  -- Kilgar's Head
+
+step Da'grosh: Kilgar's head
+  zone Riverglades
+  turnin 94768
+  accept 95278 npc 258570
+  accept 94975                        -- A Token of Vengeance
+
+step Rog'mar: the dungeon quests
+  zone Riverglades
+  tip Krom'rosh and Tran'gul each have one.
+  turnin 95278
+  accept 94968                        -- Eye of Mugg
+  accept 94972                        -- Tome of Twilight
+
+# ---------------------------------------------------------------- The dungeon
+
+step Krol'dok Stronghold
+  zone Riverglades
+  tip A dungeon for a group of five. The entrance is a small cave on the hill above Sunnyglade, west of the big fortress gates. You can use your mount inside.
+  enter "Krol'dok Stronghold" @37.5,38.2
+
+step Tunk
+  when !turnedin 94973
+  when !onquest 94973
+  zone Riverglades
+  tip Optional: Tunk is an ogre blacksmith at the forge where the road bends left, after the third boss, War Handler Ashka. He drops the Krol'dok Moulding: right-click it to start the quest for the key.
+  accept 94973 item 267137 @37.5,38.2 optional
+  task "I took Krol'dok Moulding, or I am skipping the key"
+
+step Nar'gurk
+  zone Riverglades
+  tip The fourth boss, in a summoning circle near the top of the main road. Kill the Warlocks and Curseweavers around him first.
+  collect 267104 quest 94972.1 @37.5,38.2  -- Tome of Twilight
+
+step Overlord Mugg
+  zone Riverglades
+  tip The last boss, in the house at the end of the road. Kill his two Centurions first.
+  collect 267086 quest 94968.1 @37.5,38.2  -- Eye of Mugg
+
+step Before you leave
+  zone Riverglades
+  tip A Token of Vengeance wants 15 Cultist Ears. The Twilight's Hammer cultists drop them, and most groups walk past many of them. Kill more on the way out if you are short.
+  complete 94975 @37.5,38.2 optional
+  task "I have all of them, or I am leaving without them"
+
+# ---------------------------------------------------------------- Hand-ins
+
+step Da'grosh: A Token of Vengeance
+  when complete 94975
+  zone Riverglades
+  turnin 94975
+
+step Tran'gul: Tome of Twilight
+  when complete 94972
+  zone Riverglades
+  tip You choose one of two rewards.
+  turnin 94972
+
+step Krom'rosh: Eye of Mugg
+  when complete 94968
+  zone Riverglades
+  tip You choose one of three weapons.
+  turnin 94968
+
+step Kreza Darkthorn: Krol'dok Moulding
+  when onquest 94973
+  zone Riverglades
+  tip The blacksmith of Rog'mar, near Krom'rosh.
+  turnin 94973 npc 256657
+
+step Kreza Darkthorn: the Compound Key
+  when turnedin 94973
+  when !turnedin 94974
+  zone Riverglades
+  tip Optional: Kreza wants the 12 Iron Bars and 4 Thick Leather. The key opens the gates to the upper part of the dungeon, a shortcut to Overlord Mugg.
+  accept 94974
+  turnin 94974

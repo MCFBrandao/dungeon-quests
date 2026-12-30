@@ -36,6 +36,8 @@ group of their own.
 | The Drowned City | Horde | 35-40 |
 | Razorfen Downs | Alliance | 37-46 |
 | Razorfen Downs | Horde | 37-46 |
+| Krol'dok Stronghold | Alliance | 40-45 |
+| Krol'dok Stronghold | Horde | 40-45 |
 | Onyxia's Lair Attunement (raid) | Alliance | 50-60 |
 | Onyxia's Lair Attunement (raid) | Horde | 55-60 |
 

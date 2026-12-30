@@ -1,0 +1,223 @@
+guide dungeon-quests/alliance/kroldok-stronghold
+title Krol'dok Stronghold
+category Dungeons
+folder Alliance · 40-50
+faction Alliance
+levels 40-45
+zone Stormwind City
+coords live
+keywords Krol'dok Stronghold, Riverglades, Eye of Mugg, Overlord Mugg, Demar Brant, Farholde Keep, Tome of Twilight, Nar'gurk, Ashe Amberhall, Twilight Mementos, Sergeant Riftan, Lingering Essence, Curios of Curiosity, Vengeance of the Highborne, Zalfan Moonshadow, Ranath Nightstride, Krol'dok Moulding, Key Ingredients, Krol'dok Compound Key, Tunk, Scraps of Knowledge, Curious Trinkets, A Small Favor, Saving Sunnyglade, The Western Front, Bring Me His Head, Overlord Kilgar
+reward item 279852 279853 279480
+reward item 279854 279855
+reward item 279850
+reward item 267089
+why All Alliance quests of Krol'dok Stronghold, with the Riverglades chain that opens them and the Compound Key.
+
+# The level 40-45 dungeon in the north of the Riverglades, new in Forever.
+# Purchases: 12 Iron Bars and 4 Thick Leather, only for the optional Krol'dok Compound Key (94981).
+# Before it: Scraps of Knowledge (94879), Curious Trinkets (94881) and Saving Sunnyglade (94877), all in the same town. They
+#   open The Western Front (94886) and A Small Favor (94907). Then 94888 and 94889, and Bring Me His Head (94890).
+#   Polestar's data doesn't tie Saving Sunnyglade to the rest, but Wowhead does, and its kills come along the way.
+# In the dungeon: Eye of Mugg (94982), Tome of Twilight (94984), Twilight Mementos (94983), Vengeance of the Highborne
+#   (96771), and Krol'dok Moulding (94980), which starts from an item inside.
+# After it: Lingering Essence (94997) and Curios of Curiosity (94998), and Key Ingredients (94981) for the key.
+# Left out: Krol'dok No More! (94969). No source says who gives it or who takes it.
+# The sources list no class quest here.
+# Sources: https://www.warcrafttavern.com/forever/guides/kroldok-stronghold-quests/ and kroldok-stronghold/ (quests, bosses)
+#          https://www.wowhead.com/forever/guide/dungeons/every-dungeon-quest-location (quests)
+#          https://www.method.gg/wow-forever/full-quest-guide-for-kroldok-stronghold-in-wow-forever-how-to-get-and-complete-all-quests
+#          https://www.destructoid.com/how-to-get-the-compound-key-in-wow-forever-and-kroldok-stronghold-quests-order/ (the key)
+#          Polestar's forever-db (quest, giver and item ids), data/codex/entrances.json and attunements.json (the entrance and
+#          the key), data/crossings.json (the ways between zones), and its own Riverglades guides (the places of the chain)
+# Things inside have no map position, so the arrow leads to the entrance for them.
+
+# ---------------------------------------------------------------- Minimum level
+# 40: the highest level a main quest here asks for (Eye of Mugg).
+
+step Minimum level
+  zone Stormwind City
+  tip You need level 40 to take the main quests, and the guide goes on by itself once you reach it. The dungeon itself is for levels 40 to 45, and the last quests before it are against enemies of level 43 to 46.
+  level 40
+
+# ---------------------------------------------------------------- Purchases
+
+step Purchases: Auction House
+  when !turnedin 94981
+  zone Stormwind City
+  tip Only for the optional Krol'dok Compound Key, which opens a shortcut to the last boss on later runs. Skip this step if you don't want the key.
+  auction 3575 x12                    -- Iron Bar
+  auction 4304 x4                     -- Thick Leather
+
+# ---------------------------------------------------------------- Pick-ups
+
+step Ranath Nightstride
+  zone Alterac Mountains
+  tip He is outside Dalaran, on its east side. Fly to Southshore and ride north-west. His quest has nothing before it.
+  getfp "Southshore" optional
+  accept 96771
+
+step Into the Riverglades
+  when !zone "Riverglades"
+  when !onquest 94879
+  when !turnedin 94879
+  zone Redridge Mountains
+  tip Fly to Lakeshire and follow the road north out of town through Blackrock Pass. If you know the flight path to Farholde Keep, fly there instead.
+  enter "Riverglades" @44.8,8.9
+
+step Farholde Keep
+  zone Riverglades
+  tip Follow the road east past Southern Watch and Wheeler's Grange. Demar Brant and Ashe Amberhall are in the keep, at the east end.
+  getfp "Farholde Keep" npc 257087 optional
+  accept 94879 npc 257591
+  accept 94881 npc 257591
+  accept 94877 npc 257558
+
+# ---------------------------------------------------------------- The chain before the dungeon
+
+step Sunnyglade
+  zone Riverglades
+  tip The Twilight cult holds this town north of the river. Charms and pages drop from the cultists. Chogg'Zac, an elite of level 41, walks the western streets, so let him pass.
+  kill 256952 x8 quest 94877.1        -- Twilight Raider
+  kill 254560 x8 quest 94877.2        -- Twilight Shadowmancer
+  kill 256798 x8 quest 94877.3        -- Twilight Neophyte
+  collect 266424 x5 quest 94879.1     -- Twilight Page
+  collect 266425 x25 quest 94881.1    -- Twilight Charm
+
+step Farholde Keep: Sunnyglade is done
+  zone Riverglades
+  tip Hand in Ashe's quests first: they open the next ones.
+  turnin 94879
+  turnin 94881
+  turnin 94877
+  accept 94907 npc 257591
+  accept 94886 npc 257558
+
+step Sergeant Riftan
+  zone Riverglades
+  tip He has a small camp in the west of the zone, below the cult's fortress at Twilight's Shroud.
+  turnin 94886
+  accept 94888 npc 258023
+  accept 94889 npc 258023
+
+step The Twilight camps
+  zone Riverglades
+  tip Twilight Champions drop keys that free the captive scouts in the southern camp. For A Small Favor, call a Twilight Thrall at a conduit there and kill it. Elite Enforcers of level 45 patrol here, so watch them before each pull.
+  kill 256795 x8 quest 94889.1        -- Twilight Fanatic
+  kill 256797 x8 quest 94889.2        -- Twilight Corrupter
+  kill 256799 x8 quest 94889.3        -- Twilight Champion
+  complete 94888 @27.2,46.7
+  complete 94907 @27.6,48.0
+
+step Sergeant Riftan: the camps are done
+  zone Riverglades
+  turnin 94888
+  turnin 94889
+  accept 94890
+
+step Overlord Kilgar
+  zone Riverglades
+  tip An elite of level 46 in the fortress, with Enforcers around him. Bring your dungeon group.
+  collect 265837 quest 94890.1 @26.7,44.9  -- Kilgar's Head
+
+step Sergeant Riftan: Kilgar's head
+  zone Riverglades
+  turnin 94890
+  accept 94891
+  accept 94983                        -- Twilight Mementos
+
+step Farholde Keep: the dungeon quests
+  zone Riverglades
+  tip Ashe Amberhall and Demar Brant stand together in the keep.
+  turnin 94891
+  turnin 94907 npc 257591
+  accept 94984 npc 257591             -- Tome of Twilight
+  accept 94982                        -- Eye of Mugg
+
+# ---------------------------------------------------------------- The dungeon
+
+step Krol'dok Stronghold
+  zone Riverglades
+  tip A dungeon for a group of five. The entrance is a small cave on the hill above Sunnyglade, west of the big fortress gates. You can use your mount inside.
+  enter "Krol'dok Stronghold" @37.5,38.2
+
+step Tunk
+  when !turnedin 94980
+  when !onquest 94980
+  zone Riverglades
+  tip Optional: Tunk is an ogre blacksmith at the forge where the road bends left, after the third boss, War Handler Ashka. He drops the Krol'dok Moulding: right-click it to start the quest for the key.
+  accept 94980 item 267138 @37.5,38.2 optional
+  task "I took Krol'dok Moulding, or I am skipping the key"
+
+step Zalfan Moonshadow
+  zone Riverglades
+  tip An elf warlock on a path that turns north, just before the fourth boss.
+  kill 268423 quest 96771.1 @37.5,38.2
+
+step Nar'gurk
+  zone Riverglades
+  tip The fourth boss, in a summoning circle near the top of the main road. Kill the Warlocks and Curseweavers around him first.
+  collect 267104 quest 94984.1 @37.5,38.2  -- Tome of Twilight
+
+step Overlord Mugg
+  zone Riverglades
+  tip The last boss, in the house at the end of the road. Kill his two Centurions first.
+  collect 267086 quest 94982.1 @37.5,38.2  -- Eye of Mugg
+
+step Before you leave
+  zone Riverglades
+  tip Twilight Mementos wants 8 Twilight Bangles. The Twilight's Hammer cultists drop them, and most groups walk past many of them. Kill more on the way out if you are short.
+  complete 94983 @37.5,38.2 optional
+  task "I have all of them, or I am leaving without them"
+
+# ---------------------------------------------------------------- Hand-ins
+
+step Sergeant Riftan: Twilight Mementos
+  when complete 94983
+  zone Riverglades
+  tip He gives you the next part for Ashe Amberhall.
+  turnin 94983
+  accept 94997
+
+step Ashe Amberhall: Tome of Twilight
+  when complete 94984
+  zone Riverglades
+  tip You choose one of two rewards.
+  turnin 94984 npc 257591
+
+step Ashe Amberhall: Lingering Essence
+  when onquest 94997
+  zone Riverglades
+  turnin 94997
+  accept 94998
+
+step Demar Brant: Eye of Mugg
+  when complete 94982
+  zone Riverglades
+  tip You choose one of three weapons.
+  turnin 94982
+
+step Melanie Sable
+  when onquest 94998
+  zone Riverglades
+  tip She is in the south of Farholde Keep. You get a necklace.
+  turnin 94998
+
+step Alphonse Dumas: Krol'dok Moulding
+  when onquest 94980
+  zone Riverglades
+  tip The blacksmith in the west of Farholde Keep.
+  turnin 94980
+
+step Alphonse Dumas: the Compound Key
+  when turnedin 94980
+  when !turnedin 94981
+  zone Riverglades
+  tip Optional: he wants the 12 Iron Bars and 4 Thick Leather. The key opens the gates to the upper part of the dungeon, a shortcut to Overlord Mugg.
+  accept 94981
+  turnin 94981
+
+step Ranath Nightstride: hand in
+  when complete 96771
+  zone Alterac Mountains
+  tip Outside Dalaran again. Fly to Southshore.
+  turnin 96771
