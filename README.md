@@ -18,6 +18,8 @@ group of their own.
 | Wailing Caverns | Horde | 15-24 |
 | The Deadmines | Alliance | 17-26 |
 | The Deadmines (Undead Paladins) | Horde | 18-26 |
+| Shadowfang Keep (Paladins, Warlocks, Rogues) | Alliance | 20-30 |
+| Shadowfang Keep | Horde | 20-30 |
 
 More dungeons follow, one per release. The main sources are the WoW Forever pages of
 [Wowhead](https://www.wowhead.com/forever) and [Icy Veins](https://www.icy-veins.com/wow-forever/).
