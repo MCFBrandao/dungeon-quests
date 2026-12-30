@@ -25,6 +25,13 @@ why All five Wailing Caverns quests the Alliance can do, with the way there and 
 #          Polestar's forever-db (quest, giver and item ids) and data/codex/entrances.json (the entrance)
 # Things inside have no map position, so the arrow leads to the entrance for them.
 
+# ---------------------------------------------------------------- Minimum level
+
+step Minimum level
+  zone Stormwind City
+  tip You need level 15 to take the main quests, and the guide goes on by itself once you reach it.
+  level 15
+
 step Stormwind Harbor
   when !zone "Teldrassil"
   when !zone "Darnassus"

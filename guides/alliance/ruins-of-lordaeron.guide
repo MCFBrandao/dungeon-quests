@@ -27,6 +27,13 @@ why All four Alliance quests of the new Undercity dungeon, with the way there an
 #          Polestar's forever-db (quest, giver and item ids; the entrance, from players' recordings)
 # Things inside have no map position, so the arrow leads to the entrance for them.
 
+# ---------------------------------------------------------------- Minimum level
+
+step Minimum level
+  zone Stormwind City
+  tip You need level 15 to take the main quests, and the guide goes on by itself once you reach it.
+  level 15
+
 step Stormwind Harbor
   when !zone "Darkshore"
   when !zone "Wetlands"

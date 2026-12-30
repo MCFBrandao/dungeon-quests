@@ -27,6 +27,13 @@ why All four Alliance quests of this new Forever dungeon, with the Dalaran Sewer
 #          in, the key, the tome)
 # Things inside have no map position, so the arrow leads to the entrance for them.
 
+# ---------------------------------------------------------------- Minimum level
+
+step Minimum level
+  zone Stormwind City
+  tip You need level 30 to take the main quests, and the guide goes on by itself once you reach it.
+  level 30
+
 # ---------------------------------------------------------------- Pick-ups
 
 step Stormwind

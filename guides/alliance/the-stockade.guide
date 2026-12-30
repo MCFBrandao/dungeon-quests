@@ -28,6 +28,13 @@ why All six quests of the Stockade, with the chains before them and the Stormwin
 #          Polestar's forever-db (quest, giver and item ids), data/codex/entrances.json (the entrance)
 # Things inside have no map position, so the arrow leads to the entrance for them.
 
+# ---------------------------------------------------------------- Minimum level
+
+step Minimum level
+  zone Stormwind City
+  tip You need level 22 to take the main quests, and the guide goes on by itself once you reach it. The dungeon itself is for levels 24 to 32.
+  level 22
+
 # ---------------------------------------------------------------- Purchases
 
 step Purchases: Auction House

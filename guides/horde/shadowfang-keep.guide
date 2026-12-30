@@ -32,6 +32,13 @@ why All three Horde quests of Shadowfang Keep, with the full Undead Paladin, War
 #          entrance, the Black Tome), and its own guides for these class chains
 # Things inside have no map position, so the arrow leads to the entrance for them.
 
+# ---------------------------------------------------------------- Minimum level
+
+step Minimum level
+  zone Undercity
+  tip You need level 18 to take the main quests, and the guide goes on by itself once you reach it. The dungeon itself is for levels 20 to 30.
+  level 18
+
 # ---------------------------------------------------------------- Purchases
 
 step Purchases: vendor

@@ -23,12 +23,18 @@ why All five Horde quests of this new Forever dungeon, from Orgrimmar and Hammer
 #          Polestar's forever-db (quest, giver and item ids), data/codex/entrances.json (the entrance)
 # Things inside have no map position, so the arrow leads to the entrance for them.
 
+# ---------------------------------------------------------------- Minimum level
+
+step Minimum level
+  zone Orgrimmar
+  tip You need level 24 to take the main quests, and the guide goes on by itself once you reach it. The dungeon itself is for levels 26 to 33.
+  level 24
+
 # ---------------------------------------------------------------- Pick-ups
 
 step Borstan
   zone Orgrimmar
   tip He is in the Drag, on the second floor.
-  level 24
   accept 95697
 
 step Zaruk

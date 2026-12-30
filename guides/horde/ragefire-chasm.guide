@@ -26,6 +26,13 @@ why All the Ragefire Chasm quests, with Thrall's whole Hidden Enemies chain and 
 #          Polestar's forever-db (quest, giver and item ids) and data/codex/entrances.json (the entrance)
 # Things inside have no map position, so the arrow leads to the entrance for them.
 
+# ---------------------------------------------------------------- Minimum level
+
+step Minimum level
+  zone Undercity
+  tip You need level 9 to take the main quests, and the guide goes on by itself once you reach it. The dungeon itself is for levels 13 to 18.
+  level 9
+
 step Varimathras
   zone Undercity
   tip He is the big demon beside Sylvanas in the Royal Quarter. From Orgrimmar, take the zeppelin outside the city's main gate to Tirisfal Glades.

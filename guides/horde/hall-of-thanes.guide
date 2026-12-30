@@ -23,6 +23,13 @@ why What the Horde can do in the new Ironforge dungeon, with the way in through 
 #          Polestar's forever-db (ids, the entrance) and data/crossings.json (the points between zones)
 # Things inside have no map position, so the arrow leads to the entrance for them.
 
+# ---------------------------------------------------------------- Minimum level
+
+step Minimum level
+  zone Hillsbrad Foothills
+  tip You need level 10 to take the main quests, and the guide goes on by itself once you reach it. The dungeon itself is for levels 13 to 18.
+  level 10
+
 step Tarren Mill
   when !zone "Arathi Highlands"
   when !zone "Wetlands"

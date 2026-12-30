@@ -21,6 +21,13 @@ why The one Horde reason to run the Deadmines: the lumber for the Undead Paladin
 #          https://www.wowhead.com/forever/item=6994 (the lumber; its comments disagree on Trevan's notes)
 #          Polestar's forever-db (order of the chain, objectives) and its own Moonsilver Blade guide (places)
 
+# ---------------------------------------------------------------- Minimum level
+
+step Minimum level
+  zone Tirisfal Glades
+  tip You need level 20 to take the quest for the lumber, and the guide goes on by itself once you reach it.
+  level 20
+
 step Danitha Morr
   zone Tirisfal Glades
   tip For Undead Paladins, from level 18. She is inside Bandarion Keep, on the bluffs north-west of the Solliden Farmstead.

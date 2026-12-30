@@ -29,6 +29,13 @@ why All seven Horde quests of Wailing Caverns, with the chains that open Leaders
 #          Polestar's forever-db (quest, giver and item ids) and data/codex/entrances.json (the entrance)
 # Things inside have no map position, so the arrow leads to the entrance for them.
 
+# ---------------------------------------------------------------- Minimum level
+
+step Minimum level
+  zone The Barrens
+  tip You need level 15 to take the main quests, and the guide goes on by itself once you reach it.
+  level 15
+
 step The Crossroads
   zone The Barrens
   tip Tonga stands by the south gate. This chain opens Leaders of the Fang.

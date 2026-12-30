@@ -29,6 +29,13 @@ why The Alliance only has class quests in Shadowfang Keep: the full Paladin, War
 #          entrance, the Black Tome), and its own guides for these class chains
 # Things inside have no map position, so the arrow leads to the entrance for them.
 
+# ---------------------------------------------------------------- Minimum level
+
+step Minimum level
+  zone Stormwind City
+  tip You need level 20 to take the class quests, and the guide goes on by itself once you reach it.
+  level 20
+
 # ---------------------------------------------------------------- Purchases
 
 step Purchases: vendor

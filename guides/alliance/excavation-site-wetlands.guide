@@ -29,12 +29,18 @@ why All nine Alliance quests of this new Forever dungeon, with Rethiel's chain b
 #          Polestar's forever-db (quest, giver and item ids), data/codex/entrances.json (the entrance)
 # Things inside have no map position, so the arrow leads to the entrance for them.
 
+# ---------------------------------------------------------------- Minimum level
+
+step Minimum level
+  zone Redridge Mountains
+  tip You need level 24 to take the main quests, and the guide goes on by itself once you reach it. The dungeon itself is for levels 26 to 33.
+  level 24
+
 # ---------------------------------------------------------------- Pick-ups
 
 step Dorin Songblade
   zone Redridge Mountains
   tip He is in Lakeshire.
-  level 24
   getfp "Lakeshire" optional
   accept 95772
 

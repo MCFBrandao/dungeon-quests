@@ -2,8 +2,9 @@
 
 A Polestar community guide for dungeon quests and attunements in WoW: Forever.
 
-One guide per dungeon, grouped by faction and level bracket. Each opens with everything to buy for the
-whole guide, Auction House first and vendors second, when there is anything to buy. Then come the quests that open the
+One guide per dungeon, grouped by faction and level bracket. Each opens with a check of the
+minimum level, then everything to buy for the whole guide, Auction House first and vendors second, when there is
+anything to buy. Then come the quests that open the
 dungeon's quests, the entrance, the run and the hand-ins. Raid quests and attunements will get a
 group of their own.
 

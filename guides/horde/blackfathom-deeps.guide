@@ -32,6 +32,13 @@ why All five Horde quests of Blackfathom Deeps and the note that opens one, with
 #          Ashenvale and class guides (the Fathom Stone, the way in, the class chains)
 # Things inside have no map position, so the arrow leads to the entrance for them.
 
+# ---------------------------------------------------------------- Minimum level
+
+step Minimum level
+  zone The Barrens
+  tip You need level 21 to take the main quests, and the guide goes on by itself once you reach it. The dungeon itself is for levels 24 to 32.
+  level 21
+
 # ---------------------------------------------------------------- Class chains that start elsewhere
 
 step Warlocks: Doan Karhan
