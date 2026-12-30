@@ -1,0 +1,247 @@
+guide dungeon-quests/horde/onyxias-lair-attunement
+title Onyxia's Lair Attunement
+category Dungeons
+folder Horde · Raids
+faction Horde
+levels 55-60
+zone Badlands
+coords live
+keywords Onyxia's Lair, Onyxia, attunement, Drakefire Amulet, raid, Blood and Thunder, Warlord Goretooth, Kargath, Warlord's Command, Important Blackrock Documents, Eitrigg's Wisdom, Thrall, For The Horde!, Rend Blackhand, What the Wind Carries, The Champion of the Horde, Rexxar, The Testament of Rexxar, Myranda the Hag, Oculus Illusions, Black Dragonspawn Eye, Emberstrife, Amulet of Draconic Subversion, The Test of Skulls, Scryer, Somnus, Chronalis, Axtroz, Ascension, General Drakkisath, Blood of the Black Dragon Champion, Lower Blackrock Spire, Upper Blackrock Spire, Head of Onyxia, Victory for the Horde
+reward item 16309
+reward item 13958 13959 13961 13962 13963
+reward item 13965 13966 13968
+reward item 18403 18404 18406
+why The full Horde chain for the Drakefire Amulet, which lets you into Onyxia's Lair, with the hand-ins for her head.
+
+# The Horde attunement of the level 60 raid in Dustwallow Marsh. Everyone needs their own amulet.
+# Nothing to buy.
+# Chain, all from level 55: 98325 (new in Forever), 4903, 4941, 4974, 6566 to 6570, 6582 to 6585, 6601, 6602.
+#   It needs Lower Blackrock Spire once (4903) and Upper Blackrock Spire three times (4974, 6569, 6602).
+# Blood and Thunder (98325): Polestar's recordings show it comes before Warlord's Command. Method calls it optional.
+# The Test of Skulls: Wowhead, Warcraft Tavern and Method say the first three skulls go in any order. Polestar's data has
+#   them one after the other. The guide takes all three at once if Emberstrife offers them, and works either way.
+# After the raid: 7490, 7491 and 7493, from the Head of Onyxia.
+# Sources: https://www.wowhead.com/forever/guide/raids/onyxias-lair-attunement-guide
+#          https://www.warcrafttavern.com/forever/guides/onyxias-lair-attunement-horde/
+#          https://www.method.gg/wow-forever/onyxias-lair-attunement-in-wow-forever-how-to-get-the-drakefire-amulet
+#          https://www.icy-veins.com/wow-forever/upper-blackrock-spire-guide (the dungeon and its bosses)
+#          Polestar's forever-db (quest, giver and item ids), data/codex/entrances.json (the entrances)
+# No key for Upper Blackrock Spire: original Classic needed the Seal of Ascension (4742, 4743). Marcelo sees no such key
+#   in Forever, and Polestar's data says Forever removed it. Wowhead, Icy Veins and Method still list it.
+# Left out: Quel'Serrar (Warrior, Paladin) and A Proper String (Hunter), which need Onyxia but not this attunement.
+# Things inside have no map position, so the arrow leads to the entrance for them.
+
+# ---------------------------------------------------------------- Minimum level
+# 55: the level every quest of the attunement asks for.
+
+step Minimum level
+  zone Badlands
+  tip You need level 55 to take the quests of the attunement, and the guide goes on by itself once you reach it. The dungeons on the way are for levels 55 to 60, and the raid is for level 60.
+  level 55
+
+# ---------------------------------------------------------------- Lower Blackrock Spire
+
+step Warlord Goretooth
+  zone Badlands
+  tip He is in Kargath. After his first quest you may get a letter in your bags: right-click it if he doesn't offer Warlord's Command himself.
+  getfp "Kargath" optional
+  accept 98325
+  turnin 98325
+  accept 4903 npc 9077
+
+step Lower Blackrock Spire
+  zone Burning Steppes
+  tip A dungeon for a group of five. Take the high portal inside Blackrock Mountain and go down.
+  getfp "Flame Crest" optional
+  enter "Blackrock Spire" @32.9,25.3
+
+# ---------------------------------------------------------------- Warlord's Command
+
+step Warlord's Command
+  zone Burning Steppes
+  tip Kill Highlord Omokk, War Master Voone and Overlord Wyrmthalak, the last boss. The Important Blackrock Documents lie in the dungeon and not always in the same place, so look for them near the bosses.
+  complete 4903 @32.9,25.3
+
+# ---------------------------------------------------------------- Rend Blackhand
+
+step Warlord Goretooth: Warlord's Command
+  zone Badlands
+  turnin 4903
+  accept 4941
+
+step Eitrigg
+  zone Orgrimmar
+  tip He is in Thrall's room in the Valley of Wisdom. Talk to him until he has told you everything.
+  complete 4941 @34.3,39.1
+
+step Thrall
+  zone Orgrimmar
+  turnin 4941
+  accept 4974
+
+step Upper Blackrock Spire
+  zone Burning Steppes
+  tip Take the high portal inside Blackrock Mountain and go up. You need a raid group. In original Classic the door needed a key, the Seal of Ascension. We found no such key in Forever, so you don't need to look for it.
+  enter "Blackrock Spire" @32.9,25.3
+
+step Warchief Rend Blackhand
+  zone Burning Steppes
+  tip He comes into the arena after several waves of dragons, riding Gyth. Everyone on the quest should loot his head.
+  complete 4974 @32.9,25.3             -- Head of Rend Blackhand
+
+step Thrall: For The Horde!
+  zone Orgrimmar
+  tip For the second quest, listen to Thrall until he has finished.
+  turnin 4974
+  accept 6566
+  complete 6566 @31.7,37.8
+  turnin 6566
+  accept 6567
+
+# ---------------------------------------------------------------- Rexxar and Myranda
+
+step Rexxar
+  zone Desolace
+  tip He walks along the road with his bear, from the north of Desolace down into Feralas. The arrow marks the north end. Ride along the road until you meet him.
+  turnin 6567
+  accept 6568
+
+step Myranda the Hag
+  zone Western Plaguelands
+  turnin 6568
+  accept 6569
+
+step Upper Blackrock Spire: the eyes
+  zone Burning Steppes
+  tip Take the high portal inside Blackrock Mountain and go up. You need a raid group.
+  enter "Blackrock Spire" @32.9,25.3
+
+step Oculus Illusions
+  zone Burning Steppes
+  tip The dragonkin in Upper Blackrock Spire drop the eyes. You need 20, so it may take more than one run.
+  complete 6569 @32.9,25.3             -- Black Dragonspawn Eye
+
+step Myranda the Hag: the amulet
+  zone Western Plaguelands
+  tip She gives you the Amulet of Draconic Subversion. Don't lose it: without it Emberstrife attacks you.
+  turnin 6569
+  accept 6570
+
+# ---------------------------------------------------------------- The Test of Skulls
+
+step Emberstrife
+  zone Dustwallow Marsh
+  tip Put on the Amulet of Draconic Subversion and use it before you go into his cave. It makes you look like a dragonkin for a while, so he talks to you. If he offers the skulls of Scryer, Somnus and Chronalis together, take all three.
+  turnin 6570
+  accept 6582
+  accept 6583 optional
+  accept 6584 optional
+
+step Chronalis
+  when onquest 6584
+  zone Tanaris
+  tip He is outside the Caverns of Time. He is an elite, so bring a group.
+  complete 6584 @64.2,48.5
+
+step Scryer
+  zone Winterspring
+  tip Scryer is at the bottom of the cave of Mazthoril. The dragonkin there are elites, so bring a group. Never been to Winterspring? Go through Timbermaw Hold in the north of Felwood.
+  getfp "Everlook" optional
+  goto 57.2,50.5 "The cave of Mazthoril"
+  complete 6582 @52.7,55.9
+
+step Somnus
+  when onquest 6583
+  zone Swamp of Sorrows
+  tip Somnus walks around in the east of the swamp. He is an elite, so bring a group.
+  complete 6583 @76.0,66.6
+
+step Emberstrife: the skull of Scryer
+  zone Dustwallow Marsh
+  tip Use the amulet again before you go in. Hand in every skull you have.
+  turnin 6582
+  accept 6583
+
+step Somnus
+  zone Swamp of Sorrows
+  tip Somnus walks around in the east of the swamp. He is an elite, so bring a group.
+  complete 6583 @76.0,66.6
+
+step Emberstrife: the skull of Somnus
+  zone Dustwallow Marsh
+  tip Use the amulet again before you go in.
+  turnin 6583
+  accept 6584
+
+step Chronalis
+  zone Tanaris
+  tip He is outside the Caverns of Time. He is an elite, so bring a group.
+  complete 6584 @64.2,48.5
+
+step Emberstrife: the skull of Chronalis
+  zone Dustwallow Marsh
+  tip Use the amulet again before you go in.
+  turnin 6584
+  accept 6585
+
+step Axtroz
+  zone Wetlands
+  tip Axtroz is at Grim Batol, in the east, among other elite dragonkin. Bring a group.
+  complete 6585 @81.8,48.2
+
+step Emberstrife: the skull of Axtroz
+  zone Dustwallow Marsh
+  tip Use the amulet one last time. He gives you the Dull Drakefire Amulet.
+  turnin 6585
+  accept 6601
+
+step Rexxar: Ascension...
+  zone Desolace
+  tip Look for him on the road again, between the north of Desolace and Feralas.
+  turnin 6601
+  accept 6602
+
+# ---------------------------------------------------------------- General Drakkisath
+
+step Upper Blackrock Spire: the last run
+  zone Burning Steppes
+  tip Take the high portal inside Blackrock Mountain and go up. You need a raid group.
+  enter "Blackrock Spire" @32.9,25.3
+
+step General Drakkisath
+  zone Burning Steppes
+  tip He is the last boss. Everyone on the quest should loot his blood.
+  complete 6602 @32.9,25.3             -- Blood of the Black Dragon Champion
+
+step Rexxar: Drakefire Amulet
+  zone Desolace
+  tip Find him on the road one more time. He gives you the amulet, and you are attuned.
+  turnin 6602
+
+# ---------------------------------------------------------------- The raid
+
+step Onyxia's Lair
+  zone Dustwallow Marsh
+  tip You are attuned. Keep the Drakefire Amulet in your bags, not in the bank. The lair is a level 60 raid for up to 40 players, in a cave in the south of the marsh.
+  level 60
+  enter "Onyxia's Lair" @52.6,76.8
+
+step Head of Onyxia
+  zone Dustwallow Marsh
+  tip Optional. Onyxia drops her head for the raid to share out. If you win it, right-click it to start its quest.
+  accept 7490 item 18422 @52.6,76.8 optional
+  task "I have the quest, or I didn't get the head"
+
+step Thrall: Victory for the Horde
+  when onquest 7490
+  zone Orgrimmar
+  turnin 7490
+  accept 7491
+
+step Overlord Runthak
+  when onquest 7491
+  zone Orgrimmar
+  tip You choose a ring, a necklace or a trinket.
+  turnin 7491
+  accept 7493 optional
+  turnin 7493 optional
