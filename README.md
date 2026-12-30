@@ -70,6 +70,8 @@ group of their own.
 | Onyxia's Lair Attunement (raid) | Horde | 55-60 |
 | The Barrow Deeps (raid) | Alliance | 60 |
 | The Barrow Deeps (raid) | Horde | 60 |
+| Hyjal Summit (raid) | Alliance | 60 |
+| Hyjal Summit (raid) | Horde | 60 |
 
 More dungeons follow, one per release. The main sources are the WoW Forever pages of
 [Wowhead](https://www.wowhead.com/forever) and [Icy Veins](https://www.icy-veins.com/wow-forever/).
