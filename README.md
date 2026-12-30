@@ -58,6 +58,8 @@ group of their own.
 | Blackmaw Hold | Horde | 55-60 |
 | Lower Blackrock Spire | Alliance | 55-60 |
 | Lower Blackrock Spire | Horde | 55-60 |
+| Scholomance | Alliance | 55-60 |
+| Scholomance | Horde | 55-60 |
 | Onyxia's Lair Attunement (raid) | Alliance | 50-60 |
 | Onyxia's Lair Attunement (raid) | Horde | 55-60 |
 
