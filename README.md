@@ -30,6 +30,8 @@ group of their own.
 | City of Dalaran | Horde | 28-35 |
 | Gnomeregan | Alliance | 29-38 |
 | Gnomeregan | Horde | 29-38 |
+| Razorfen Kraul | Alliance | 29-38 |
+| Razorfen Kraul | Horde | 29-38 |
 
 More dungeons follow, one per release. The main sources are the WoW Forever pages of
 [Wowhead](https://www.wowhead.com/forever) and [Icy Veins](https://www.icy-veins.com/wow-forever/).

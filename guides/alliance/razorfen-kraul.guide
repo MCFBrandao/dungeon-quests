@@ -1,0 +1,412 @@
+guide dungeon-quests/alliance/razorfen-kraul
+title Razorfen Kraul
+category Dungeons
+folder Alliance · 30-40
+faction Alliance
+levels 29-38
+zone Wetlands
+coords live
+keywords Razorfen Kraul, RFK, The Barrens, Thousand Needles, Thalanaar, Lonebrow's Journal, Henrig Lonebrow, The Crone of the Kraul, Falfindel Waywarder, Charlga Razorflank, Razorflank's Medallion, Mortality Wanes, Heralath Fallowbrook, Treshala's Pendant, Treshala Fallowbrook, Blueleaf Tubers, Mebok Mizzyrix, Snufflenose Gopher, Willix the Importer, Roogug, Vial of Phlogiston, Fire Hardened Mail, Furen Longbeard, Yorus Barleybrew, The Rethban Gauntlet, Grimand Elmore, Mathiel, Klockmort Spannerspan, Call of Air, Elemental Aid, Veyric Thunderhame, Tattered Note, The Tempest's Weapons, Warrior, Shaman
+reward item 4197 6725 6742 274084
+reward item 6751 6752 270047
+reward item 6748 6749 6750 274078
+reward item 6755
+reward item 6970
+reward item 6972
+reward item 6971
+reward item 6974
+reward item 6973
+reward item 5178
+reward item 280607 280605 280604
+reward item 280696
+why All four Alliance quests of Razorfen Kraul, with the journal that opens one of them and the full Warrior and Shaman chains.
+
+# The level 29-38 dungeon in the south of the Barrens, played as Alliance.
+# Nothing is bought: everything the quests ask for is looted, so there is no purchase step.
+# Before the run: Lonebrow's Journal (1100) opens The Crone of the Kraul (1101). Blueleaf Tubers (1221) needs three items
+#   that lie beside its giver in Ratchet.
+# In the dungeon: 1101, 1221; found inside near the end: Willix the Importer (1144) and Mortality Wanes (1142).
+# Class chains (optional), each for something inside the dungeon:
+#   Warriors, from 20: The Rethban Gauntlet (1698, 1699, 1702) to Fire Hardened Mail (1701), whose vial Roogug drops.
+#   Then the hauberk (1782) and the three smiths: coif (1700, 1705, 1706), gauntlets (1704, 1708, 1709) and leggings
+#   (1703, 1710, 1711). The smiths' own quests are open to every Alliance Warrior.
+#   Shamans, from 30: Call of Air (94789) to Elemental Aid (96264), new in Forever, whose note Charlga drops. Then
+#   Storm, Earth, and Fire (79358), Heed My Call (96135) and The Tempest's Weapons (96016).
+# The sources list no new Forever quest for everyone here, only extra reward choices.
+# Sources: https://www.icy-veins.com/wow-forever/razorfen-kraul-quests and razorfen-kraul-guide (quests, bosses)
+#          https://www.wowhead.com/forever/guide/dungeons/every-dungeon-quest-location
+#          https://www.warcrafttavern.com/forever/guides/razorfen-kraul-quests/ (class quests, the escort, the gopher)
+#          Polestar's forever-db (quest, giver and item ids), data/codex/entrances.json (the entrance),
+#          data/crossings.json (the ways between zones), and its own guides for these class chains
+# Things inside have no map position, so the arrow leads to the entrance for them.
+
+# ---------------------------------------------------------------- Minimum level
+# 29: the highest level a main quest here asks for (Lonebrow's Journal and The Crone of the Kraul).
+
+step Minimum level
+  zone Wetlands
+  tip You need level 29 to take the main quests, and the guide goes on by itself once you reach it. The dungeon itself is for levels 29 to 38.
+  level 29
+
+# ---------------------------------------------------------------- Warriors, before the run
+
+step Warriors: Yorus Barleybrew
+  only Warrior
+  when !turnedin 1699
+  zone Redridge Mountains
+  tip Optional: this chain leads to four pieces of Fire Hardened armor, and needs a vial from Razorfen Kraul. Skip this step if you don't want it. Yorus is in the inn in Lakeshire. His quest has a one-hour timer and starts as soon as you take it.
+  turnin 1698 optional                -- only if your trainer sent you here
+  accept 1699
+
+step Warriors: The Rethban Gauntlet
+  only Warrior
+  when onquest 1699
+  zone Redridge Mountains
+  tip Reach the first fork inside the Rethban Caverns, in the hills north-west of Lakeshire, and come back within the hour. Yorus's drink leaves you drunk for a few minutes. If you die and release, the quest fails: take it again.
+  complete 1699 @14.2,25.3
+  turnin 1699
+  accept 1702
+
+step Warriors: Furen Longbeard
+  only Warrior
+  when onquest 1702
+  zone Stormwind City
+  tip He is in the Dwarven District and gives you a shield, Furen's Favor.
+  turnin 1702 reward 6970
+
+step Warriors: Fire Hardened Mail
+  only Warrior
+  when turnedin 1702
+  when !turnedin 1701
+  zone Stormwind City
+  tip Take this before the dungeon, because the vial doesn't count without it.
+  accept 1701                         -- Furen Longbeard
+
+step Warriors: Scorched Spider Fangs
+  only Warrior
+  when onquest 1701
+  zone Wetlands
+  tip Leech Stalkers and Cave Stalkers in the middle of the Wetlands drop them. Watch out for the elite Highland Horrors and Lurkers nearby.
+  collect 6838 x50 quest 1701.1
+
+# ---------------------------------------------------------------- Shamans, before the run
+
+step Shamans: Eldrun Stormbreaker
+  only Shaman
+  when level>=30
+  when !turnedin 94789
+  zone Ironforge
+  tip Optional: this chain gives your Air Totem, then a weapon at the end, and needs a note from Razorfen Kraul. Skip this step if you don't want it.
+  accept 94789
+
+step Shamans: Veyric Thunderhame
+  only Shaman
+  when onquest 94789
+  zone Arathi Highlands
+  tip He camps in the hills just west of Hammerfall, a Horde town, so stay clear of its guards.
+  turnin 94789 reward 5178            -- your Air Totem
+
+step Shamans: Elemental Aid
+  only Shaman
+  when turnedin 94789
+  when !turnedin 96264
+  zone Arathi Highlands
+  tip Take this before the dungeon, so that the note drops for you.
+  accept 96264                        -- Veyric Thunderhame
+
+# ---------------------------------------------------------------- The way there
+
+step Boat to Theramore
+  when !zone "Dustwallow Marsh"
+  when !zone "The Barrens"
+  when !zone "Thousand Needles"
+  when !zone "Feralas"
+  zone Wetlands
+  tip The dungeon is in Horde land, so travel with your group. Take the boat from Menethil Harbor to Theramore. Know the Ratchet flight path already? Go there instead.
+  enter "Dustwallow Marsh" @5.1,63.6
+
+step Theramore
+  when !zone "The Barrens"
+  when !zone "Thousand Needles"
+  when !zone "Feralas"
+  zone Dustwallow Marsh
+  tip Learn the flight path, then follow the road north through the marsh into the Barrens.
+  getfp "Theramore" optional
+  enter "The Barrens" @55.4,4.9
+
+step Ratchet
+  when !turnedin 1221
+  zone The Barrens
+  tip Take the crate, the command stick and the manual that lie beside Mebok. You need the first two inside the dungeon.
+  getfp "Ratchet" optional
+  accept 1221                         -- Mebok Mizzyrix
+  collect 5880 quest 1221.2           -- Crate With Holes
+  collect 5897 quest 1221.3           -- Snufflenose Owner's Manual
+  collect 6684 quest 1221.4           -- Snufflenose Command Stick
+
+step The Great Lift
+  when !turnedin 1100
+  when !zone "Thousand Needles"
+  when !zone "Feralas"
+  zone The Barrens
+  tip Go south along the edge of the Barrens to the Great Lift, and keep away from Camp Taurajo and the Horde guards. Wait until the platform is level with you before you step on.
+  enter "Thousand Needles" @44.2,91.2
+
+step Lonebrow's Journal
+  when !turnedin 1100
+  zone Thousand Needles
+  tip The journal lies beside a dead dwarf near the bottom of the lift.
+  accept 1100 @31.3,28.1
+
+step To Thalanaar
+  when onquest 1100
+  when !zone "Feralas"
+  zone Thousand Needles
+  tip Go west through the canyon, past the wyverns of Highperch. Thalanaar is just over the border.
+  enter "Feralas" @8.9,17.9
+
+step Falfindel Waywarder
+  when !turnedin 1101
+  zone Feralas
+  tip He is in Thalanaar, an Alliance camp with a flight master.
+  getfp "Thalanaar" optional
+  turnin 1100
+  accept 1101
+
+# ---------------------------------------------------------------- The dungeon
+
+step Razorfen Kraul
+  zone The Barrens
+  tip A dungeon for a group of five. It is just west of the top of the Great Lift. If two entrances confuse you, this is the west one.
+  enter "Razorfen Kraul" @42.9,90.2
+
+step Warriors: Vial of Phlogiston
+  only Warrior
+  when onquest 1701
+  zone The Barrens
+  tip Roogug, an elite quilboar and the first boss, always drops it. Take the left path at the first fork, cross the bridge and go past the big cauldron: he is in a dead end on the right.
+  collect 6841 quest 1701.4 @42.9,90.2
+
+step Blueleaf Tubers
+  zone The Barrens
+  tip Look for the tubers around the platforms before the bats. Clear the area, open the Crate With Holes to call a gopher, then use the Command Stick on it. It digs up a tuber, and you loot it. You need 6.
+  use 5880 quest 1221.1 @42.9,90.2 optional
+  use 6684 quest 1221.1 @42.9,90.2 optional
+  collect 5876 x6 quest 1221.1 @42.9,90.2
+
+step Charlga Razorflank
+  zone The Barrens
+  tip She is the last boss. Fight her away from her platform and interrupt her spells. Everyone with the quest loots the medallion.
+  collect 5792 quest 1101.1 @42.9,90.2 -- Razorflank's Medallion
+
+step Shamans: Tattered Note
+  only Shaman
+  when onquest 96264
+  zone The Barrens
+  tip Loot it from Charlga too.
+  collect 274463 quest 96264.1 @42.9,90.2
+
+step Heralath Fallowbrook
+  zone The Barrens
+  tip Jump down from Charlga's area and look for a tent on the north side: Heralath and Willix are both in it. Any quilboar in the dungeon can drop the pendant, so kill those that are left. You may need a second run for it.
+  accept 1142 npc 4510 @42.9,90.2 optional
+  collect 5825 quest 1142.1 @42.9,90.2 optional -- Treshala's Pendant
+  task "I have the pendant, or I am moving on"
+
+step Willix the Importer
+  zone The Barrens
+  tip Everyone takes the quest before he starts to walk. Stay close to him all the way to the entrance, because the quest fails if he dies or you fall behind. Hand it in to him there before he leaves.
+  accept 1144 npc 4508 @42.9,90.2 optional
+  complete 1144 @42.9,90.2 optional
+  turnin 1144 npc 4508 @42.9,90.2 optional
+  task "Willix is safe, or I am skipping him"
+
+step Before you leave
+  zone The Barrens
+  tip Check your bags for the medallion, the 6 tubers and any class item.
+  task "I have what I need, or I am leaving without it"
+
+# ---------------------------------------------------------------- Hand-ins
+
+step Falfindel Waywarder: the medallion
+  when complete 1101
+  zone Feralas
+  tip Back down the Great Lift and west to Thalanaar.
+  turnin 1101
+
+step Mebok Mizzyrix
+  when complete 1221
+  zone The Barrens
+  tip In Ratchet again. If you know both flight paths, fly there from Thalanaar.
+  turnin 1221 reward 6755
+
+step Treshala Fallowbrook
+  when complete 1142
+  zone Darnassus
+  tip She is on the Tradesmen's Terrace.
+  turnin 1142
+
+# ---------------------------------------------------------------- Warriors: Fire Hardened armor
+
+step Warriors: Charred and Galvanized Horns
+  only Warrior
+  when onquest 1701
+  zone Stonetalon Mountains
+  tip The chimaeras are in the Charred Vale, in the south-west. The Fledgling and Young ones drop the Charred Horns. Only one Matriarch lives there. All of them come back after about 5 minutes, so expect to wait.
+  collect 6839 x12 quest 1701.2       -- Charred Horn
+  collect 6840 quest 1701.3           -- Galvanized Horn, from the Chimaera Matriarch
+
+step Warriors: Furen's Armor
+  only Warrior
+  when complete 1701
+  zone Stormwind City
+  turnin 1701                         -- Furen Longbeard
+  accept 1782
+
+step Warriors: Fire Hardened Hauberk
+  only Warrior
+  when onquest 1782
+  zone Stormwind City
+  tip Furen also offers a lead-in to the smith of your race. The other two smiths take you too, without it.
+  turnin 1782 reward 6972             -- Furen Longbeard
+
+step Warriors: Grimand Elmore
+  only Warrior
+  when turnedin 1782
+  when !turnedin 1705
+  zone Stormwind City
+  tip He keeps the weapon shop in the Dwarven District and makes the coif. Skip this step if you don't want it.
+  accept 1705
+
+step Warriors: Burning Blood
+  only Warrior
+  when onquest 1705
+  zone Duskwood
+  tip The Nightbane worgen south and west of Darkshire drop the blood. Gutspill, level 32, drops the rock: he walks around the mouth of the Roland's Doom mine, in the south-east.
+  collect 6844 x20 quest 1705.1       -- Burning Blood
+  collect 6845 quest 1705.2           -- Burning Rock, from Gutspill
+
+step Warriors: Fire Hardened Coif
+  only Warrior
+  when onquest 1705,1706
+  zone Stormwind City
+  turnin 1705                         -- Grimand Elmore
+  accept 1706
+  turnin 1706 reward 6971
+
+step Warriors: Klockmort Spannerspan
+  only Warrior
+  when turnedin 1782
+  when !turnedin 1708
+  zone Ironforge
+  tip He is in Tinker Town and makes the gauntlets. Skip this step if you don't want them.
+  accept 1708
+
+step Warriors: Iron Coral
+  only Warrior
+  when onquest 1708
+  zone Wetlands
+  tip It grows on the sea floor just south of Menethil Harbor. Only about ten are there at a time and each comes back after about 3 minutes. Watch your breath and the murlocs' nets.
+  collect 6848 x20 quest 1708.1       -- Searing Coral
+
+step Warriors: Fire Hardened Gauntlets
+  only Warrior
+  when onquest 1708,1709
+  zone Ironforge
+  turnin 1708                         -- Klockmort Spannerspan
+  accept 1709
+  turnin 1709 reward 6974
+
+step Warriors: Mathiel
+  only Warrior
+  when turnedin 1782
+  when !turnedin 1710
+  zone Darnassus
+  tip He is on the Warrior's Terrace and makes the leggings. Skip this step if you don't want them.
+  accept 1710
+
+step Warriors: Sunscorched Shells
+  only Warrior
+  when onquest 1710
+  zone Thousand Needles
+  tip They lie under the wyvern nests at Highperch, in the west. Only nine are there at a time and each comes back after about 3 minutes.
+  collect 6849 x20 quest 1710.1
+
+step Warriors: Fire Hardened Leggings
+  only Warrior
+  when onquest 1710,1711
+  zone Darnassus
+  turnin 1710                         -- Mathiel
+  accept 1711
+  turnin 1711 reward 6973
+
+# ---------------------------------------------------------------- Shamans: The Tempest's Weapons
+
+step Shamans: Back to Veyric
+  only Shaman
+  when complete 96264
+  zone Arathi Highlands
+  tip His next quest is level 43, and its enemies are level 34 to 41. Take it now and come back to this guide when you are ready for them.
+  turnin 96264                        -- Veyric Thunderhame
+  accept 79358
+
+step Shamans: Twisted Fire Totems
+  only Shaman
+  when onquest 79358
+  when level>=40
+  zone Badlands
+  tip The Stonevault troggs in the south of the Badlands drop them.
+  collect 274044 x5 quest 79358.3
+
+step Shamans: Twisted Earth Totems
+  only Shaman
+  when onquest 79358
+  when level>=40
+  zone Swamp of Sorrows
+  tip The Lost Ones north and north-east of Stonard drop them. Stay clear of Stonard, a Horde town.
+  collect 274045 x5 quest 79358.2
+
+step Shamans: Twisted Water Totems
+  only Shaman
+  when onquest 79358
+  when level>=40
+  zone Dustwallow Marsh
+  tip The Mirefin murlocs in the north of the marsh drop them.
+  collect 274046 x5 quest 79358.1
+
+step Shamans: Twisted Air Totems
+  only Shaman
+  when onquest 79358
+  when level>=40
+  zone Desolace
+  tip The Maraudine centaurs in the west of Desolace drop them. Pull one at a time.
+  collect 274047 x5 quest 79358.4
+
+step Shamans: Heed My Call
+  only Shaman
+  when complete 79358
+  zone Arathi Highlands
+  turnin 79358 npc 259023             -- Veyric Thunderhame
+  accept 96135
+
+step Shamans: The steam pools
+  only Shaman
+  when onquest 96135
+  zone Thousand Needles
+  tip Use the Corrupted Totems at the steam pools north-west of Freewind Post. Elementals and quilboar come first, then the Ravaging Tempest, about level 40. Bring two friends. The eye drops about every other time, and everyone in the group can loot it.
+  use 268582 quest 96135.1 optional @36.7,39.8
+  collect 212792 quest 96135.1        -- Eye of the Tempest
+
+step Shamans: Veyric's last word
+  only Shaman
+  when complete 96135
+  zone Arathi Highlands
+  turnin 96135                        -- Veyric Thunderhame
+  accept 96016
+
+step Shamans: The Tempest's Weapons
+  only Shaman
+  when onquest 96016
+  zone Alterac Mountains
+  tip Bath'rah camps in the ruins in the east of Alterac, north along the river from Tarren Mill. You get a shield and choose one weapon.
+  turnin 96016 reward 280696 choose 280607 280605 280604
