@@ -6,12 +6,12 @@ faction Horde
 levels 55-60
 zone Badlands
 coords live
-keywords Onyxia's Lair, Onyxia, attunement, Drakefire Amulet, raid, Blood and Thunder, Warlord Goretooth, Kargath, Warlord's Command, Important Blackrock Documents, Eitrigg's Wisdom, Thrall, For The Horde!, Rend Blackhand, What the Wind Carries, The Champion of the Horde, Rexxar, The Testament of Rexxar, Myranda the Hag, Oculus Illusions, Black Dragonspawn Eye, Emberstrife, Amulet of Draconic Subversion, The Test of Skulls, Scryer, Somnus, Chronalis, Axtroz, Ascension, General Drakkisath, Blood of the Black Dragon Champion, Lower Blackrock Spire, Upper Blackrock Spire, Head of Onyxia, Victory for the Horde
+keywords Onyxia's Lair, Onyxia, attunement, Drakefire Amulet, raid, Blood and Thunder, Warlord Goretooth, Kargath, Warlord's Command, Important Blackrock Documents, Eitrigg's Wisdom, Thrall, For The Horde!, Rend Blackhand, What the Wind Carries, The Champion of the Horde, Rexxar, The Testament of Rexxar, Myranda the Hag, Oculus Illusions, Black Dragonspawn Eye, Emberstrife, Amulet of Draconic Subversion, The Test of Skulls, Scryer, Somnus, Chronalis, Axtroz, Ascension, General Drakkisath, Blood of the Black Dragon Champion, Lower Blackrock Spire, Upper Blackrock Spire, Head of Onyxia, Victory for the Horde, The Eyes of the Spire, Loren Ravenlock, Corrupted Helm, tier 1, tier token
 reward item 16309
 reward item 13958 13959 13961 13962 13963
 reward item 13965 13966 13968
 reward item 18403 18404 18406
-why The full Horde chain for the Drakefire Amulet, which lets you into Onyxia's Lair, with the hand-ins for her head.
+why The full Horde chain for the Drakefire Amulet, which lets you into Onyxia's Lair, with the hand-ins for her head and the tier 1 helm quest.
 
 # The Horde attunement of the level 60 raid in Dustwallow Marsh. Everyone needs their own amulet.
 # Nothing to buy.
@@ -28,6 +28,9 @@ why The full Horde chain for the Drakefire Amulet, which lets you into Onyxia's 
 #          Polestar's forever-db (quest, giver and item ids), data/codex/entrances.json (the entrances)
 # No key for Upper Blackrock Spire: original Classic needed the Seal of Ascension (4742, 4743). Marcelo sees no such key
 #   in Forever, and Polestar's data says Forever removed it. Wowhead, Icy Veins and Method still list it.
+# Tier 1 helm, new in Forever: 98970 (Warden), 98974 (Sentinel), 98969 (Harbinger). Polestar's data doesn't have them yet.
+#   Sources: https://www.wowhead.com/forever/quest=98969 , quest=98970 , quest=98974
+#            https://conquestcapped.com/guides/wow-forever/tier-tokens/ (who drops the helm)
 # Left out: Quel'Serrar (Warrior, Paladin) and A Proper String (Hunter), which need Onyxia but not this attunement.
 # Things inside have no map position, so the arrow leads to the entrance for them.
 
@@ -245,3 +248,77 @@ step Overlord Runthak
   turnin 7491
   accept 7493 optional
   turnin 7493 optional
+
+# ---------------------------------------------------------------- Tier 1: the helm
+
+step Loren Ravenlock: The Eyes of the Spire (Warden)
+  only Druid, Hunter, Mage
+  when has 279031
+  when !turnedin 98970
+  zone Mount Hyjal
+  tip For the Corrupted Helm of the Warden that Onyxia drops. Keep it in your bags, or he doesn't offer the quest, and listen to him until he has finished. He is by the tower near the Summit of Eternity. The way into Mount Hyjal is Darkwhisper Gorge, in the south of Winterspring, with elites along the road.
+  getfp "Summit of Eternity" optional
+  accept 98970 "The Eyes of the Spire" npc 268044 @68.6,47.8
+
+step Upper Blackrock Spire: the two eyes (Warden)
+  only Druid, Hunter, Mage
+  when onquest 98970
+  zone Burning Steppes
+  tip A dungeon for a group of up to ten. Warchief Rend Blackhand drops one eye, and General Drakkisath, the last boss, the other. You need both even if you killed them before.
+  collect 285808 @32.9,25.3            -- Eye of Blackhand
+  collect 285868 @32.9,25.3            -- Eye of Drakkisath
+
+step Loren Ravenlock: the helm (Warden)
+  only Druid, Hunter, Mage
+  when onquest 98970
+  zone Mount Hyjal
+  tip You choose one helm for your class.
+  turnin 98970 "The Eyes of the Spire" npc 268044 @68.6,47.8
+
+step Loren Ravenlock: The Eyes of the Spire (Sentinel)
+  only Paladin, Priest, Rogue
+  when has 279032
+  when !turnedin 98974
+  zone Mount Hyjal
+  tip For the Corrupted Helm of the Sentinel that Onyxia drops. Keep it in your bags, or he doesn't offer the quest, and listen to him until he has finished. He is by the tower near the Summit of Eternity. The way into Mount Hyjal is Darkwhisper Gorge, in the south of Winterspring, with elites along the road.
+  getfp "Summit of Eternity" optional
+  accept 98974 "The Eyes of the Spire" npc 268044 @68.6,47.8
+
+step Upper Blackrock Spire: the two eyes (Sentinel)
+  only Paladin, Priest, Rogue
+  when onquest 98974
+  zone Burning Steppes
+  tip A dungeon for a group of up to ten. Warchief Rend Blackhand drops one eye, and General Drakkisath, the last boss, the other. You need both even if you killed them before.
+  collect 285808 @32.9,25.3            -- Eye of Blackhand
+  collect 285868 @32.9,25.3            -- Eye of Drakkisath
+
+step Loren Ravenlock: the helm (Sentinel)
+  only Paladin, Priest, Rogue
+  when onquest 98974
+  zone Mount Hyjal
+  tip You choose one helm for your class.
+  turnin 98974 "The Eyes of the Spire" npc 268044 @68.6,47.8
+
+step Loren Ravenlock: The Eyes of the Spire (Harbinger)
+  only Shaman, Warlock, Warrior
+  when has 279033
+  when !turnedin 98969
+  zone Mount Hyjal
+  tip For the Corrupted Helm of the Harbinger that Onyxia drops. Keep it in your bags, or he doesn't offer the quest, and listen to him until he has finished. He is by the tower near the Summit of Eternity. The way into Mount Hyjal is Darkwhisper Gorge, in the south of Winterspring, with elites along the road.
+  getfp "Summit of Eternity" optional
+  accept 98969 "The Eyes of the Spire" npc 268044 @68.6,47.8
+
+step Upper Blackrock Spire: the two eyes (Harbinger)
+  only Shaman, Warlock, Warrior
+  when onquest 98969
+  zone Burning Steppes
+  tip A dungeon for a group of up to ten. Warchief Rend Blackhand drops one eye, and General Drakkisath, the last boss, the other. You need both even if you killed them before.
+  collect 285808 @32.9,25.3            -- Eye of Blackhand
+  collect 285868 @32.9,25.3            -- Eye of Drakkisath
+
+step Loren Ravenlock: the helm (Harbinger)
+  only Shaman, Warlock, Warrior
+  when onquest 98969
+  zone Mount Hyjal
+  tip You choose one helm for your class.
+  turnin 98969 "The Eyes of the Spire" npc 268044 @68.6,47.8
