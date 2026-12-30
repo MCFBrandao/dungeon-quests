@@ -1,0 +1,459 @@
+guide dungeon-quests/horde/zulfarrak
+title Zul'Farrak
+category Dungeons
+folder Horde · 50-60
+faction Horde
+levels 42-54
+zone Orgrimmar
+coords live
+keywords Zul'Farrak, ZF, Tanaris, Divino-matic Rod, Chief Engineer Bilgewhizzle, Sergeant Bly, Gahz'rilla, Wizzle Brassbolts, Mallet of Zul'Farrak, Carrot on a Stick, Tiara of the Deep, Tabetha, Hydromancer Velratha, Scarab Shells, Tran'rek, Troll Temper, Trenton Lighthammer, Screecher Spirits, The Prophecy of Mosh'aru, Yeh'kinya, Theka the Martyr, The Ancient Egg, Witch Doctor Zum'rah, Zum'rah's Head, Mazu'kon, Skywatcher Plateau, The Spider God, Venom Bottles, Undamaged Venom Sac, Consult Master Gadrin, Summoning Shadra, Venom to the Undercity, Apothecary Lydon, The Talisman of Kazdor, Fahrad
+reward item 9533 9534 270099
+reward item 9527 9531 270098
+reward item 11122
+reward item 9649 9650 10686
+reward item 219343
+why All Horde quests of Zul'Farrak with the full Spider God chain, and the Rogue chain as an option.
+
+# The level 44-54 dungeon in the north-west of Tanaris.
+# To buy: only Flash Powder, for Rogues who do the optional chain.
+# In the dungeon: 2768, 2770, 2846, 2865, 3042, 3527 (after 3520), 2936 (after 2933 to 2935), and Zum'rah's Head (96775),
+#   which is new in Forever.
+# After it: 4787, and 2937 and 2938 for Shadra. The God Hakkar (3528) is a Sunken Temple quest.
+# Lead-ins: 2861 and 2864.
+# Rogues, optional: The Horn of Xelthos (78261), The Eye of Bhossca (78676), then Fool Me Twice (80526), The Talisman of Kazdor
+#   (80411, alone inside Zul'Farrak), 80453, 80454 and 80455.
+# Sources: https://www.icy-veins.com/wow-forever/zul-farrak-quests (quests, levels, rewards)
+#          https://www.wowhead.com/forever/guide/dungeons/every-dungeon-quest-location, and its pages for 96770 and 2989
+#          https://www.warcrafttavern.com/forever/guides/zulfarrak-quests/ (places inside, the mallet)
+#          Polestar's forever-db (quest, giver and item ids), data/codex/entrances.json (the entrance), and its own
+#          Zul'Farrak Mallet and The Talisman of Kazdor guides
+# Things inside have no map position, so the arrow leads to the entrance for them.
+
+# ---------------------------------------------------------------- Minimum level
+# 42: the highest level a main quest here asks for (Zum'rah's Head).
+
+step Minimum level
+  zone Orgrimmar
+  tip You need level 42 to take the main quests, and the guide goes on by itself once you reach it. The dungeon itself is for levels 44 to 54.
+  level 42
+
+# ---------------------------------------------------------------- Purchases
+
+step Rogues: vendor
+  only Rogue
+  when !turnedin 78261
+  zone Undercity
+  tip Optional: Vanish uses Flash Powder and helps in the solo jobs at the end of this guide.
+  buy 5140 x5 npc 4585 optional       -- Flash Powder, from Ezekiel Graves
+  task "I have Flash Powder, or I don't need it"
+
+# ---------------------------------------------------------------- Pick-ups
+
+step Deino
+  when !turnedin 2846
+  when !onquest 2846
+  when !turnedin 2861
+  zone Orgrimmar
+  tip A mage trainer in Darkbriar Lodge. Every class can take this quest, which leads to Tabetha. If Deino doesn't offer it, skip this step.
+  accept 2861 npc 5885 optional
+  task "I have Tabetha's Task, or I skip it"
+
+step Venom Bottles
+  zone The Hinterlands
+  tip The bottles stand on the tables in the Witherbark village in the west. Click one to take the quest. Tarren Mill is the closest flight path on that side.
+  accept 2933 object 142702 @23.5,58.8
+
+step Apothecary Lydon
+  zone Hillsbrad Foothills
+  tip He is in Tarren Mill.
+  turnin 2933
+  accept 2934
+
+step Witherbark Broodguards
+  zone The Hinterlands
+  tip These spiders crawl around Shadra'Alor, in the south-west. Only some of them carry an undamaged sac.
+  collect 9322 quest 2934.1             -- Undamaged Venom Sac
+
+step Optional: the Sacred Mallet
+  when !turnedin 2770
+  when !has 9240
+  when !has 9241
+  zone The Hinterlands
+  tip Gahz'rilla only comes if someone in the group has the Mallet of Zul'Farrak. One is enough, and it can be used again. Skip this step if a friend has it.
+  tip Qiaga the Keeper, an elite of level 50 at the top of the Altar of Zul, drops the Sacred Mallet. Bring friends, because more elites stand beside him.
+  collect 9241 x1 npc 7996 @48.6,68.2  -- Sacred Mallet
+
+step Optional: Mallet of Zul'Farrak
+  when has 9241
+  when !has 9240
+  when !turnedin 2770
+  zone The Hinterlands
+  tip Take the Sacred Mallet to the altar at the very top of Jintha'Alor, the big troll city in the south-east, and use it there. The way up is full of elites.
+  collect 9240 x1 @59.6,77.8           -- Mallet of Zul'Farrak
+
+step Apothecary Lydon: the venom sac
+  zone Hillsbrad Foothills
+  turnin 2934
+  accept 2935
+
+step Krazek
+  when !turnedin 2865
+  when !onquest 2865
+  when !turnedin 2864
+  zone Stranglethorn Vale
+  tip Optional, for experience. He is upstairs in the inn of Booty Bay, and his quest leads to Tran'rek. The boat from there goes to Ratchet. Skip this step if it's too far.
+  accept 2864 optional
+  task "I have Tran'rek, or I skip it"
+
+step Master Gadrin
+  zone Durotar
+  tip He is in Sen'jin Village, south of Orgrimmar.
+  turnin 2935
+  accept 2936
+
+step Mazu'kon
+  zone Mulgore
+  tip He is in the Earthen Ring camp on Skywatcher Plateau. The mountain path up to it starts north of Thunder Bluff, at 40.3,17.6.
+  accept 96775
+
+step Tabetha: Tabetha's Task
+  when onquest 2861
+  zone Dustwallow Marsh
+  tip She lives in a cottage in the marsh, west of Theramore. Come from the west, because elites walk on the east side of her farm.
+  turnin 2861
+
+step Tabetha
+  zone Dustwallow Marsh
+  tip She lives in a cottage in the marsh, west of Theramore. Come from the west, because elites walk on the east side of her farm.
+  accept 2846
+
+step Wizzle Brassbolts
+  zone Thousand Needles
+  tip He is at the Mirage Raceway, on the salt flats in the east.
+  accept 2770
+
+step Gadgetzan
+  zone Tanaris
+  tip Chief Engineer Bilgewhizzle is by the water tower, and Trenton Lighthammer is in the middle of town.
+  getfp "Gadgetzan" optional
+  accept 2768
+  accept 3042
+
+step Tran'rek: Krazek's word
+  when onquest 2864
+  zone Tanaris
+  turnin 2864
+
+step Tran'rek
+  zone Tanaris
+  tip On the north side of town.
+  accept 2865
+
+step Yeh'kinya: Screecher Spirits
+  when !turnedin 3520
+  zone Tanaris
+  tip He is in Steamwheedle Port, on the coast east of Gadgetzan. He gives you a bramble.
+  accept 3520
+
+step Vale Screechers
+  when onquest 3520
+  zone Feralas
+  tip They fly around the ruins in the south-west of Feralas. Camp Mojache is the Horde flight path there. Kill one, use Yeh'kinya's Bramble on its body, then talk to the spirit that appears. Do this three times.
+  use 10699 quest 3520.1 @60.2,62.2    -- Yeh'kinya's Bramble
+  talk 8612 quest 3520.1               -- Screecher Spirit
+
+step Yeh'kinya: the spirits
+  when complete 3520
+  zone Tanaris
+  turnin 3520
+
+step Yeh'kinya: The Prophecy of Mosh'aru
+  when turnedin 3520
+  when !turnedin 3527
+  zone Tanaris
+  accept 3527
+
+# ---------------------------------------------------------------- The dungeon
+
+step Zul'Farrak
+  zone Tanaris
+  tip A dungeon for a group of five, in the north-west of the desert. All the Sandfury trolls can drop Troll Temper, and the scarabs drop the shells. Scarabs don't attack first, so hit every one you see.
+  enter "Zul'Farrak" @38.7,20.1
+
+step Theka the Martyr
+  zone Tanaris
+  tip He drops the First Mosh'aru Tablet. Click the Tablet of Theka near him for The Spider God.
+  complete 2936 @38.7,20.1                   -- read the Tablet of Theka
+  collect 10660 quest 3527.1 @38.7,20.1       -- First Mosh'aru Tablet
+
+step Witch Doctor Zum'rah
+  zone Tanaris
+  tip He is friendly at first and turns hostile when you come close to him.
+  collect 277112 quest 96775.1 @38.7,20.1     -- Zum'rah's Head
+
+step Sergeant Bly
+  zone Tanaris
+  tip Open the cages at the top of the pyramid and fight the waves of trolls beside Bly's crew. When it is over, talk to Bly about the rod: he turns on you, and you loot it from him.
+  collect 8548 quest 2768.1 @38.7,20.1        -- Divino-matic Rod
+
+step Hydromancer Velratha
+  zone Tanaris
+  tip She walks around the big pool.
+  collect 9234 quest 2846.1 @38.7,20.1        -- Tiara of the Deep
+  collect 10661 quest 3527.2 @38.7,20.1       -- Second Mosh'aru Tablet
+
+step Gahz'rilla
+  zone Tanaris
+  tip Clear the trolls around the pool first. Then the player with the mallet clicks the gong, and Gahz'rilla comes out of the water.
+  collect 8707 quest 2770.1 @38.7,20.1 optional -- Gahz'rilla's Electrified Scale
+  task "I have the scale, or nobody has the mallet"
+
+step Before you leave
+  zone Tanaris
+  tip You need 20 Troll Tempers and 5 Uncracked Scarab Shells. The group shares them, so you may need a second run.
+  collect 9523 x20 quest 3042.1 @38.7,20.1 optional -- Troll Temper
+  collect 9238 x5 quest 2865.1 @38.7,20.1 optional -- Uncracked Scarab Shell
+  task "I have them, or I'll finish them on another run"
+
+# ---------------------------------------------------------------- After the run
+
+step Trenton Lighthammer: Troll Temper
+  when complete 3042
+  zone Tanaris
+  turnin 3042
+
+step Tran'rek: Scarab Shells
+  when complete 2865
+  zone Tanaris
+  turnin 2865
+
+step Chief Engineer Bilgewhizzle: the rod
+  when complete 2768
+  zone Tanaris
+  turnin 2768
+
+step Yeh'kinya: the tablets
+  when complete 3527
+  zone Tanaris
+  turnin 3527
+
+step Yeh'kinya: The Ancient Egg
+  when turnedin 3527
+  when !turnedin 4787
+  zone Tanaris
+  tip The egg is in the Hinterlands, and the guide takes you there later.
+  accept 4787
+
+step Wizzle Brassbolts: the scale
+  when complete 2770
+  zone Thousand Needles
+  tip You get the Carrot on a Stick, a trinket.
+  turnin 2770
+
+step Tabetha: the tiara
+  when complete 2846
+  zone Dustwallow Marsh
+  turnin 2846
+
+step Mazu'kon: the head
+  when complete 96775
+  zone Mulgore
+  tip On Skywatcher Plateau again.
+  turnin 96775
+
+step Master Gadrin: The Spider God
+  when complete 2936
+  zone Durotar
+  turnin 2936
+
+step Master Gadrin: Summoning Shadra
+  when turnedin 2936
+  when !turnedin 2937
+  zone Durotar
+  tip He gives you what you need to call Shadra.
+  accept 2937
+
+step The Ancient Egg
+  when onquest 4787
+  zone The Hinterlands
+  tip The egg lies in a cave in Jintha'Alor, the big troll city in the south-east. The city is full of elites, so bring your group.
+  collect 12402 quest 4787.1 @57.6,86.8 -- Ancient Egg
+
+step Shadra
+  when onquest 2937
+  zone The Hinterlands
+  tip Use Gadrin's Parchment at Shadra'Alor to call her. She is an elite spider of level 55, so bring friends.
+  use 9323 quest 2937.1 @33.8,73.0
+  collect 9324 quest 2937.1 @33.8,73.0 -- Shadra's Venom
+
+step Apothecary Lydon: Shadra's venom
+  when complete 2937
+  zone Hillsbrad Foothills
+  turnin 2937
+
+step Apothecary Lydon: Venom to the Undercity
+  when turnedin 2937
+  when !turnedin 2938
+  zone Hillsbrad Foothills
+  accept 2938
+
+step Master Apothecary Faranell
+  when onquest 2938
+  zone Undercity
+  tip He is in the Apothecarium. You choose one of three rewards.
+  turnin 2938
+
+step Yeh'kinya: the egg
+  when complete 4787
+  zone Tanaris
+  tip His next quest, The God Hakkar, is done in the Sunken Temple, so it belongs to that dungeon.
+  turnin 4787
+
+# ---------------------------------------------------------------- Rogues: the Ravenholdt chain
+
+step Rogues: C's dead drop
+  only Rogue
+  when !turnedin 78261
+  zone Silverpine Forest
+  tip Optional, and done alone. Skip this step if you don't want it. The Dead Drop is a chest in a house just outside Pyrewood Village, south of Shadowfang Keep. This first job is in the keep, the second in the Scarlet Monastery, and the last in Zul'Farrak.
+  accept 78261 object 410369
+
+step Rogues: Veenix
+  only Rogue
+  when onquest 78261
+  when !complete 78261
+  when !turnedin 78270
+  zone Stonetalon Mountains
+  tip Veenix is among the Venture Co. in Windshear Crag, in the east of Stonetalon, and is friendly to both factions. Pick Pocket the Loggers around him for the order: killing them doesn't give it. He gives you a charge that opens the gate to the courtyard.
+  collect 210187 x1 "Pick Pocket a Venture Co. Logger for a Venture Co. Work Order"
+  talk 4086
+  turnin 78270 direct reward 210186 "Breaching Charge"
+
+step Rogues: The Horn of Xelthos
+  only Rogue
+  when onquest 78261
+  zone Silverpine Forest
+  tip Go into Shadowfang Keep alone and stealthed, with a free bag slot. Use the charge on the gate. Pick Pocket the sister in the dining hall, then the brother in the room to the right at the top of the stairs. Combine their half-keys in a safe spot, because that breaks stealth. The key opens the chest in the stables.
+  use 210186 quest 78261.1 optional @44.8,67.8
+  use 210213 quest 78261.1 optional @44.8,67.8
+  collect 210183 quest 78261.1 @44.8,67.8 -- Horn of Xelthos
+
+step Rogues: Back to the dead drop
+  only Rogue
+  when complete 78261
+  zone Silverpine Forest
+  tip Hand in the horn at the same chest.
+  turnin 78261 object 410369
+
+step Rogues: C's payment
+  only Rogue
+  when turnedin 78261
+  when !turnedin 78307
+  zone Silverpine Forest
+  tip The payment is a second hand-in at the same chest. It can take from 15 minutes to 2 hours to appear, so don't repeat the dungeon.
+  turnin 78307 object 410369 direct reward 277210 -- Pyrewood Signet Ring
+
+step Rogues: C's next job
+  only Rogue
+  when turnedin 78307
+  when !turnedin 78676
+  zone Silverpine Forest
+  tip Optional: visit a capital city first and read C's letter in your mailbox. After that, the Dead Drop offers the job. Skip this step if you don't want it.
+  accept 78676 object 410369
+
+step Rogues: The disguise
+  only Rogue
+  when onquest 78676
+  when !complete 78676
+  zone Tirisfal Glades
+  tip Leave your group. The Scarlet Initiate's Uniform is in the Supply Locker in the stables behind the monastery. Stealth and suspicious actions take it off, so you need it again each time you change wings.
+  collect 210955 @82.6,33.8           -- Scarlet Initiate's Uniform
+  equip 210955
+
+step Rogues: The Eye of Bhossca
+  only Rogue
+  when onquest 78676
+  zone Tirisfal Glades
+  tip Wings: Graveyard and Library. In the first big room of the Graveyard, Pick Pocket a Scarlet Scryer or Crier for the Scryer's Key. In the Library, it opens the Personal Letterbox in the Athenaeum: read the message.
+  tip Go back to the Graveyard and sit on both benches between the two statues. Take the Reliquary Key from the stone coffer, which an elite guards. It opens the locked reliquary in the Library, where the eye is.
+  collect 210953 quest 78676.1 @85.3,32.1
+
+step Rogues: hand in the eye
+  only Rogue
+  when complete 78676
+  zone Silverpine Forest
+  turnin 78676 object 410369
+
+step Rogues: C's second payment
+  only Rogue
+  when turnedin 78676
+  when !turnedin 78699
+  zone Silverpine Forest
+  tip The payment comes later, after another letter in a capital city's mailbox. You get the Ruby-Adorned Blade.
+  accept 78699 object 410369
+  turnin 78699 object 410369 reward 277246
+
+step Rogues: Fahrad
+  only Rogue
+  when turnedin 78699
+  when !turnedin 80411
+  when !onquest 80411
+  zone Alterac Mountains
+  tip Optional, from level 45: visit a capital city first and read the letter in your mailbox. After that, Fahrad offers the job. Skip this step if you don't want it.
+  tip He is upstairs in Ravenholdt Manor. The trail starts north of Durnholde Keep and goes through a small tunnel. Don't attack anyone at the manor.
+  level 45
+  accept 80526
+  turnin 80526
+  accept 80411
+
+step Rogues: The Talisman of Kazdor
+  only Rogue
+  when onquest 80411
+  zone Tanaris
+  tip Leave your group, because this job is done alone. Go into Zul'Farrak stealthed and open the Spellbound War Chest for the talisman. Level 49 or 50 is safer.
+  collect 217609 quest 80411.1 @38.7,20.1   -- Talisman of Kazdor
+
+step Rogues: Fahrad again
+  only Rogue
+  when complete 80411
+  zone Alterac Mountains
+  turnin 80411
+
+step Rogues: Best Laid Plans
+  only Rogue
+  when turnedin 80411
+  when !turnedin 80453
+  zone Alterac Mountains
+  tip Take the next quest from Fahrad, then go down to Zan Shivsproket in the basement of the manor.
+  accept 80453
+  turnin 80453
+
+step Rogues: One Last Drop
+  only Rogue
+  when turnedin 80453
+  when !turnedin 80454
+  zone Alterac Mountains
+  tip Zan gives you the Modified Talisman.
+  accept 80454
+
+step Rogues: the talisman in the dead drop
+  only Rogue
+  when onquest 80454
+  zone Silverpine Forest
+  tip The same chest outside Pyrewood Village.
+  turnin 80454 object 410369
+
+step Rogues: Biding Our Time
+  only Rogue
+  when turnedin 80454
+  when !turnedin 80455
+  when !onquest 80455
+  zone Silverpine Forest
+  accept 80455 object 410369
+
+step Rogues: Filcher's Cowl
+  only Rogue
+  when onquest 80455
+  zone Alterac Mountains
+  tip Back to Fahrad. The chain ends here.
+  turnin 80455 reward 219343
