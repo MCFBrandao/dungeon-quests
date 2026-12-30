@@ -193,7 +193,6 @@ step Bijou: the box
   turnin 5001 npc 10257 @32.9,25.3
 
 step Bijou: Message to Maxwell
-  when !turnedin 5002
   zone Burning Steppes
   accept 5002 npc 10257 @32.9,25.3
 
