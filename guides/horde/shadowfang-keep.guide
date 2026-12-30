@@ -266,7 +266,7 @@ step Undead Paladins: Back to Ulric
   when complete 95042
   zone Ashenvale
   turnin 95042 reward 272448          -- Purified Kor Gem
-  collect 272448 quest 95036.4
+  collect 272448 quest 95036.4 @11.8,34.5
 
 step Undead Paladins: Trevan Rol
   only Undead,Paladin
@@ -309,7 +309,7 @@ step Undead Paladins: Old Fire-Eye
   zone Silverpine Forest
   tip A level 25 elite worgen south of the Sepulcher, toward the gates of Gilneas. Your first swing with the Moonsilver Blade breaks his shield. Bring a friend if you are below 25.
   equip 268484
-  kill 259897 quest 95140.1 @47.91,85.33
+  kill 259897 quest 95140.1 @49.7,88.0
 
 step Undead Paladins: Wolfsbane
   only Undead,Paladin
