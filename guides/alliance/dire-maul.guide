@@ -336,7 +336,7 @@ step Paladins: Grimand Elmore: the barding
   zone Stormwind City
   tip Bring what you bought and 150 gold.
   collect 8836 x10 quest 7642.2        -- Arthas' Tears
-  collect 14047 x40 quest 7642.3 @59.7,33.8 -- Runecloth
+  collect 14047 x40 quest 7642.3        -- Runecloth
   collect 12360 x6 quest 7642.4 @59.7,33.8  -- Arcanite Bar
   money 150g
   turnin 7642
@@ -536,96 +536,156 @@ step Elven Legends
   tip The skeleton lies in the Athenaeum, near Lorekeeper Lydros. Click it and answer.
   interact 179544 quest 7482.1 @60.3,30.1
 
-step Rogues: Lorekeeper Kildrath
+step Rogues: the class book
   only Rogue
   when has 18356
   when !turnedin 7498
   zone Feralas
-  tip You found the book of your class. The lorekeeper is in the Athenaeum.
+  tip You found the book of your class. Use it to start the quest.
   accept 7498 item 18356
+
+step Rogues: Lorekeeper Kildrath
+  only Rogue
+  when onquest 7498
+  zone Feralas
+  tip The lorekeeper is in the Athenaeum.
   turnin 7498 npc 14383 @60.3,30.1
 
-step Warriors: Lorekeeper Kildrath
+step Warriors: the class book
   only Warrior
   when has 18357
   when !turnedin 7499
   zone Feralas
-  tip You found the book of your class. The lorekeeper is in the Athenaeum.
+  tip You found the book of your class. Use it to start the quest.
   accept 7499 item 18357
+
+step Warriors: Lorekeeper Kildrath
+  only Warrior
+  when onquest 7499
+  zone Feralas
+  tip The lorekeeper is in the Athenaeum.
   turnin 7499 npc 14383 @60.3,30.1
 
-step Mages: Lorekeeper Kildrath
+step Mages: the class book
   only Mage
   when has 18358
   when !turnedin 7500
   zone Feralas
-  tip You found the book of your class. The lorekeeper is in the Athenaeum.
+  tip You found the book of your class. Use it to start the quest.
   accept 7500 item 18358
+
+step Mages: Lorekeeper Kildrath
+  only Mage
+  when onquest 7500
+  zone Feralas
+  tip The lorekeeper is in the Athenaeum.
   turnin 7500 npc 14383 @60.3,30.1
 
-step Paladins: Lorekeeper Mykos
+step Paladins: the class book
   only Paladin
   when has 18359
   when !turnedin 7501
   zone Feralas
-  tip You found the book of your class. The lorekeeper is in the Athenaeum.
+  tip You found the book of your class. Use it to start the quest.
   accept 7501 item 18359
+
+step Paladins: Lorekeeper Mykos
+  only Paladin
+  when onquest 7501
+  zone Feralas
+  tip The lorekeeper is in the Athenaeum.
   turnin 7501 npc 14382 @60.3,30.1
 
-step Warlocks: Lorekeeper Mykos
+step Warlocks: the class book
   only Warlock
   when has 18360
   when !turnedin 7502
   zone Feralas
-  tip You found the book of your class. The lorekeeper is in the Athenaeum.
+  tip You found the book of your class. Use it to start the quest.
   accept 7502 item 18360
+
+step Warlocks: Lorekeeper Mykos
+  only Warlock
+  when onquest 7502
+  zone Feralas
+  tip The lorekeeper is in the Athenaeum.
   turnin 7502 npc 14382 @60.3,30.1
 
-step Hunters: Lorekeeper Mykos
+step Hunters: the class book
   only Hunter
   when has 18361
   when !turnedin 7503
   zone Feralas
-  tip You found the book of your class. The lorekeeper is in the Athenaeum.
+  tip You found the book of your class. Use it to start the quest.
   accept 7503 item 18361
+
+step Hunters: Lorekeeper Mykos
+  only Hunter
+  when onquest 7503
+  zone Feralas
+  tip The lorekeeper is in the Athenaeum.
   turnin 7503 npc 14382 @60.3,30.1
 
-step Priests: Lorekeeper Javon
+step Priests: the class book
   only Priest
   when has 18362
   when !turnedin 7504
   zone Feralas
-  tip You found the book of your class. The lorekeeper is in the Athenaeum.
+  tip You found the book of your class. Use it to start the quest.
   accept 7504 item 18362
+
+step Priests: Lorekeeper Javon
+  only Priest
+  when onquest 7504
+  zone Feralas
+  tip The lorekeeper is in the Athenaeum.
   turnin 7504 npc 14381 @60.3,30.1
 
-step Shamans: Lorekeeper Javon
+step Shamans: the class book
   only Shaman
   when has 18363
   when !turnedin 7505
   zone Feralas
-  tip You found the book of your class. The lorekeeper is in the Athenaeum.
+  tip You found the book of your class. Use it to start the quest.
   accept 7505 item 18363
+
+step Shamans: Lorekeeper Javon
+  only Shaman
+  when onquest 7505
+  zone Feralas
+  tip The lorekeeper is in the Athenaeum.
   turnin 7505 npc 14381 @60.3,30.1
 
-step Druids: Lorekeeper Javon
+step Druids: the class book
   only Druid
   when has 18364
   when !turnedin 7506
   zone Feralas
-  tip You found the book of your class. The lorekeeper is in the Athenaeum.
+  tip You found the book of your class. Use it to start the quest.
   accept 7506 item 18364
+
+step Druids: Lorekeeper Javon
+  only Druid
+  when onquest 7506
+  zone Feralas
+  tip The lorekeeper is in the Athenaeum.
   turnin 7506 npc 14381 @60.3,30.1
 
-step Lorekeeper Lydros: Foror's Compendium
+step Foror's Compendium
   only Warrior,Paladin
   when level>=60
   when has 18401
   when !turnedin 7507
   zone Feralas
-  tip You found the rare dragon slaying book. Use it, then hand it to Lydros in the Athenaeum.
+  tip You found the rare dragon slaying book. Use it to start the quest.
   level 60
   accept 7507 item 18401
+
+step Lorekeeper Lydros: the dragon book
+  only Warrior,Paladin
+  when onquest 7507
+  zone Feralas
+  tip He is in the Athenaeum.
   turnin 7507 npc 14368 @60.3,30.1
 
 step Lorekeeper Lydros: Quel'Serrar
