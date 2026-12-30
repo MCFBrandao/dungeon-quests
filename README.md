@@ -22,6 +22,7 @@ group of their own.
 | Shadowfang Keep | Horde | 20-30 |
 | Blackfathom Deeps | Alliance | 24-32 |
 | Blackfathom Deeps | Horde | 24-32 |
+| The Stockade | Alliance | 24-32 |
 
 More dungeons follow, one per release. The main sources are the WoW Forever pages of
 [Wowhead](https://www.wowhead.com/forever) and [Icy Veins](https://www.icy-veins.com/wow-forever/).
