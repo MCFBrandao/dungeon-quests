@@ -108,7 +108,7 @@ step Blazeroar
 step Mason Connery
   zone Dustwallow Marsh
   tip A prisoner in one of the cells in the room of the last boss.
-  kill 264770 quest 95262.2 "Find Mason Connery" @75.4,13.9 optional
+  kill 264770 quest 95262.2 "Find Mason Connery" @75.4,13.9
   accept 96335 npc 264770 @75.4,13.9
 
 step The Perfumed Note
