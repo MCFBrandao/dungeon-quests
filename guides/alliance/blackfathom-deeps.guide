@@ -1,0 +1,277 @@
+guide dungeon-quests/alliance/blackfathom-deeps
+title Blackfathom Deeps
+category Dungeons
+folder Alliance · 30-40
+faction Alliance
+levels 24-32
+zone Ironforge
+coords live
+keywords Blackfathom Deeps, BFD, Ashenvale, Zoram Strand, Knowledge in the Deeps, Lorgalis Manuscript, Gerrig Bonegrip, In Search of Thaelrid, Argent Guard Thaelrid, Twilight Falls, Twilight Pendant, Argent Guard Manados, Blackfathom Villainy, Twilight Lord Kelris, Dawnwatcher Selgorm, Researching the Corruption, Corrupted Brain Stem, Gershala Nightwhisper, The Orb of Soran'ruk, Seeking the Kor Gem, The Test of Righteousness, The Tome of Valor, Verigan's Fist, Bastion of Stormwind, Paladin, Warlock
+reward item 6743
+reward item 6998 7000 270025
+reward item 7001 7002 270031 270032
+reward item 7003 7004 270021
+reward item 6898 15109
+reward item 9607
+reward item 6953
+why All five Alliance quests of Blackfathom Deeps, from Ironforge, Darnassus and Auberdine, with the full Paladin and Warlock chains.
+
+# The level 24-32 dungeon on the coast of Ashenvale.
+# Nothing is bought: everything the quests ask for is looted, so there is no purchase step.
+# Quests: Knowledge in the Deeps (971), In Search of Thaelrid (1198, handed in inside), Twilight Falls (1199),
+# Blackfathom Villainy (1200, given by Thaelrid inside) and Researching the Corruption (1275).
+# Left out: The Corruption Abroad (3765), only a lead-in from Stormwind. The sources list no new Forever quest here.
+# Class chains (optional):
+#   Paladins (Human and Dwarf, from 20): the whole Verigan's Fist chain. The Tome of Valor (1649-1652) and The Test of
+#   Righteousness (1653, 1654, 1806). Its Kor Gem (1442) is here; Bailor's ore (1655) comes before the run, the lumber
+#   (Deadmines) and the hammer (Shadowfang Keep) after it.
+#   Warlocks, from 20: The Orb of Soran'ruk (1740), also with a fragment from Shadowfang Keep.
+# Sources: https://www.icy-veins.com/wow-forever/blackfathom-deeps-quests and blackfathom-deeps-guide (quests, bosses)
+#          https://www.wowhead.com/forever/guide/dungeons/every-dungeon-quest-location
+#          https://www.warcrafttavern.com/forever/guides/blackfathom-deeps-quests/ (Thaelrid, the manuscript)
+#          Polestar's forever-db (quest, giver and item ids), data/codex/entrances.json (the entrance) and its own
+#          Ashenvale and class guides (the Fathom Stone, the way in, the class chains)
+# Things inside have no map position, so the arrow leads to the entrance for them.
+
+# ---------------------------------------------------------------- Pick-ups
+
+step Gerrig Bonegrip
+  zone Ironforge
+  tip He is in the Forlorn Cavern.
+  accept 971
+
+step Paladins: The Tome of Valor (Dwarves)
+  only Dwarf,Paladin
+  when level>=20
+  when !turnedin 1649
+  when !onquest 1649
+  zone Ironforge
+  tip Optional: this chain opens The Test of Righteousness, which needs a gem from the naga at Blackfathom Deeps. Skip this step and the next if you don't want it. Tiza Battleforge is upstairs in the Hall of Mysteries, by the Mystic Ward.
+  turnin 1794 direct                  -- Tiza Battleforge
+
+step Paladins: The Tome of Valor
+  only Human,Dwarf,Paladin
+  when level>=20
+  when !turnedin 1649
+  zone Stormwind City
+  tip Optional: this chain opens The Test of Righteousness, which needs a gem from the naga at Blackfathom Deeps. Skip this step if you don't want it. Duthorian Rall is in the Cathedral of Light and gives Humans the Tome of Valor. Right-click the book to start its quest.
+  level 20
+  turnin 1793 direct only Human       -- Duthorian Rall
+  accept 1649 item 6776               -- The Tome of Valor
+  turnin 1649                         -- Duthorian Rall
+  accept 1650
+
+step Paladins: Daphne Stilwell
+  only Human,Dwarf,Paladin
+  when onquest 1650,1651
+  zone Westfall
+  tip Her farmhouse is on the south-west coast, south of Moonbrook. Three waves of Defias Raiders attack as you take the second quest: three, four, then five. Bring your group, stay close to her and heal her. If either of you dies, take the quest again.
+  level 20
+  turnin 1650
+  accept 1651
+  complete 1651 @41.2,89.1            -- Protect Daphne Stilwell
+  turnin 1651
+  accept 1652
+
+step Paladins: Duthorian Rall
+  only Human,Dwarf,Paladin
+  when onquest 1652
+  zone Stormwind City
+  tip In the Cathedral of Light again. This gives you a shield, the Bastion of Stormwind.
+  level 20
+  turnin 1652 reward 9607             -- Bastion of Stormwind
+  accept 1653
+
+step Paladins: Jordan Stilwell
+  only Human,Dwarf,Paladin
+  when onquest 1653
+  zone Dun Morogh
+  tip He works just outside the gates of Ironforge. He needs four parts, in any order. Keep the notes he gives you.
+  level 20
+  turnin 1653
+  accept 1654 optional
+
+step Paladins: Bailor Stonehand
+  only Human,Dwarf,Paladin
+  when onquest 1654
+  when !onquest 1655
+  when !turnedin 1655
+  when !has 6993
+  zone Loch Modan
+  tip He is downstairs in the house in Thelsamar with a tailoring merchant outside. This is the nearest part, so get it now.
+  accept 1655
+
+step Paladins: Bailor's ore
+  only Human,Dwarf,Paladin
+  when onquest 1655
+  zone Loch Modan
+  tip The crate is in the middle of the Mo'grosh ogre camp in the north-east, beside a big tree and a broken wagon. The ogres are elite, level 18-19, so bring about three players. Every Paladin in the group can loot the crate.
+  collect 6992 quest 1655.1           -- Jordan's Ore Shipment
+
+step Paladins: Back to Bailor
+  only Human,Dwarf,Paladin
+  when complete 1655
+  zone Loch Modan
+  turnin 1655 reward 6993             -- Jordan's Refined Ore Shipment
+  collect 6993 quest 1654.2
+
+step Warlocks: Doan Karhan
+  only Warlock
+  when level>=20
+  when !turnedin 1740
+  zone The Barrens
+  tip Optional: he wants fragments from Blackfathom Deeps and Shadowfang Keep. Skip this step if you don't want it. He camps just north-east of Camp Taurajo and is friendly to the Alliance, but the Horde guards of the camp are not. From Theramore, take the road west into the Barrens.
+  accept 1740
+
+step Stormwind Harbor
+  when !zone "Darkshore"
+  when !zone "Teldrassil"
+  when !zone "Darnassus"
+  when !zone "Ashenvale"
+  zone Stormwind City
+  tip Take the boat to Auberdine. Know the flight path already and are in Kalimdor? Fly there instead.
+  enter "Darkshore" @22.7,56.7
+
+step Auberdine
+  zone Darkshore
+  getfp "Auberdine" optional
+  accept 1275                         -- Gershala Nightwhisper
+
+step Paladins: Thundris Windweaver
+  only Human,Dwarf,Paladin
+  when onquest 1654
+  when !onquest 1442
+  when !turnedin 1442
+  when !has 7083
+  zone Darkshore
+  tip He is in Auberdine too. Take his quest before you hunt the naga, because the gem never drops without it.
+  accept 1442
+
+step Craftsmen's Terrace
+  zone Darnassus
+  tip Take the boat from Auberdine to Teldrassil and go through the portal to Darnassus. Both stand close together.
+  accept 1198                         -- Dawnwatcher Shaedlass
+  accept 1199                         -- Argent Guard Manados
+
+step The north end of the Zoram Strand
+  zone Ashenvale
+  tip Go back to Auberdine, then follow the coast south into Ashenvale. The arrow leads you to the water's edge first. From there, swim north into the ruins.
+  goto 14.6,13.7 "The north end of the Zoram Strand"
+
+step Paladins: The Corrupted Kor Gem
+  only Human,Dwarf,Paladin
+  when onquest 1442
+  zone Ashenvale
+  tip The naga around the entrance of Blackfathom Deeps drop it, about one in two. You don't have to go inside. They are elite, level 20-24, so bring a group, but not a raid group: some players report no drop in one.
+  collect 6995 quest 1442.1           -- Corrupted Kor Gem
+
+# ---------------------------------------------------------------- The dungeon
+
+step Blackfathom Deeps
+  zone Ashenvale
+  tip A dungeon for a group of five. Go down into the pit and swim under the wall. The portal is past the blue crystals, at the end of the tunnels. The naga and satyrs out here already drop Corrupted Brain Stems.
+  enter "Blackfathom Deeps" @14.5,14.2
+
+step Ghamoo-ra's lake
+  zone Ashenvale
+  tip Ghamoo-ra stands on an island in the lake. The chest with the manuscript is under water, to the north. Thaelrid sits by a campfire in an underwater side cave.
+  complete 971 @14.5,14.2             -- Lorgalis Manuscript
+  turnin 1198 npc 4787 @14.5,14.2     -- Argent Guard Thaelrid
+  accept 1200 npc 4787 @14.5,14.2
+
+step Warlocks: Soran'ruk Fragments
+  only Warlock
+  when onquest 1740
+  zone Ashenvale
+  tip The Twilight Acolytes near Twilight Lord Kelris drop them. Only three are there per run, one fragment each, so agree with other Warlocks who takes them.
+  collect 6914 x3 quest 1740.1 @14.5,14.2 optional
+  task "I have my fragments, or I am moving on"
+
+step Twilight Lord Kelris
+  zone Ashenvale
+  tip He is in the temple of the Twilight's Hammer. Loot his head. The four braziers behind him open the door to Aku'mai, the last boss, but each one you light brings a wave of enemies.
+  complete 1200 @14.5,14.2            -- Head of Kelris
+
+step Before you leave
+  zone Ashenvale
+  tip The Twilight's Hammer cultists drop the pendants. The naga and satyrs drop the brain stems, outside the portal too. The whole group shares these drops, so you may need another run.
+  complete 1199 @14.5,14.2 optional   -- 10 Twilight Pendants
+  collect 5952 x8 quest 1275.1 optional -- Corrupted Brain Stems
+  task "I have what I need, or I am leaving without it"
+
+# ---------------------------------------------------------------- Hand-ins
+
+step Gershala Nightwhisper
+  when complete 1275
+  zone Darkshore
+  turnin 1275
+
+step Paladins: Back to Thundris
+  only Human,Dwarf,Paladin
+  when complete 1442
+  zone Darkshore
+  turnin 1442 reward 7083             -- Purified Kor Gem
+  collect 7083 quest 1654.4
+
+step Dawnwatcher Selgorm
+  when complete 1200
+  zone Darnassus
+  turnin 1200
+
+step Argent Guard Manados
+  when complete 1199
+  zone Darnassus
+  turnin 1199
+
+step Gerrig Bonegrip
+  when complete 971
+  zone Ironforge
+  turnin 971
+
+# ---------------------------------------------------------------- Paladins: Verigan's Fist, the last parts
+
+step Paladins: Whitestone Oak Lumber
+  only Human,Dwarf,Paladin
+  when onquest 1654
+  zone Westfall
+  tip It is in the Deadmines, a dungeon for a group of five under Moonbrook. The Goblin Woodcarvers in Sneed's room drop it. The Deadmines guide has that dungeon's other quests.
+  collect 6994 quest 1654.1 @42.5,71.7
+
+step Paladins: Jordan's Smithing Hammer
+  only Human,Dwarf,Paladin
+  when onquest 1654
+  zone Silverpine Forest
+  tip It is in Shadowfang Keep, a dungeon for a group of five in Horde land. Go through the Wetlands, Arathi and Hillsbrad. Kill Rethilgore in the jail, then free the prisoner who opens the door to the courtyard. The hammer is on a crate in the stables, across from the horses. Attacking one horse brings all three.
+  collect 6895 quest 1654.3 @44.8,67.8
+
+step Paladins: Jordan Stilwell
+  only Human,Dwarf,Paladin
+  when complete 1654
+  zone Dun Morogh
+  tip Bring him all four parts, outside the gates of Ironforge.
+  turnin 1654
+
+step Paladins: Verigan's Fist
+  only Human,Dwarf,Paladin
+  when turnedin 1654
+  when !turnedin 1806
+  zone Dun Morogh
+  tip Take his last quest and wait beside him while he forges the weapon.
+  accept 1806
+  turnin 1806 reward 6953             -- Verigan's Fist
+
+# ---------------------------------------------------------------- Warlocks: The Orb of Soran'ruk
+
+step Warlocks: Large Soran'ruk Fragment
+  only Warlock
+  when onquest 1740
+  zone Silverpine Forest
+  tip This one is in Shadowfang Keep, a dungeon for a group of five. The Shadowfang Darksouls, after Baron Silverlaine, drop it about one time in five. They are immune to Shadow damage. If you still miss fragments from Blackfathom Deeps, run that one again.
+  collect 6915 quest 1740.2 @44.8,67.8
+
+step Warlocks: Back to Doan Karhan
+  only Warlock
+  when complete 1740
+  zone The Barrens
+  tip Choose the orb for your off hand, or the staff.
+  turnin 1740 choose 6898 15109
