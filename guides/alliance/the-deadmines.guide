@@ -38,6 +38,13 @@ why All seven Alliance quests of the Deadmines, with the Defias Brotherhood and 
 #          Westfall, Loch Modan and Verigan's Fist guides (the wells, the messenger, the Paladin chain)
 # Things inside have no map position, so the arrow leads to the entrance for them.
 
+# ---------------------------------------------------------------- Minimum level
+
+step Minimum level
+  zone Westfall
+  tip You need level 15 to take the main quests, and the guide goes on by itself once you reach it. The dungeon itself is for levels 17 to 26.
+  level 15
+
 # ---------------------------------------------------------------- Purchases
 
 step Purchases: Auction House

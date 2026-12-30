@@ -25,6 +25,13 @@ why All five quests of the new Ironforge dungeon, with the chain that opens Old 
 #          Polestar's forever-db (quest, giver and item ids; the entrance, from players' recordings)
 # Things inside have no map position, so the arrow leads to the entrance for them.
 
+# ---------------------------------------------------------------- Minimum level
+
+step Minimum level
+  zone Dun Morogh
+  tip You need level 10 to take the main quests, and the guide goes on by itself once you reach it. The dungeon itself is for levels 13 to 18.
+  level 10
+
 step Steelgrill's Depot
   when available 96408
   tip On the road east from Ironforge. This quest only leads you to Earthseer Farsen.
