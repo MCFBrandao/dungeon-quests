@@ -1,0 +1,258 @@
+guide dungeon-quests/alliance/the-stockade
+title The Stockade
+category Dungeons
+folder Alliance · 30-40
+faction Alliance
+levels 24-32
+zone Stormwind City
+coords live
+keywords The Stockade, Stockades, Stormwind Stockade, Stormwind, What Comes Around, Targorr the Dread, Guard Berton, Crime and Punishment, Dextren Ward, Councilman Millstipe, Quell the Uprising, Warden Thelwater, The Color of Blood, Red Wool Bandana, Nikova Raskol, The Fury Runs Deep, Kam Deepfury, The Dark Iron War, Motley Garmason, The Stockade Riots, Bazil Thredd, The Unsent Letter, Baros Alexston, The Curious Visitor, Items of Some Consequence, Silk Cloth, Clara's Fresh Apple, Tyrion, The Attack!, Lord Gregor Lescovar, Marzon the Silent Blade, An Audience with the King, Seal of Wrynn
+reward item 1317 3400 270027
+reward item 2033 2906 270029
+reward item 1264 3562 270036
+reward item 2933
+why All six quests of the Stockade, with the chains before them and the Stormwind story that ends in the Seal of Wrynn.
+
+# The level 24-32 dungeon in Stormwind. Alliance only. The sources list no class quest and no new Forever quest here.
+# To buy first: 3 Silk Cloth at the Auction House, for Items of Some Consequence (2746) at the end of the last chain.
+#   Clara's Fresh Apples for the same quest are picked up in her house, only with the quest. Nothing from vendors.
+# Before the run:
+#   The Dark Iron War (303, elites in the Wetlands) opens The Fury Runs Deep (378).
+#   The Unsent Letter (373, from VanCleef in the Deadmines) and Bazil Thredd (389) open The Stockade Riots (391).
+# In the dungeon: 377, 378, 386, 387, 388 and 391.
+# After the run: 391 leads through Stormwind (392, 393, 350, 2745, 2746, 434, 394, 395) to the Seal of Wrynn (396).
+# Sources: https://www.icy-veins.com/wow-forever/the-stockade-quests (quests, rewards)
+#          https://www.wowhead.com/forever/guide/dungeons/every-dungeon-quest-location
+#          https://www.wowhead.com/forever/item=8683 (the apples), quest=2746 (the silk) and quest=434 (the garden)
+#          https://www.warcrafttavern.com/forever/guides/the-stockade-quests/ and the-stockade/ (bosses)
+#          Polestar's forever-db (quest, giver and item ids), data/codex/entrances.json (the entrance)
+# Things inside have no map position, so the arrow leads to the entrance for them.
+
+# ---------------------------------------------------------------- Purchases
+
+step Purchases: Auction House
+  when !turnedin 2746
+  zone Stormwind City
+  tip These are for the end of the Bazil Thredd chain, which gives the Seal of Wrynn. The prisoners inside may drop some too. Skip this step if you don't want that chain.
+  auction 4306 x3                     -- Silk Cloth
+
+# ---------------------------------------------------------------- Pick-ups, ending in Stormwind
+
+step Motley Garmason
+  when !turnedin 303
+  zone Wetlands
+  tip He is in the dwarven camp at Dun Modr, on the north edge of the Wetlands. The Dark Iron War is hard: 30 elite dwarves, level 27-31, so bring your group. It opens the quest for Kam Deepfury's head. Skip this step if you don't want it.
+  accept 303
+
+step The Dark Iron War
+  when onquest 303
+  zone Wetlands
+  tip They fill the ruins of Dun Modr, west of the camp. Balgaras the Foul, level 34, walks among them.
+  kill 1051 quest 303.1               -- 15 Dark Iron Dwarves
+  kill 1053 quest 303.2               -- 5 Dark Iron Tunnelers
+  kill 1052 quest 303.3               -- 5 Dark Iron Saboteurs
+  kill 1054 quest 303.4               -- 5 Dark Iron Demolitionists
+
+step Motley Garmason
+  when complete 303
+  zone Wetlands
+  turnin 303
+
+step Motley Garmason
+  when turnedin 303
+  zone Wetlands
+  accept 378
+
+step Guard Berton
+  zone Redridge Mountains
+  tip He is in Lakeshire.
+  getfp "Lakeshire" optional
+  accept 386
+
+step Councilman Millstipe
+  zone Duskwood
+  tip He is in the town hall of Darkshire.
+  getfp "Darkshire" optional
+  accept 377
+
+step An Unsent Letter
+  when !turnedin 373
+  zone Westfall
+  tip Edwin VanCleef, the last boss of the Deadmines, drops this letter. It opens The Stockade Riots and the chain to the Seal of Wrynn. The Deadmines guide has that dungeon's other quests. Skip this step if you don't want the chain.
+  accept 373 item 2874 @42.5,71.7
+
+step Baros Alexston
+  when onquest 373
+  zone Stormwind City
+  tip He is in Cathedral Square, by the city hall.
+  turnin 373
+
+step Baros Alexston
+  when turnedin 373
+  zone Stormwind City
+  accept 389
+
+step Nikova Raskol
+  zone Stormwind City
+  tip She is in Old Town and sometimes walks around, so look nearby if she isn't at the arrow.
+  accept 388
+
+step Warden Thelwater
+  zone Stormwind City
+  tip He stands at the gate of the Stockade.
+  accept 387
+
+step Warden Thelwater
+  when onquest 389
+  zone Stormwind City
+  turnin 389                          -- Bazil Thredd
+
+step Warden Thelwater
+  when turnedin 389
+  zone Stormwind City
+  accept 391                          -- The Stockade Riots
+
+# ---------------------------------------------------------------- The dungeon
+
+step The Stockade
+  zone Stormwind City
+  tip A short dungeon for a group of five: one hall ahead, with a wing to the left and one to the right. Clear all of it, in any order.
+  enter "The Stockade" @52.4,70
+
+step Targorr the Dread and Dextren Ward
+  zone Stormwind City
+  tip Loot Targorr's head and Dextren Ward's hand. Dextren's shout makes players run, so clear the cells around him first.
+  complete 386 @52.4,70               -- Head of Targorr
+  complete 377 @52.4,70               -- Hand of Dextren Ward
+
+step Kam Deepfury
+  when onquest 378
+  zone Stormwind City
+  complete 378 @52.4,70               -- Head of Deepfury
+
+step Bazil Thredd
+  when onquest 391
+  zone Stormwind City
+  tip Clear his room before you pull him.
+  complete 391 @52.4,70               -- Head of Bazil Thredd
+
+step The prisoners
+  zone Stormwind City
+  tip If you run out of Convicts, wait for them to come back. The group shares the bandanas, and one run may not be enough.
+  complete 387 @52.4,70               -- 10 Prisoners, 8 Convicts and 8 Insurgents
+  complete 388 @52.4,70 optional      -- 10 Red Wool Bandanas
+  task "I have my bandanas, or I am leaving without them"
+
+# ---------------------------------------------------------------- Hand-ins in Stormwind
+
+step Warden Thelwater
+  when complete 387
+  zone Stormwind City
+  turnin 387
+
+step Nikova Raskol
+  when complete 388
+  zone Stormwind City
+  turnin 388
+
+step Warden Thelwater
+  when complete 391
+  zone Stormwind City
+  turnin 391
+
+# ---------------------------------------------------------------- To the Seal of Wrynn
+
+step Warden Thelwater
+  when turnedin 391
+  zone Stormwind City
+  tip This chain stays in and around Stormwind and ends with the Seal of Wrynn. Skip these steps if you don't want it.
+  accept 392
+
+step Baros Alexston
+  when onquest 392
+  zone Stormwind City
+  turnin 392
+  accept 393
+
+step Master Mathias Shaw
+  when onquest 393
+  zone Stormwind City
+  tip He is upstairs in the SI:7 building in Old Town.
+  turnin 393
+  accept 350
+
+step Elling Trias
+  when onquest 350
+  zone Stormwind City
+  tip He is in the cheese shop in the Trade District, on the upper floor.
+  turnin 350
+  accept 2745
+
+step Tyrion
+  when onquest 2745
+  zone Stormwind City
+  tip The gnome stands in the garden of the castle, by the royal library.
+  turnin 2745
+  accept 2746
+
+step Clara's house
+  when onquest 2746
+  zone Elwynn Forest
+  tip Her small house is just outside the gates of Stormwind. The apples are in a bowl on the table.
+  collect 8683 x2 quest 2746.2 @34.0,57.3 -- Clara's Fresh Apples
+
+step Tyrion
+  when onquest 2746
+  zone Stormwind City
+  tip He takes the apples and the 3 Silk Cloth you bought at the start.
+  turnin 2746
+
+step The Attack!
+  when turnedin 2746
+  when !turnedin 434
+  zone Stormwind City
+  tip Talk to Tyrion to start it. His spy brings Lescovar into the garden, where Marzon joins him. Let them finish talking, then hit Lescovar first and make sure you hit both. They are level 30 and 31, so bring a friend.
+  accept 434                          -- Tyrion
+  kill 1754 quest 434.1               -- Lord Gregor Lescovar
+  kill 1755 quest 434.2               -- Marzon the Silent Blade
+
+step Elling Trias
+  when complete 434
+  zone Stormwind City
+  turnin 434
+  accept 394
+
+step Master Mathias Shaw
+  when onquest 394
+  zone Stormwind City
+  turnin 394
+  accept 395
+
+step Baros Alexston
+  when onquest 395
+  zone Stormwind City
+  turnin 395
+  accept 396
+
+step Lady Katrana Prestor
+  when onquest 396
+  zone Stormwind City
+  tip She stands beside the king in the throne room.
+  turnin 396 reward 2933              -- Seal of Wrynn
+
+# ---------------------------------------------------------------- Hand-ins outside Stormwind
+
+step Councilman Millstipe
+  when complete 377
+  zone Duskwood
+  turnin 377
+
+step Guard Berton
+  when complete 386
+  zone Redridge Mountains
+  turnin 386
+
+step Motley Garmason
+  when complete 378
+  zone Wetlands
+  turnin 378
