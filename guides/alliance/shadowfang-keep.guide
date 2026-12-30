@@ -1,0 +1,323 @@
+guide dungeon-quests/alliance/shadowfang-keep
+title Shadowfang Keep
+category Dungeons
+folder Alliance · 20-30
+faction Alliance
+class Paladin, Warlock, Rogue
+levels 20-30
+zone Stormwind City
+coords live
+keywords Shadowfang Keep, SFK, Silverpine Forest, The Test of Righteousness, The Tome of Valor, Verigan's Fist, Jordan's Smithing Hammer, Bastion of Stormwind, Bailor's Ore Shipment, Whitestone Oak Lumber, Seeking the Kor Gem, The Orb of Soran'ruk, Doan Karhan, Large Soran'ruk Fragment, The Horn of Xelthos, Dead Drop, Veenix, Black Tome, Tome of Dalaran, Paladin, Warlock, Rogue
+reward item 6953
+reward item 9607
+reward item 6898 15109
+reward item 277210
+why The Alliance only has class quests in Shadowfang Keep: the full Paladin, Warlock and Rogue chains.
+
+# The level 20-30 dungeon in Silverpine Forest, played as Alliance. Every quest there for the Alliance is a class
+# quest, so Polestar shows this guide to Paladins, Warlocks and Rogues only.
+# To buy first: Flash Powder, only for Rogues who know Vanish. Nothing from the Auction House.
+# Paladins (Human and Dwarf, from 20): the whole Verigan's Fist chain. The Tome of Valor (1649-1652) and The Test of
+#   Righteousness (1653, 1654, 1806), whose hammer is here. Bailor's ore (1655) comes before the run, the lumber
+#   (Deadmines) and the Kor Gem (1442) after it.
+# Warlocks, from 20: The Orb of Soran'ruk (1740), also with fragments from Blackfathom Deeps.
+# Rogues: The Horn of Xelthos (78261, 78270, 78307), done alone, so it comes last.
+# Sources: https://www.icy-veins.com/wow-forever/shadowfang-keep-quests and shadowfang-keep-guide (quests, bosses)
+#          https://www.wowhead.com/forever/guide/dungeons/every-dungeon-quest-location
+#          https://www.warcrafttavern.com/forever/guides/shadowfang-keep-quests/ (rewards, class quests)
+#          Polestar's forever-db (quest, giver and item ids), data/codex/entrances.json and attunements.json (the
+#          entrance, the Black Tome), and its own guides for these class chains
+# Things inside have no map position, so the arrow leads to the entrance for them.
+
+# ---------------------------------------------------------------- Purchases
+
+step Purchases: vendor
+  only Rogue
+  when level>=22
+  when !turnedin 78261
+  zone Stormwind City
+  tip Optional, only for Rogues who know Vanish: it uses Flash Powder and helps in the solo job at the end of this guide. Nobody else has anything to buy.
+  buy 5140 x5 npc 1326 optional       -- Flash Powder, from Sloan McCoy
+  task "I have Flash Powder, or I don't need it"
+
+# ---------------------------------------------------------------- Pick-ups
+
+step Paladins: The Tome of Valor (Dwarves)
+  only Dwarf,Paladin
+  when level>=20
+  when !turnedin 1649
+  when !onquest 1649
+  zone Ironforge
+  tip Optional: this chain opens The Test of Righteousness, which needs a hammer from Shadowfang Keep. Skip this step and the next if you don't want it. Tiza Battleforge is upstairs in the Hall of Mysteries, by the Mystic Ward.
+  turnin 1794 direct                  -- Tiza Battleforge
+
+step Paladins: The Tome of Valor
+  only Human,Dwarf,Paladin
+  when level>=20
+  when !turnedin 1649
+  zone Stormwind City
+  tip Optional: this chain opens The Test of Righteousness, which needs a hammer from Shadowfang Keep. Skip this step if you don't want it. Duthorian Rall is in the Cathedral of Light and gives Humans the Tome of Valor. Right-click the book to start its quest.
+  level 20
+  turnin 1793 direct only Human       -- Duthorian Rall
+  accept 1649 item 6776               -- The Tome of Valor
+  turnin 1649                         -- Duthorian Rall
+  accept 1650
+
+step Paladins: Daphne Stilwell
+  only Human,Dwarf,Paladin
+  when onquest 1650,1651
+  zone Westfall
+  tip Her farmhouse is on the south-west coast, south of Moonbrook. Three waves of Defias Raiders attack as you take the second quest: three, four, then five. Bring your group, stay close to her and heal her. If either of you dies, take the quest again.
+  level 20
+  turnin 1650
+  accept 1651
+  complete 1651 @41.2,89.1            -- Protect Daphne Stilwell
+  turnin 1651
+  accept 1652
+
+step Paladins: Duthorian Rall
+  only Human,Dwarf,Paladin
+  when onquest 1652
+  zone Stormwind City
+  tip In the Cathedral of Light again. This gives you a shield, the Bastion of Stormwind.
+  level 20
+  turnin 1652 reward 9607             -- Bastion of Stormwind
+  accept 1653
+
+step Paladins: Jordan Stilwell
+  only Human,Dwarf,Paladin
+  when onquest 1653
+  zone Dun Morogh
+  tip He works just outside the gates of Ironforge. He needs four parts, in any order. Keep the notes he gives you.
+  level 20
+  turnin 1653
+  accept 1654 optional
+
+step Paladins: Bailor Stonehand
+  only Human,Dwarf,Paladin
+  when onquest 1654
+  when !onquest 1655
+  when !turnedin 1655
+  when !has 6993
+  zone Loch Modan
+  tip He is downstairs in the house in Thelsamar with a tailoring merchant outside. This is the nearest part, so get it now.
+  accept 1655
+
+step Paladins: Bailor's ore
+  only Human,Dwarf,Paladin
+  when onquest 1655
+  zone Loch Modan
+  tip The crate is in the middle of the Mo'grosh ogre camp in the north-east, beside a big tree and a broken wagon. The ogres are elite, level 18-19, so bring about three players. Every Paladin in the group can loot the crate.
+  collect 6992 quest 1655.1           -- Jordan's Ore Shipment
+
+step Paladins: Back to Bailor
+  only Human,Dwarf,Paladin
+  when complete 1655
+  zone Loch Modan
+  turnin 1655 reward 6993             -- Jordan's Refined Ore Shipment
+  collect 6993 quest 1654.2
+
+step Warlocks: Doan Karhan
+  only Warlock
+  when level>=20
+  when !turnedin 1740
+  zone The Barrens
+  tip Optional: he wants fragments from Shadowfang Keep and Blackfathom Deeps. Skip this step if you don't want it. He camps just north-east of Camp Taurajo and is friendly to the Alliance, but the Horde guards of the camp are not. From Theramore, take the road west into the Barrens.
+  accept 1740
+
+# ---------------------------------------------------------------- The way to Silverpine Forest
+
+step Loch Modan
+  when !zone "Wetlands"
+  when !zone "Arathi Highlands"
+  when !zone "Hillsbrad Foothills"
+  when !zone "Silverpine Forest"
+  zone Loch Modan
+  tip The keep is in Horde land, so travel with your group. Know the Southshore flight path already? Fly there instead. Coming by boat from Theramore, you land in the Wetlands.
+  enter "Wetlands" @25.5,6.9
+
+step Wetlands
+  when !zone "Arathi Highlands"
+  when !zone "Hillsbrad Foothills"
+  when !zone "Silverpine Forest"
+  zone Wetlands
+  tip Follow the road north over the Thandol Span.
+  enter "Arathi Highlands" @51.1,12.0
+
+step Arathi Highlands
+  when !zone "Hillsbrad Foothills"
+  when !zone "Silverpine Forest"
+  zone Arathi Highlands
+  tip Stay on the road west, and keep away from Hammerfall in the east.
+  enter "Hillsbrad Foothills" @20.3,29.7
+
+step Hillsbrad Foothills
+  when !zone "Silverpine Forest"
+  zone Hillsbrad Foothills
+  tip Learn the Southshore flight path as you pass. Then follow the road west, well clear of Tarren Mill.
+  getfp "Southshore" optional
+  enter "Silverpine Forest" @14.4,46.2
+
+# ---------------------------------------------------------------- The dungeon
+
+step Shadowfang Keep
+  only Paladin,Warlock
+  when onquest 1654,1740
+  zone Silverpine Forest
+  tip A dungeon for a group of five. The keep is on the hill above Pyrewood Village. Keep away from the Sepulcher in the north: its Horde guards attack you.
+  enter "Shadowfang Keep" @44.8,67.8
+
+step Paladins: Jordan's Smithing Hammer
+  only Human,Dwarf,Paladin
+  when onquest 1654
+  zone Silverpine Forest
+  tip Kill Rethilgore in the jail, then free the prisoner who opens the door to the courtyard. The hammer is on a crate in the stables, across from the horses. Attacking one horse brings all three.
+  collect 6895 quest 1654.3 @44.8,67.8
+
+step Warlocks: Large Soran'ruk Fragment
+  only Warlock
+  when onquest 1740
+  zone Silverpine Forest
+  tip The Shadowfang Darksouls, after Baron Silverlaine, drop it about one time in five. Kill every one you see. They are immune to Shadow damage.
+  collect 6915 quest 1740.2 @44.8,67.8 optional
+  task "The fragment dropped, or I am moving on"
+
+step The Black Tome
+  only Paladin,Warlock
+  when onquest 1654,1740
+  zone Silverpine Forest
+  tip Optional: it lies on a table up the stairs behind Arugal. It becomes the Tome of Dalaran, which calls a hidden boss in the City of Dalaran dungeon.
+  collect 276561 @44.8,67.8 optional
+  task "I have the Black Tome, or I don't want it"
+
+step Before you leave
+  only Paladin,Warlock
+  when onquest 1654,1740
+  zone Silverpine Forest
+  tip Check your bags for your class item. Warlocks may need another run for the large fragment.
+  task "I have what I need, or I am leaving without it"
+
+step Ambermill
+  when has 276561
+  zone Silverpine Forest
+  tip Optional: use the Black Tome at the blue crystal beside Archmage Ataeric, in the town hall. The mages of Ambermill may attack you, so go before your group splits up.
+  goto 63.4,64.3 "Ambermill's town hall"
+  task "I have the Tome of Dalaran, or I am skipping it"
+
+# ---------------------------------------------------------------- Paladins: Verigan's Fist, the last parts
+
+step Paladins: Whitestone Oak Lumber
+  only Human,Dwarf,Paladin
+  when onquest 1654
+  zone Westfall
+  tip It is in the Deadmines, a dungeon for a group of five under Moonbrook. The Goblin Woodcarvers in Sneed's room drop it. The Deadmines guide has that dungeon's other quests.
+  collect 6994 quest 1654.1 @42.5,71.7
+
+step Paladins: Thundris Windweaver
+  only Human,Dwarf,Paladin
+  when onquest 1654
+  when !onquest 1442
+  when !turnedin 1442
+  when !has 7083
+  zone Darkshore
+  tip He is in Auberdine: take the boat from Stormwind Harbor. Take his quest before you hunt the naga, because the gem never drops without it.
+  accept 1442
+
+step Paladins: The north end of the Zoram Strand
+  only Human,Dwarf,Paladin
+  when onquest 1442
+  when !complete 1442
+  zone Ashenvale
+  tip Follow the coast south from Darkshore. The arrow leads you to the water's edge first; from there, swim north into the ruins.
+  goto 14.6,13.7 "The north end of the Zoram Strand"
+
+step Paladins: The Corrupted Kor Gem
+  only Human,Dwarf,Paladin
+  when onquest 1442
+  zone Ashenvale
+  tip The naga around the entrance of Blackfathom Deeps drop it, about one in two. You don't have to go inside. They are elite, level 20-24, so bring a group, but not a raid group: some players report no drop in one.
+  collect 6995 quest 1442.1           -- Corrupted Kor Gem
+
+step Paladins: Back to Thundris
+  only Human,Dwarf,Paladin
+  when complete 1442
+  zone Darkshore
+  turnin 1442 reward 7083             -- Purified Kor Gem
+  collect 7083 quest 1654.4
+
+step Paladins: Jordan Stilwell
+  only Human,Dwarf,Paladin
+  when complete 1654
+  zone Dun Morogh
+  tip Bring him all four parts, outside the gates of Ironforge.
+  turnin 1654
+
+step Paladins: Verigan's Fist
+  only Human,Dwarf,Paladin
+  when turnedin 1654
+  when !turnedin 1806
+  zone Dun Morogh
+  tip Take his last quest and wait beside him while he forges the weapon.
+  accept 1806
+  turnin 1806 reward 6953             -- Verigan's Fist
+
+# ---------------------------------------------------------------- Warlocks: The Orb of Soran'ruk
+
+step Warlocks: Soran'ruk Fragments
+  only Warlock
+  when onquest 1740
+  zone Ashenvale
+  tip These are in Blackfathom Deeps, a dungeon for a group of five. The Twilight Acolytes are in the last halls, around Twilight Lord Kelris. Only three are there per run, one fragment each. If you still miss the large fragment, run Shadowfang Keep again.
+  collect 6914 x3 quest 1740.1 @14.5,14.2 -- Soran'ruk Fragments
+
+step Warlocks: Back to Doan Karhan
+  only Warlock
+  when complete 1740
+  zone The Barrens
+  tip Choose the orb for your off hand, or the staff.
+  turnin 1740 choose 6898 15109
+
+# ---------------------------------------------------------------- Rogues: The Horn of Xelthos, alone
+
+step Rogues: C's dead drop
+  only Rogue
+  when level>=20
+  when !turnedin 78261
+  zone Silverpine Forest
+  tip Optional, and done alone, so leave your group first. Skip this step if you don't want it. The Dead Drop is a chest in a house just outside Pyrewood Village, south of the keep. Level 23 or higher makes it much easier.
+  accept 78261 object 410369
+
+step Rogues: Veenix
+  only Rogue
+  when onquest 78261
+  when !complete 78261
+  when !turnedin 78270
+  zone Stonetalon Mountains
+  tip Veenix is among the Venture Co. in Windshear Crag, in the east of Stonetalon, and is friendly to both factions. Pick Pocket the Loggers around him for the order: killing them doesn't give it. He gives you a charge that opens the gate to the courtyard.
+  collect 210187 x1 "Pick Pocket a Venture Co. Logger for a Venture Co. Work Order"
+  talk 4086
+  turnin 78270 direct reward 210186 "Breaching Charge"
+
+step Rogues: The Horn of Xelthos
+  only Rogue
+  when onquest 78261
+  zone Silverpine Forest
+  tip Go in alone and stealthed, with a free bag slot. Use the charge on the gate. Pick Pocket the sister in the dining hall, then the brother in the room to the right at the top of the stairs. Combine their half-keys in a safe spot, because that breaks stealth. The key opens the chest in the stables.
+  use 210186 quest 78261.1 optional @44.8,67.8
+  use 210213 quest 78261.1 optional @44.8,67.8
+  collect 210183 quest 78261.1 @44.8,67.8 -- Horn of Xelthos
+
+step Rogues: Back to the dead drop
+  only Rogue
+  when complete 78261
+  zone Silverpine Forest
+  tip Hand in the horn at the same chest.
+  turnin 78261 object 410369
+
+step Rogues: C's payment
+  only Rogue
+  when turnedin 78261
+  when !turnedin 78307
+  zone Silverpine Forest
+  tip The payment is a second hand-in at the same chest. It can take from 15 minutes to 2 hours to appear, so don't repeat the dungeon. C's next job, in the Scarlet Monastery, comes later.
+  turnin 78307 object 410369 direct reward 277210 -- Pyrewood Signet Ring

@@ -1,0 +1,380 @@
+guide dungeon-quests/horde/shadowfang-keep
+title Shadowfang Keep
+category Dungeons
+folder Horde · 20-30
+faction Horde
+levels 20-30
+zone Silverpine Forest
+coords live
+keywords Shadowfang Keep, SFK, Silverpine Forest, The Sepulcher, Archmage Arugal, Arugal Must Die, Deathstalkers in Shadowfang, Deathstalker Vincent, Deathstalker Adamant, The Book of Ur, Keeper Bel'dugur, The Orb of Soran'ruk, Doan Karhan, The Horn of Xelthos, Dead Drop, Veenix, A Moon-Kissed Blade, Enchanted Silver Ingot, Moonsilver Blade, Wolfsbane, Lumina Windsinger, Trevan Rol, Old Fire-Eye, Black Tome, Tome of Dalaran, Paladin, Warlock, Rogue
+reward item 6414
+reward item 3324 270023 270024
+reward item 4534 6335 270030
+reward item 6898 15109
+reward item 277210
+reward item 268484
+reward item 267369
+why All three Horde quests of Shadowfang Keep, with the full Undead Paladin, Warlock and Rogue chains.
+
+# The level 20-30 dungeon in Silverpine Forest.
+# To buy first: Flash Powder, only for Rogues who know Vanish. Nothing from the Auction House.
+# In the dungeon: Deathstalkers in Shadowfang (1098, handed in inside), The Book of Ur (1013), Arugal Must Die (1014).
+# None of them needs an earlier quest, and the sources list no other new Forever quest for everyone.
+# Class chains (optional), each for something inside the dungeon:
+#   Undead Paladins, from 18: Diplomatic Incident (91858) to A Moon-Kissed Blade (95036), whose silver ingot is on
+#   Arugal's table. Its lumber (Deadmines) and Kor Gem (95042) come after the run, then 95111, 95125, 95126, 95140.
+#   Warlocks, from 20: The Orb of Soran'ruk (1740), also with fragments from Blackfathom Deeps.
+#   Rogues: The Horn of Xelthos (78261, 78270, 78307), done alone, so it comes last.
+# Sources: https://www.icy-veins.com/wow-forever/shadowfang-keep-quests and shadowfang-keep-guide (quests, bosses)
+#          https://www.wowhead.com/forever/guide/dungeons/every-dungeon-quest-location
+#          https://www.warcrafttavern.com/forever/guides/shadowfang-keep-quests/ (rewards, class quests)
+#          Polestar's forever-db (quest, giver and item ids), data/codex/entrances.json and attunements.json (the
+#          entrance, the Black Tome), and its own guides for these class chains
+# Things inside have no map position, so the arrow leads to the entrance for them.
+
+# ---------------------------------------------------------------- Purchases
+
+step Purchases: vendor
+  only Rogue
+  when level>=22
+  when !turnedin 78261
+  zone Undercity
+  tip Optional, only for Rogues who know Vanish: it uses Flash Powder and helps in the solo job at the end of this guide. Nobody else has anything to buy.
+  buy 5140 x5 npc 4585 optional       -- Flash Powder, from Ezekiel Graves
+  task "I have Flash Powder, or I don't need it"
+
+# ---------------------------------------------------------------- Pick-ups
+
+step Warlocks: Doan Karhan
+  only Warlock
+  when level>=20
+  when !turnedin 1740
+  zone The Barrens
+  tip Optional: he wants fragments from Shadowfang Keep and Blackfathom Deeps. Skip this step if you don't want it. He camps beside the road just north-east of Camp Taurajo.
+  accept 1740
+
+step Keeper Bel'dugur
+  zone Undercity
+  tip He is in the Apothecarium.
+  accept 1013
+
+step Undead Paladins: Danitha Morr
+  only Undead,Paladin
+  when level>=18
+  when !turnedin 91858
+  zone Tirisfal Glades
+  tip Optional: this chain leads to the Moonsilver Blade and Wolfsbane, and needs an ingot from Shadowfang Keep. Skip this step if you don't want it. She is inside Bandarion Keep, on the bluffs north-west of the Solliden Farmstead.
+  accept 91858
+
+step The Sepulcher
+  zone Silverpine Forest
+  tip Hadrec is below ground in the crypt. Dalar is outside, near the edge of the town.
+  getfp "The Sepulcher" optional
+  accept 1098                         -- High Executor Hadrec
+  accept 1014                         -- Dalar Dawnweaver
+
+step Undead Paladins: Trevan Rol
+  only Undead,Paladin
+  when onquest 91858,91859
+  zone Silverpine Forest
+  tip Trevan Rol is in the lower part of the Sepulcher, below ground. Deathguard Baldren is near the entrance of the town.
+  turnin 91858                        -- Trevan Rol
+  accept 91859
+  turnin 91859                        -- Deathguard Baldren
+  accept 91860
+
+step Undead Paladins: The pyre on Fenris Isle
+  only Undead,Paladin
+  when onquest 91860
+  zone Silverpine Forest
+  tip The isle is in the lake north-east of the Sepulcher. Click the Charred Remains on the shore to hand in, then again for the next quest.
+  turnin 91860 object 566037          -- Charred Remains
+  accept 91861
+
+step Undead Paladins: Fenris Keep
+  only Undead,Paladin
+  when onquest 91861,91862
+  zone Silverpine Forest
+  tip Lumina is caged in the basement of the keep, at the north end of the isle. The gnolls come in big groups and return fast, so bring help if you can. Any of them can drop the key. If the cage is empty, someone else is escorting her: wait.
+  turnin 91861                        -- Lumina Windsinger
+  accept 91862
+  collect 267412 quest 91862.1        -- Fenris Isle Key, from the Rot Hide gnolls
+
+step Undead Paladins: Free Lumina
+  only Undead,Paladin
+  when onquest 91862,96204
+  zone Silverpine Forest
+  tip Hand in the key before you start the escort. Stay with her through the keep and the courtyard until she runs for the dock.
+  turnin 91862                        -- Lumina Windsinger
+  accept 96204
+  talk 248755 quest 96204.1
+  complete 96204 @65.7,29.7           -- Escort her to safety
+
+step Undead Paladins: Lumina at the Sepulcher
+  only Undead,Paladin
+  when onquest 96204,95034
+  zone Silverpine Forest
+  tip She now stands beside Trevan Rol. For The Debt, click through every line of her story.
+  turnin 96204
+  accept 95034
+  talk 259620 quest 95034.1
+  turnin 95034
+
+step Undead Paladins: A Moon-Kissed Blade
+  only Undead,Paladin
+  when turnedin 95034
+  when !turnedin 95036
+  zone Silverpine Forest
+  tip This opens at level 20. Take it before the dungeon, so that the silver ingot counts. Then talk to Trevan for his Weapon Notes and keep them: he wants them back.
+  level 20
+  accept 95036                        -- Lumina Windsinger
+  collect 267454 npc 248840 quest 95036.1 -- Trevan's Weapon Notes, from Trevan Rol
+
+# ---------------------------------------------------------------- The dungeon
+
+step Shadowfang Keep
+  zone Silverpine Forest
+  tip A dungeon for a group of five. Follow the road south from the Sepulcher: the keep is on the hill above Pyrewood Village.
+  enter "Shadowfang Keep" @44.8,67.8
+
+step Deathstalker Vincent
+  zone Silverpine Forest
+  tip Kill Rethilgore in the jail, then free Deathstalker Adamant from his cell: he opens the door to the courtyard. Vincent lies just past it, to the right of the stairs. Hand in the quest to him there.
+  turnin 1098 npc 4444 @44.8,67.8
+
+step Warlocks: Large Soran'ruk Fragment
+  only Warlock
+  when onquest 1740
+  zone Silverpine Forest
+  tip The Shadowfang Darksouls, after Baron Silverlaine, drop it about one time in five. Kill every one you see. They are immune to Shadow damage.
+  collect 6915 quest 1740.2 @44.8,67.8 optional
+  task "The fragment dropped, or I am moving on"
+
+step The Book of Ur
+  zone Silverpine Forest
+  tip The large, light book is on a shelf in the round library of Fenrus the Devourer. It comes back after about 10 seconds, so everyone can take one.
+  complete 1013 @44.8,67.8
+
+step Archmage Arugal
+  zone Silverpine Forest
+  tip Wolf Master Nandos is the last boss before him. Everyone with the quest loots the head.
+  complete 1014 @44.8,67.8
+
+step Undead Paladins: Enchanted Silver Ingot
+  only Undead,Paladin
+  when onquest 95036
+  zone Silverpine Forest
+  tip It is on the table next to Arugal.
+  collect 267361 quest 95036.3 @44.8,67.8
+
+step The Black Tome
+  zone Silverpine Forest
+  tip Optional: it lies on a table up the stairs behind Arugal. It becomes the Tome of Dalaran, which calls a hidden boss in the City of Dalaran dungeon.
+  collect 276561 @44.8,67.8 optional
+  task "I have the Black Tome, or I don't want it"
+
+step Before you leave
+  zone Silverpine Forest
+  tip Check your bags for the head, the book and any class item. Warlocks may need another run for the large fragment.
+  task "I have what I need, or I am leaving without it"
+
+# ---------------------------------------------------------------- Hand-ins
+
+step Ambermill
+  when has 276561
+  zone Silverpine Forest
+  tip Optional: use the Black Tome at the blue crystal beside Archmage Ataeric, in the town hall. The mages of Ambermill may attack you, so go before your group splits up.
+  goto 63.4,64.3 "Ambermill's town hall"
+  task "I have the Tome of Dalaran, or I am skipping it"
+
+step Dalar Dawnweaver
+  when complete 1014
+  zone Silverpine Forest
+  turnin 1014
+
+step Keeper Bel'dugur
+  when complete 1013
+  zone Undercity
+  turnin 1013
+
+# ---------------------------------------------------------------- Undead Paladins: Moonsilver Blade and Wolfsbane
+
+step Undead Paladins: Zeppelin to Grom'gol
+  only Undead,Paladin
+  when onquest 95036
+  when !has 6994
+  when !zone "Stranglethorn Vale"
+  when !zone "Duskwood"
+  when !zone "Westfall"
+  zone Tirisfal Glades
+  tip The lumber is in the Deadmines, in Alliance land, so travel with your group. The zeppelin tower is outside the Undercity.
+  enter "Stranglethorn Vale" @61.8,59.2
+
+step Undead Paladins: Stranglethorn Vale
+  only Undead,Paladin
+  when onquest 95036
+  when !has 6994
+  when !zone "Duskwood"
+  when !zone "Westfall"
+  zone Stranglethorn Vale
+  tip Follow the road north. The beasts here are far above your level near the camp, so stay on the road.
+  getfp "Grom'gol" optional
+  enter "Duskwood" @40.8,4.2
+
+step Undead Paladins: Duskwood
+  only Undead,Paladin
+  when onquest 95036
+  when !has 6994
+  when !zone "Westfall"
+  zone Duskwood
+  tip Go west along the road to the bridge into Westfall. Keep away from Darkshire and Raven Hill.
+  enter "Westfall" @10.6,63.8
+
+step Undead Paladins: Whitestone Oak Lumber
+  only Undead,Paladin
+  when onquest 95036
+  zone Westfall
+  tip The Deadmines is a dungeon for a group of five. The way in is through a house in Moonbrook, then down the mine. Pass south of Sentinel Hill, because its guards attack you. The Goblin Woodcarvers in the room of Sneed, the second boss, drop the lumber.
+  collect 6994 quest 95036.2 @42.5,71.7 -- Whitestone Oak Lumber
+
+step Undead Paladins: Ulric Frostveil
+  only Undead,Paladin
+  when onquest 95036
+  when !onquest 95042
+  when !has 272448
+  zone Ashenvale
+  tip He is at Zoram'gar Outpost on the west coast. Take the zeppelin from Grom'gol to Orgrimmar, then go through the Barrens. Take his quest before you hunt the naga, because the gem doesn't drop without it.
+  accept 95042
+
+step Undead Paladins: The north end of the Zoram Strand
+  only Undead,Paladin
+  when onquest 95042
+  when !complete 95042
+  zone Ashenvale
+  tip The arrow leads you to the water's edge first. From there, swim north into the ruins.
+  goto 14.6,13.7 "The north end of the Zoram Strand"
+
+step Undead Paladins: The Corrupted Kor Gem
+  only Undead,Paladin
+  when onquest 95042
+  zone Ashenvale
+  tip The naga around the entrance of Blackfathom Deeps drop it, about one in two. You don't have to go inside. They are elite, level 20-24, so bring a group, but not a raid group: some players report no drop in one.
+  collect 6995 quest 95042.1
+
+step Undead Paladins: Back to Ulric
+  only Undead,Paladin
+  when complete 95042
+  zone Ashenvale
+  turnin 95042 reward 272448          -- Purified Kor Gem
+  collect 272448 quest 95036.4 @11.8,34.5
+
+step Undead Paladins: Trevan Rol
+  only Undead,Paladin
+  when complete 95036
+  zone Silverpine Forest
+  tip Bring him all the parts and his notes. Keep the bundle he gives you.
+  turnin 95036
+  accept 95111
+
+step Undead Paladins: Ott
+  only Undead,Paladin
+  when onquest 95111,95125
+  zone Hillsbrad Foothills
+  tip He is just south of Tarren Mill. Stay near him until the blade is done.
+  turnin 95111
+  accept 95125
+  complete 95125 @60.3,26.1           -- Watch Ott forge the blade
+  turnin 95125
+  accept 95126
+
+step Undead Paladins: The Moonsilver Blade
+  only Undead,Paladin
+  when onquest 95126
+  zone Silverpine Forest
+  tip Back to Trevan and Lumina in the Sepulcher.
+  turnin 95126 reward 268484          -- Trevan Rol: Moonsilver Blade
+  accept 95140                        -- Lumina Windsinger
+
+step Undead Paladins: Two-Handed Swords
+  only Undead,Paladin
+  when onquest 95140
+  when !complete 95140
+  zone Undercity
+  tip Skip this if you can already use two-handed swords. Archibald in the War Quarter teaches them. Practise on easy mobs before the next fight.
+  train 11870 optional
+
+step Undead Paladins: Old Fire-Eye
+  only Undead,Paladin
+  when onquest 95140
+  zone Silverpine Forest
+  tip A level 25 elite worgen south of the Sepulcher, toward the gates of Gilneas. Your first swing with the Moonsilver Blade breaks his shield. Bring a friend if you are below 25.
+  equip 268484
+  kill 259897 quest 95140.1 @49.7,88.0
+
+step Undead Paladins: Wolfsbane
+  only Undead,Paladin
+  when complete 95140
+  zone Silverpine Forest
+  tip Lumina takes the Moonsilver Blade and blesses it.
+  turnin 95140 reward 267369          -- Wolfsbane
+
+# ---------------------------------------------------------------- Warlocks: The Orb of Soran'ruk
+
+step Warlocks: Soran'ruk Fragments
+  only Warlock
+  when onquest 1740
+  zone Ashenvale
+  tip These are in Blackfathom Deeps, a dungeon for a group of five. The Twilight Acolytes are in the last halls, around Twilight Lord Kelris. Only three are there per run, one fragment each. If you still miss the large fragment, run Shadowfang Keep again.
+  collect 6914 x3 quest 1740.1 @14.5,14.2 -- Soran'ruk Fragments
+
+step Warlocks: Back to Doan Karhan
+  only Warlock
+  when complete 1740
+  zone The Barrens
+  tip Choose the orb for your off hand, or the staff.
+  turnin 1740 choose 6898 15109
+
+# ---------------------------------------------------------------- Rogues: The Horn of Xelthos, alone
+
+step Rogues: C's dead drop
+  only Rogue
+  when level>=20
+  when !turnedin 78261
+  zone Silverpine Forest
+  tip Optional, and done alone, so leave your group first. Skip this step if you don't want it. The Dead Drop is a chest in a house just outside Pyrewood Village, south of the keep. Level 23 or higher makes it much easier.
+  accept 78261 object 410369
+
+step Rogues: Veenix
+  only Rogue
+  when onquest 78261
+  when !complete 78261
+  when !turnedin 78270
+  zone Stonetalon Mountains
+  tip Veenix is among the Venture Co. in Windshear Crag, in the east of Stonetalon, and is friendly to both factions. Pick Pocket the Loggers around him for the order: killing them doesn't give it. He gives you a charge that opens the gate to the courtyard.
+  collect 210187 x1 "Pick Pocket a Venture Co. Logger for a Venture Co. Work Order"
+  talk 4086
+  turnin 78270 direct reward 210186 "Breaching Charge"
+
+step Rogues: The Horn of Xelthos
+  only Rogue
+  when onquest 78261
+  zone Silverpine Forest
+  tip Go in alone and stealthed, with a free bag slot. Use the charge on the gate. Pick Pocket the sister in the dining hall, then the brother in the room to the right at the top of the stairs. Combine their half-keys in a safe spot, because that breaks stealth. The key opens the chest in the stables.
+  use 210186 quest 78261.1 optional @44.8,67.8
+  use 210213 quest 78261.1 optional @44.8,67.8
+  collect 210183 quest 78261.1 @44.8,67.8 -- Horn of Xelthos
+
+step Rogues: Back to the dead drop
+  only Rogue
+  when complete 78261
+  zone Silverpine Forest
+  tip Hand in the horn at the same chest.
+  turnin 78261 object 410369
+
+step Rogues: C's payment
+  only Rogue
+  when turnedin 78261
+  when !turnedin 78307
+  zone Silverpine Forest
+  tip The payment is a second hand-in at the same chest. It can take from 15 minutes to 2 hours to appear, so don't repeat the dungeon. C's next job, in the Scarlet Monastery, comes later.
+  turnin 78307 object 410369 direct reward 277210 -- Pyrewood Signet Ring
