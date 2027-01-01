@@ -22,6 +22,8 @@ why What the Horde can do in the new Ironforge dungeon, with the way in through 
 #          https://www.icy-veins.com/wow-forever/hall-of-thanes-quests
 #          Polestar's forever-db (ids, the entrance) and data/crossings.json (the points between zones)
 # Things inside have no map position, so the arrow leads to the entrance for them.
+# "Before you go" is the entrance step: its accepts repeat earlier ones and are optional, so they only show
+# which quests are in the log, and the step ends when the player goes in.
 
 # ---------------------------------------------------------------- Minimum level
 
@@ -78,9 +80,12 @@ step Thom Filch
   goto 32.2,44.5 "Thom Filch"
   accept 96403 optional               -- Thom Filch, if he offers it
 
-step The Hall of Thanes
+step Before you go: The Hall of Thanes
   zone Ironforge
   tip A dungeon for a group of five. The entrance is at the bottom of Old Ironforge.
+  tip A tick below means the quest is in your log. Go in without Important Heirlooms if Thom Filch didn't offer it.
+  accept 96403 optional               -- Thom Filch, if he offers it
+  note "Starts inside: An Ancient Grudge, from the Ghostly Attendant in the first boss's room"
   enter "The Hall of Thanes" @28.2,47.7
 
 step An Ancient Grudge

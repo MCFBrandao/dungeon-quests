@@ -26,6 +26,7 @@ why All four Alliance quests of the new Undercity dungeon, with the way there an
 #          https://endgametools.com/en/wow-forever/news/wow-forever-ruins-of-lordaeron-entrance (the PvP flag)
 #          Polestar's forever-db (quest, giver and item ids; the entrance, from players' recordings)
 # Things inside have no map position, so the arrow leads to the entrance for them.
+# "Before you go" is the entrance step: its notes list the quests that start inside.
 
 # ---------------------------------------------------------------- Minimum level
 
@@ -64,8 +65,13 @@ step To Tirisfal Glades
   tip From Southshore, follow the road to Hillsbrad Fields, then go north around Dalaran to Lordamere Lake. Swim north across the lake into Tirisfal Glades. The mobs on the way are above your level, so keep your distance.
   enter "Tirisfal Glades" @63.2,67.5
 
-step Ruins of Lordaeron
+step Before you go: Ruins of Lordaeron
   tip A dungeon for a group of five. The portal is in the ruined city above the Undercity. The ruins count as part of the Undercity, so walking through the gate flags you for PvP.
+  note "You need no quest before you go in: all four start inside"
+  note "Starts inside: Abominable Creatures, from Captain Truman by the entrance"
+  note "Starts inside: Bloodied Insignia, from a drop of the skeletons"
+  note "Starts inside: Crest of Lordaeron, from a crest lying in one of several places"
+  note "Starts inside: Remember That I Love You, from the letter near Rath'mael"
   enter "Ruins of Lordaeron" @63.2,67.5
 
 step Captain Truman
