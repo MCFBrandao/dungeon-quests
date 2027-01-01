@@ -24,6 +24,8 @@ why All five quests of the new Ironforge dungeon, with the chain that opens Old 
 #          https://www.wowhead.com/forever/quest=96391 (the map's drop and the lead-in quests)
 #          Polestar's forever-db (quest, giver and item ids; the entrance, from players' recordings)
 # Things inside have no map position, so the arrow leads to the entrance for them.
+# "Before you go" is the entrance step: its accepts repeat earlier ones and are optional, so they only show
+# which quests are in the log, and the step ends when the player goes in.
 
 # ---------------------------------------------------------------- Minimum level
 
@@ -75,9 +77,15 @@ step Old Ironforge
   accept 96403                        -- Thom Filch
   accept 96394                        -- Afadra Dunwall
 
-step The Hall of Thanes
+step Before you go: The Hall of Thanes
   zone Ironforge
   tip A dungeon for a group of five. The entrance is at the bottom of Old Ironforge, just past Afadra Dunwall.
+  tip A tick below means the quest is in your log. One without a tick can still be picked up now, or left out.
+  accept 96393 optional               -- Earthseer Farsen, Dun Morogh
+  accept 96394 optional               -- Afadra Dunwall, Old Ironforge
+  accept 96403 optional               -- Thom Filch, Old Ironforge
+  note "Starts inside: An Ancient Grudge, from the Ghostly Attendant in the first boss's room"
+  note "Starts inside: The Treaty of Understanding, from a tablet in the last room"
   enter "The Hall of Thanes" @28.2,47.7
 
 step An Ancient Grudge

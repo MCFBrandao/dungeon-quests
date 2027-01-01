@@ -5,7 +5,8 @@ A Polestar community guide for dungeon quests and attunements in WoW: Forever.
 One guide per dungeon, grouped by faction and level bracket. Each opens with a check of the
 minimum level, then everything to buy for the whole guide, Auction House first and vendors second, when there is
 anything to buy. Then come the quests that open the
-dungeon's quests, the entrance, the run and the hand-ins. Raid quests and attunements have a
+dungeon's quests, the entrance, the run and the hand-ins. The Hall of Thanes and Ruins of Lordaeron also
+have a "Before you go" checklist at the entrance: the quests to have by then, and the ones that start inside. Raid quests and attunements have a
 group of their own.
 
 | Guide | Faction | Levels |

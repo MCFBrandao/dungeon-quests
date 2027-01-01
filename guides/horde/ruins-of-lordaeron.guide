@@ -30,6 +30,8 @@ why All six Horde quests of the new Undercity dungeon, with the chains that open
 #          https://warcraft.wiki.gg/wiki/Rear_Guard_Patrol_(Forever) (Riptear's place)
 #          Polestar's forever-db (quest, giver and item ids; the entrance, from players' recordings)
 # Things inside have no map position, so the arrow leads to the entrance for them.
+# "Before you go" is the entrance step: its accepts repeat earlier ones and are optional, so they only show
+# which quests are in the log, and the step ends when the player goes in.
 
 # ---------------------------------------------------------------- Minimum level
 
@@ -109,9 +111,16 @@ step The Apothecarium
   turnin 451                          -- Master Apothecary Faranell
   accept 95216                        -- Theodore Griffs
 
-step Ruins of Lordaeron
+step Before you go: Ruins of Lordaeron
   zone Tirisfal Glades
   tip A dungeon for a group of five. The portal is in the ruined city above the Undercity.
+  tip A tick below means the quest is in your log. One without a tick can still be picked up now, or left out.
+  accept 92401 optional               -- Tabitha Heartweaver, the Sepulcher
+  accept 92421 optional               -- Morbin Lightbane, the Undercity
+  accept 92422 optional               -- Deathguard Kristof, Brill
+  accept 95216 optional               -- Theodore Griffs, the Undercity
+  note "Starts inside: Unending Torment, from the Abominable Head that The Baron drops"
+  note "Starts inside: Crest of Lordaeron, from a crest lying in one of several places"
   enter "Ruins of Lordaeron" @63.2,67.5
 
 step In the ruins
